@@ -1,28 +1,32 @@
 import type { PortfolioEntry } from "@/lib/portfolio";
+import basquiat from "@/assets/covers/basquiat.jpg.asset.json";
 import pollock from "@/assets/covers/pollock.jpg.asset.json";
 import tagheuer from "@/assets/covers/tagheuer.jpg.asset.json";
 import suffs from "@/assets/covers/suffs.jpg.asset.json";
 import shuk from "@/assets/covers/shuk.jpg.asset.json";
+import meanGirls from "@/assets/covers/mean-girls.jpg.asset.json";
+import patekPhilippe from "@/assets/covers/patek-philippe.jpg.asset.json";
 import michaelChow from "@/assets/covers/michael-chow.jpg.asset.json";
 import fordHabitat from "@/assets/covers/ford-habitat.jpg.asset.json";
 import mscCruises from "@/assets/covers/msc-cruises.jpg.asset.json";
+import mscSuperbowl from "@/assets/covers/msc-superbowl.jpg.asset.json";
 import mjMusical from "@/assets/covers/mj-musical.jpg.asset.json";
 
 /** Portfolio pieces, shown in this order. Only the first 15 appear on the site. */
 export const videos: PortfolioEntry[] = [
+  {
+    title: "Jean-Michel Basquiat's Crowns (Peso Neto)",
+    client: "Christie's",
+    category: "Arts & Culture",
+    url: "https://www.youtube.com/watch?v=39PLYD67v4E",
+    cover: basquiat.url,
+  },
   {
     title: "Jackson Pollock #7A",
     client: "Christie's",
     category: "Arts & Culture",
     url: "https://vimeo.com/1249540930",
     cover: pollock.url,
-  },
-  {
-    title: "Tag Heuer x Steve McQueen",
-    client: "Tag Heuer",
-    category: "Brand",
-    url: "https://vimeo.com/1249556206",
-    cover: tagheuer.url,
   },
   {
     title: "Opening Night",
@@ -32,11 +36,39 @@ export const videos: PortfolioEntry[] = [
     cover: suffs.url,
   },
   {
+    title: "Ford x Habitat for Humanity",
+    client: "Ford",
+    category: "Brand",
+    url: "https://vimeo.com/1249553680",
+    cover: fordHabitat.url,
+  },
+  {
+    title: "Tag Heuer x Steve McQueen",
+    client: "Tag Heuer",
+    category: "Brand",
+    url: "https://vimeo.com/1249556206",
+    cover: tagheuer.url,
+  },
+  {
     title: "The Shuk Music Group",
     client: "The Shuk",
     category: "Music",
     url: "https://www.youtube.com/watch?v=yiR_lBsRnfs",
     cover: shuk.url,
+  },
+  {
+    title: "West End Holiday Commercial",
+    client: "Mean Girls the Musical",
+    category: "Theater",
+    url: "https://vimeo.com/1249554701",
+    cover: meanGirls.url,
+  },
+  {
+    title: "Vintage Watch Explainer",
+    client: "Patek Philippe",
+    category: "Brand",
+    url: "https://www.youtube.com/watch?v=tWbq7_gQwMc",
+    cover: patekPhilippe.url,
   },
   {
     title: "One Breath",
@@ -46,18 +78,19 @@ export const videos: PortfolioEntry[] = [
     cover: michaelChow.url,
   },
   {
-    title: "Ford x Habitat for Humanity",
-    client: "Ford",
-    category: "Brand",
-    url: "https://vimeo.com/1249553680",
-    cover: fordHabitat.url,
-  },
-  {
     title: "Let's Holiday Campaign",
     client: "MSC Cruises",
     category: "Commercial",
     url: "https://vimeo.com/1249550731",
     cover: mscCruises.url,
+  },
+  {
+    title: "Superbowl LIX Social Campaign",
+    client: "MSC Cruises",
+    category: "Social",
+    url: "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1133681988221595%2F&show_text=false&autoplay=true",
+    cover: mscSuperbowl.url,
+    vertical: true,
   },
   {
     title: "MJTV Social Promo",
