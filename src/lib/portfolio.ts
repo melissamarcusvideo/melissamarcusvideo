@@ -1,8 +1,5 @@
 import { parseVideoUrl, thumbnailUrl, type ParsedVideo } from "./video";
 
-/** The portfolio never shows more than this many pieces. */
-export const MAX_PIECES = 15;
-
 export interface PortfolioEntry {
   title: string;
   client: string;
@@ -22,13 +19,11 @@ export interface PortfolioPiece extends PortfolioEntry {
 }
 
 /**
- * Keeps entries that can be played and have a cover, in the order given,
- * and never more than MAX_PIECES.
+ * Keeps entries that can be played and have a cover, in the order given.
  */
 export function buildPortfolio(entries: PortfolioEntry[]): PortfolioPiece[] {
   const pieces: PortfolioPiece[] = [];
   for (const entry of entries) {
-    if (pieces.length >= MAX_PIECES) break;
     const video = parseVideoUrl(entry.url);
     if (!video) continue;
     const coverSrc = entry.cover ?? thumbnailUrl(video);

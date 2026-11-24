@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildPortfolio, MAX_PIECES, type PortfolioEntry } from "./portfolio";
+import { buildPortfolio, type PortfolioEntry } from "./portfolio";
 import { parseVideoUrl } from "./video";
 import { videos } from "@/data/videos";
 
@@ -11,11 +11,10 @@ const entry = (i: number): PortfolioEntry => ({
 });
 
 describe("portfolio", () => {
-  it("never shows more than 15 pieces", () => {
+  it("keeps all playable pieces with no cap", () => {
     const pieces = buildPortfolio(Array.from({ length: 30 }, (_, i) => entry(i)));
-    expect(MAX_PIECES).toBe(15);
-    expect(pieces).toHaveLength(15);
-    expect(pieces.at(-1)?.title).toBe("Piece 14");
+    expect(pieces).toHaveLength(30);
+    expect(pieces.at(-1)?.title).toBe("Piece 29");
   });
 
   it("skips links it cannot play", () => {

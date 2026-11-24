@@ -12,7 +12,7 @@ import mscCruises from "@/assets/covers/msc-cruises.jpg.asset.json";
 import mscSuperbowl from "@/assets/covers/msc-superbowl.jpg.asset.json";
 import mjMusical from "@/assets/covers/mj-musical.jpg.asset.json";
 
-/** Portfolio pieces, shown in this order. Only the first 15 appear on the site. */
+/** Portfolio pieces, shown in this order. */
 export const videos: PortfolioEntry[] = [
   {
     title: "Jean-Michel Basquiat's Crowns (Peso Neto)",
