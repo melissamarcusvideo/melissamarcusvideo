@@ -90,11 +90,23 @@ function Index() {
             <ArrowUpRight className="h-4 w-4 transition-transform duration-300 ease-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
           <p className="mt-5 text-sm text-muted-foreground">{site.email}</p>
+          <div className="mt-8 flex gap-6 text-sm">
+            <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline">
+              Instagram @mayarifilms
+            </a>
+            <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline">
+              LinkedIn
+            </a>
+          </div>
         </section>
       </main>
 
       <footer className="mx-auto flex max-w-7xl items-center justify-between border-t border-border px-6 py-8 text-xs text-muted-foreground sm:px-10">
-        <span>© {site.name} 2026</span>
+        <span className="flex gap-4">
+          <span>© {site.name} 2026</span>
+          <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-foreground">Instagram</a>
+          <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-foreground">LinkedIn</a>
+        </span>
         <a href="#top" className="transition-colors hover:text-foreground">
           Back to top ↑
         </a>
