@@ -55,11 +55,10 @@ function Index() {
             Available for freelance
           </p>
           <h1 className="mt-6 max-w-4xl font-display text-5xl leading-[1.02] tracking-tight animate-rise sm:text-7xl lg:text-8xl [animation-delay:80ms]">
-            Stories, cut <em className="text-muted-foreground">with care.</em>
+            Going once, <em className="text-muted-foreground">going viral.</em>
           </h1>
-          <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground animate-rise [animation-delay:160ms]">
-            Freelance video editor based in {site.location}, working across brand films, arts &
-            culture, theater and social.
+          <p className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground animate-rise [animation-delay:160ms]">
+            Digital marketing cuts for art auctions, Broadway, brands, and mission-driven work.
           </p>
         </section>
 
