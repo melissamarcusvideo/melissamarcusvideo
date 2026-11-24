@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Portfolio videos live in `src/data/videos.ts` and pass through `buildPortfolio` (`src/lib/portfolio.ts`), which enforces the max-pieces cap and drops unplayable entries — keep the cap in that one place so tests cover it.
+- Cover images are CDN assets (`src/assets/covers/*.asset.json`); add new covers with `lovable-assets`, never commit binaries.
+- Supported players are parsed in `src/lib/video.ts` (YouTube, Vimeo, plus Adobe/Facebook embeds that require a cover) — extend that parser rather than special-casing in components.

@@ -1,0 +1,70 @@
+import type { PortfolioEntry } from "@/lib/portfolio";
+import pollock from "@/assets/covers/pollock.jpg.asset.json";
+import tagheuer from "@/assets/covers/tagheuer.jpg.asset.json";
+import suffs from "@/assets/covers/suffs.jpg.asset.json";
+import shuk from "@/assets/covers/shuk.jpg.asset.json";
+import michaelChow from "@/assets/covers/michael-chow.jpg.asset.json";
+import fordHabitat from "@/assets/covers/ford-habitat.jpg.asset.json";
+import mscCruises from "@/assets/covers/msc-cruises.jpg.asset.json";
+import mjMusical from "@/assets/covers/mj-musical.jpg.asset.json";
+
+/** Portfolio pieces, shown in this order. Only the first 15 appear on the site. */
+export const videos: PortfolioEntry[] = [
+  {
+    title: "Jackson Pollock #7A",
+    client: "Christie's",
+    category: "Arts & Culture",
+    url: "https://vimeo.com/1249540930",
+    cover: pollock.url,
+  },
+  {
+    title: "Tag Heuer x Steve McQueen",
+    client: "Tag Heuer",
+    category: "Brand",
+    url: "https://vimeo.com/1249556206",
+    cover: tagheuer.url,
+  },
+  {
+    title: "Opening Night",
+    client: "Suffs the Musical",
+    category: "Theater",
+    url: "https://www-ccv.adobe.io/v1/player/ccv/SbzMGeeRaQC/embed?bgcolor=%23191919&api_key=BehancePro2View",
+    cover: suffs.url,
+  },
+  {
+    title: "The Shuk Music Group",
+    client: "The Shuk",
+    category: "Music",
+    url: "https://www.youtube.com/watch?v=yiR_lBsRnfs",
+    cover: shuk.url,
+  },
+  {
+    title: "One Breath",
+    client: "M aka Michael Chow",
+    category: "Arts & Culture",
+    url: "https://vimeo.com/1249547988",
+    cover: michaelChow.url,
+  },
+  {
+    title: "Ford x Habitat for Humanity",
+    client: "Ford",
+    category: "Brand",
+    url: "https://vimeo.com/1249553680",
+    cover: fordHabitat.url,
+  },
+  {
+    title: "Let's Holiday Campaign",
+    client: "MSC Cruises",
+    category: "Commercial",
+    url: "https://vimeo.com/1249550731",
+    cover: mscCruises.url,
+  },
+  {
+    title: "MJTV Social Promo",
+    client: "MJ the Musical",
+    category: "Social",
+    url: "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FMJtheMusical%2Fvideos%2F539179772062515%2F&show_text=false&autoplay=true",
+    cover: mjMusical.url,
+    vertical: true,
+  },
+];

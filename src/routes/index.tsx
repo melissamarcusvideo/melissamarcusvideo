@@ -1,23 +1,106 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { VideoCard } from "@/components/portfolio/VideoCard";
+import { VideoPlayerDialog } from "@/components/portfolio/VideoPlayerDialog";
+import { videos } from "@/data/videos";
+import { site } from "@/data/site";
+import { buildPortfolio, type PortfolioPiece } from "@/lib/portfolio";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const pieces = buildPortfolio(videos);
+
+const TITLE = "Melissa Marcus | Video Editor — New York";
+const DESCRIPTION =
+  "Selected work by Melissa Marcus, a freelance video editor in Long Island City, New York — brand films, arts & culture, theater and social.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const [playing, setPlaying] = useState<PortfolioPiece | null>(null);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-background text-foreground">
+      <header className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 sm:px-10 sm:py-8">
+        <a href="#top" className="text-sm font-medium tracking-tight">
+          {site.name} <span className="text-muted-foreground">| {site.role}</span>
+        </a>
+        <nav className="flex items-center gap-6 text-sm">
+          <a href="#work" className="hidden text-muted-foreground transition-colors hover:text-foreground sm:inline">
+            Work
+          </a>
+          <a href="#contact" className="text-muted-foreground transition-colors hover:text-foreground">
+            Contact
+          </a>
+        </nav>
+      </header>
+
+      <main id="top">
+        <section className="mx-auto max-w-7xl px-6 pb-16 pt-14 sm:px-10 sm:pb-24 sm:pt-24">
+          <p className="eyebrow flex items-center gap-2 animate-rise">
+            <span className="h-1.5 w-1.5 rounded-full bg-rec animate-rec" aria-hidden />
+            Available for freelance
+          </p>
+          <h1 className="mt-6 max-w-4xl font-display text-5xl leading-[1.02] tracking-tight animate-rise sm:text-7xl lg:text-8xl [animation-delay:80ms]">
+            Stories, cut <em className="text-muted-foreground">with care.</em>
+          </h1>
+          <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground animate-rise [animation-delay:160ms]">
+            Freelance video editor based in {site.location}, working across brand films, arts &
+            culture, theater and social.
+          </p>
+        </section>
+
+        <section id="work" className="mx-auto max-w-7xl scroll-mt-8 px-6 sm:px-10">
+          <div className="flex items-baseline justify-between border-t border-border pt-6">
+            <h2 className="eyebrow">Selected work</h2>
+            <span className="eyebrow tabular-nums">{String(pieces.length).padStart(2, "0")} films</span>
+          </div>
+          <div className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-2 md:gap-x-10 md:gap-y-20">
+            {pieces.map((piece, i) => (
+              <VideoCard key={piece.key} piece={piece} index={i} onPlay={() => setPlaying(piece)} />
+            ))}
+          </div>
+        </section>
+
+        <section id="contact" className="mx-auto max-w-7xl scroll-mt-8 px-6 py-28 sm:px-10 sm:py-40">
+          <div className="border-t border-border pt-6">
+            <h2 className="eyebrow">Contact</h2>
+          </div>
+          <p className="mt-10 max-w-3xl font-display text-4xl leading-[1.05] tracking-tight sm:text-6xl">
+            Have footage that needs a story? <em className="text-muted-foreground">Let's talk.</em>
+          </p>
+          <a
+            href={`mailto:${site.email}`}
+            className="group mt-10 inline-flex items-center gap-3 rounded-full bg-primary px-7 py-4 text-sm font-medium text-primary-foreground transition-transform duration-300 ease-soft hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+          >
+            Get in touch
+            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 ease-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
+          <p className="mt-5 text-sm text-muted-foreground">{site.email}</p>
+        </section>
+      </main>
+
+      <footer className="mx-auto flex max-w-7xl items-center justify-between border-t border-border px-6 py-8 text-xs text-muted-foreground sm:px-10">
+        <span>© {site.name} 2026</span>
+        <a href="#top" className="transition-colors hover:text-foreground">
+          Back to top ↑
+        </a>
+      </footer>
+
+      <VideoPlayerDialog piece={playing} onClose={() => setPlaying(null)} />
     </div>
   );
 }
