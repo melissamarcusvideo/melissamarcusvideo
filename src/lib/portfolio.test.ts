@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildPortfolio, type PortfolioEntry } from "./portfolio";
-import { parseVideoUrl } from "./video";
+import { embedUrl, parseVideoUrl } from "./video";
 import { videos } from "@/data/videos";
 
 const entry = (i: number): PortfolioEntry => ({
@@ -34,6 +34,18 @@ describe("portfolio", () => {
       expect.stringContaining("1133681988221595"),
       expect.stringContaining("413008405187150"),
     ]);
+  });
+});
+
+describe("embedUrl", () => {
+  it("requests unmuted sound for every portfolio video", () => {
+    for (const piece of buildPortfolio(videos)) {
+      for (const video of piece.videos) {
+        const url = new URL(embedUrl(video));
+        const muteParameter = video.provider === "vimeo" ? "muted" : "mute";
+        expect(url.searchParams.get(muteParameter), piece.title).toBe("0");
+      }
+    }
   });
 });
 

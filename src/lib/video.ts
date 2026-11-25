@@ -42,10 +42,12 @@ export function parseVideoUrl(url: string): ParsedVideo | null {
 
 export function embedUrl(v: ParsedVideo): string {
   if (v.provider === "youtube")
-    return `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1`;
+    return `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&mute=0&rel=0&modestbranding=1`;
   if (v.provider === "vimeo")
-    return `https://player.vimeo.com/video/${v.id}?autoplay=1&title=0&byline=0&portrait=0`;
-  return v.id;
+    return `https://player.vimeo.com/video/${v.id}?autoplay=1&muted=0&title=0&byline=0&portrait=0`;
+  const url = new URL(v.id);
+  url.searchParams.set("mute", "0");
+  return url.toString();
 }
 
 /** Automatic cover image, when the provider offers one. */
