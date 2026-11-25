@@ -25,6 +25,16 @@ describe("portfolio", () => {
   it("shows every imported video", () => {
     expect(buildPortfolio(videos)).toHaveLength(videos.length);
   });
+
+  it("keeps all three Superbowl social edits together", () => {
+    const superbowl = buildPortfolio(videos).find((piece) => piece.title === "Superbowl LIX Social Campaign");
+    expect(superbowl?.videos).toHaveLength(3);
+    expect(superbowl?.videos.map((video) => video.id)).toEqual([
+      expect.stringContaining("2376430729381927"),
+      expect.stringContaining("1133681988221595"),
+      expect.stringContaining("413008405187150"),
+    ]);
+  });
 });
 
 describe("parseVideoUrl", () => {

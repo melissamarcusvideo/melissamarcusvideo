@@ -6,6 +6,8 @@ export interface PortfolioEntry {
   category: string;
   /** YouTube, Vimeo, Adobe or Facebook player link */
   url: string;
+  /** Additional edits that play inside the same portfolio piece */
+  additionalUrls?: string[];
   /** Cover image; YouTube/Vimeo fall back to the video's own thumbnail */
   cover?: string;
   /** True for tall (phone-shaped) videos */
@@ -15,6 +17,7 @@ export interface PortfolioEntry {
 export interface PortfolioPiece extends PortfolioEntry {
   key: string;
   video: ParsedVideo;
+  videos: ParsedVideo[];
   coverSrc: string;
 }
 
@@ -26,9 +29,12 @@ export function buildPortfolio(entries: PortfolioEntry[]): PortfolioPiece[] {
   for (const entry of entries) {
     const video = parseVideoUrl(entry.url);
     if (!video) continue;
+    const additionalVideos = (entry.additionalUrls ?? [])
+      .map(parseVideoUrl)
+      .filter((additionalVideo): additionalVideo is ParsedVideo => additionalVideo !== null);
     const coverSrc = entry.cover ?? thumbnailUrl(video);
     if (!coverSrc) continue;
-    pieces.push({ ...entry, video, coverSrc, key: `piece-${pieces.length}` });
+    pieces.push({ ...entry, video, videos: [video, ...additionalVideos], coverSrc, key: `piece-${pieces.length}` });
   }
   return pieces;
 }

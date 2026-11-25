@@ -88,7 +88,11 @@ export const videos: PortfolioEntry[] = [
     title: "Superbowl LIX Social Campaign",
     client: "MSC Cruises",
     category: "Social",
-    url: "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1133681988221595%2F&show_text=false&autoplay=true",
+    url: "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2376430729381927%2F&show_text=false&autoplay=true",
+    additionalUrls: [
+      "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1133681988221595%2F&show_text=false&autoplay=true",
+      "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F413008405187150%2F&show_text=false&autoplay=true",
+    ],
     cover: mscSuperbowl.url,
     vertical: true,
   },
