@@ -4,5 +4,5 @@
 - [x] Show at most 15 videos (was 100)
 - [x] Contact section (email link to melissagmarcus@gmail.com)
 - [x] Instagram (@mayarifilms) and LinkedIn links
-- [ ] Add a Resume tab using exact LinkedIn work experience and education
+- [x] Add a Resume tab using LinkedIn work experience and education, showing the Michigan State BFA once
 - [ ] Connect melissamarcusvideo.com — blocked: needs a paid plan (upgrade under Settings → Plans & credits)
