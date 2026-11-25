@@ -114,9 +114,5 @@ export const resume = {
       school: "Michigan State University",
       degree: "Bachelor of Arts, Fine Arts/Graphic Design",
     },
-    {
-      school: "Michigan State University",
-      degree: "Bachelor of Fine Arts - BFA",
-    },
   ],
 } as const;
