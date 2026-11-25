@@ -4,7 +4,7 @@ export const resume = {
   location: "New York City Metropolitan Area",
   summary:
     "Senior Video Editor with 10+ years of experience creating high-impact branded and social content for global brands, entertainment properties, and cultural institutions. Background spans in-house studio leadership and freelance campaign work. Experienced managing post-production workflows, cross-functional collaboration, and technical delivery across social, broadcast, and digital platforms. Seeking full-time role with growth toward Post Production Supervisor.",
-  topSkills: ["Adobe Media Encoder", "Sound Editing", "Post Production Management"],
+  topSkills: ["Adobe Premiere", "DaVinci Resolve", "After Effects"],
   honors: [
     "Live Entertainment: Social Media Bronze Winner | Mean Girls the Musical | Situation",
     "2020 Clio Sports Bronze | Budweiser | VaynerMedia",
