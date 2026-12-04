@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildPortfolio, type PortfolioEntry } from "./portfolio";
-import { embedUrl, parseVideoUrl } from "./video";
+import { embedUrl, isVerticalVideo, parseVideoUrl } from "./video";
 import { videos } from "@/data/videos";
 
 const entry = (i: number): PortfolioEntry => ({
@@ -39,14 +39,22 @@ describe("portfolio", () => {
     ]);
   });
 
-  it("keeps all three Superbowl social edits together", () => {
-    const superbowl = buildPortfolio(videos).find((piece) => piece.title === "Superbowl LIX Social Campaign");
-    expect(superbowl?.videos).toHaveLength(3);
-    expect(superbowl?.videos.map((video) => video.id)).toEqual([
+  it("shows the Let's Holiday film with all three Superbowl social edits as one piece", () => {
+    const msc = buildPortfolio(videos).filter((piece) => piece.title === "MSC Cruises");
+    expect(msc).toHaveLength(1);
+    expect(msc[0]?.client).toBe("Let's Holiday Superbowl LIX Social Campaign");
+    expect(msc[0]?.videos.map((video) => video.id)).toEqual([
+      "1249550731",
       expect.stringContaining("2376430729381927"),
       expect.stringContaining("1133681988221595"),
       expect.stringContaining("413008405187150"),
     ]);
+  });
+
+  it("plays the campaign film wide and the social reels tall", () => {
+    const [film, ...reels] = buildPortfolio(videos).find((piece) => piece.title === "MSC Cruises")?.videos ?? [];
+    expect(film ? isVerticalVideo(film) : null).toBe(false);
+    expect(reels.map(isVerticalVideo)).toEqual([true, true, true]);
   });
 });
 

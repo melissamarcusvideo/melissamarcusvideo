@@ -1,7 +1,7 @@
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useState } from "react";
-import { embedUrl } from "@/lib/video";
+import { embedUrl, isVerticalVideo, type ParsedVideo } from "@/lib/video";
 import type { PortfolioPiece } from "@/lib/portfolio";
 import { cn } from "@/lib/utils";
 
@@ -10,9 +10,9 @@ interface Props {
   onClose: () => void;
 }
 
-/** Player frame sized to the video's own shape: landscape by default, tall when told. */
-function playerFrame(piece: PortfolioPiece) {
-  const ratio = piece.ratio ?? (piece.vertical ? "9/16" : undefined);
+/** Player frame sized to the video's own shape: landscape by default, tall when told or a reel. */
+function playerFrame(piece: PortfolioPiece, video: ParsedVideo) {
+  const ratio = piece.ratio ?? (piece.vertical || isVerticalVideo(video) ? "9/16" : undefined);
   const [w, h] = (ratio ?? "").split("/").map(Number);
   if (!w || !h) return { className: "aspect-video max-w-6xl", style: undefined };
   return {
@@ -27,7 +27,7 @@ function PlayerContent({ piece }: { piece: PortfolioPiece }) {
   const editCount = piece.videos.length;
   const hasMultipleEdits = editCount > 1;
   const goToEdit = (index: number) => setActiveIndex((index + editCount) % editCount);
-  const frame = playerFrame(piece);
+  const frame = playerFrame(piece, activeVideo);
 
   return (
     <>

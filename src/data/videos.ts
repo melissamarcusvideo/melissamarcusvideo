@@ -8,7 +8,6 @@ import meanGirls from "@/assets/covers/mean-girls.jpg.asset.json";
 import patekPhilippe from "@/assets/covers/patek-philippe.jpg.asset.json";
 import michaelChow from "@/assets/covers/michael-chow.jpg.asset.json";
 import fordHabitat from "@/assets/covers/ford-habitat.jpg.asset.json";
-import mscCruises from "@/assets/covers/msc-cruises.jpg.asset.json";
 import mscSuperbowl from "@/assets/covers/msc-superbowl.jpg.asset.json";
 import mjKeyart from "@/assets/covers/mj-keyart.jpg.asset.json";
 
@@ -79,23 +78,16 @@ export const videos: PortfolioEntry[] = [
     cover: michaelChow.url,
   },
   {
-    title: "Let's Holiday Campaign",
-    client: "MSC Cruises",
+    title: "MSC Cruises",
+    client: "Let's Holiday Superbowl LIX Social Campaign",
     category: "Commercial",
     url: "https://vimeo.com/1249550731",
-    cover: mscCruises.url,
-  },
-  {
-    title: "Superbowl LIX Social Campaign",
-    client: "MSC Cruises",
-    category: "Social",
-    url: "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2376430729381927%2F&show_text=false&autoplay=true",
     additionalUrls: [
+      "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2376430729381927%2F&show_text=false&autoplay=true",
       "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1133681988221595%2F&show_text=false&autoplay=true",
       "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F413008405187150%2F&show_text=false&autoplay=true",
     ],
     cover: mscSuperbowl.url,
-    vertical: true,
   },
   {
     title: "MJTV Social Promo",

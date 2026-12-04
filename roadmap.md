@@ -11,4 +11,5 @@
 - [x] Replace MJTV Social Promo video with the Vimeo upload (better quality)
 - [x] Rename item 04 to Ford Philanthropy
 - [x] Add Vimeo video 1252594534 as the second click-through video in item 04
+- [x] Consolidate the two MSC Cruises items into one piece: title "MSC Cruises", subtitle "Let's Holiday Superbowl LIX Social Campaign", Superbowl cover, 4 click-through edits
 - [ ] Connect melissamarcusvideo.com — blocked: needs a paid plan (upgrade under Settings → Plans & credits)

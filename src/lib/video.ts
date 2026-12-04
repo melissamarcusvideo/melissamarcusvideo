@@ -40,6 +40,17 @@ export function parseVideoUrl(url: string): ParsedVideo | null {
   return null;
 }
 
+/** True for players that only ever show tall, phone-shaped video (Facebook reels). */
+export function isVerticalVideo(v: ParsedVideo): boolean {
+  if (v.provider !== "embed") return false;
+  try {
+    const href = new URL(v.id).searchParams.get("href") ?? "";
+    return /facebook\.com\/reels?\//.test(href);
+  } catch {
+    return false;
+  }
+}
+
 export function embedUrl(v: ParsedVideo): string {
   if (v.provider === "youtube")
     return `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&mute=0&rel=0&modestbranding=1`;
