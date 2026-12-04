@@ -100,8 +100,9 @@ export const videos: PortfolioEntry[] = [
     title: "MJTV Social Promo",
     client: "MJ the Musical",
     category: "Social",
-    url: "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FMJtheMusical%2Fvideos%2F539179772062515%2F&show_text=false&autoplay=true",
+    url: "https://vimeo.com/1249555125",
     cover: mjKeyart.url,
     vertical: true,
+    ratio: "4/5",
   },
 ];

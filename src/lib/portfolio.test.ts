@@ -26,6 +26,11 @@ describe("portfolio", () => {
     expect(buildPortfolio(videos)).toHaveLength(videos.length);
   });
 
+  it("plays the MJTV social promo from Vimeo", () => {
+    const piece = buildPortfolio(videos).find((p) => p.title === "MJTV Social Promo");
+    expect(piece?.video).toEqual({ provider: "vimeo", id: "1249555125" });
+  });
+
   it("keeps all three Superbowl social edits together", () => {
     const superbowl = buildPortfolio(videos).find((piece) => piece.title === "Superbowl LIX Social Campaign");
     expect(superbowl?.videos).toHaveLength(3);

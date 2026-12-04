@@ -12,6 +12,8 @@ export interface PortfolioEntry {
   cover?: string;
   /** True for tall (phone-shaped) videos */
   vertical?: boolean;
+  /** Player shape for tall videos, e.g. "9/16" or "4/5"; defaults to 9/16 */
+  ratio?: string;
 }
 
 export interface PortfolioPiece extends PortfolioEntry {

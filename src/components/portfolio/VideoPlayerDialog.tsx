@@ -10,22 +10,30 @@ interface Props {
   onClose: () => void;
 }
 
+/** Player frame sized to the video's own shape: landscape by default, tall when told. */
+function playerFrame(piece: PortfolioPiece) {
+  const ratio = piece.ratio ?? (piece.vertical ? "9/16" : undefined);
+  const [w, h] = (ratio ?? "").split("/").map(Number);
+  if (!w || !h) return { className: "aspect-video max-w-6xl", style: undefined };
+  return {
+    className: "max-h-[62vh]",
+    style: { aspectRatio: `${w} / ${h}`, maxWidth: `min(100%, ${((62 * w) / h).toFixed(3)}vh)` },
+  };
+}
+
 function PlayerContent({ piece }: { piece: PortfolioPiece }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const activeVideo = piece.videos[activeIndex] ?? piece.video;
   const editCount = piece.videos.length;
   const hasMultipleEdits = editCount > 1;
   const goToEdit = (index: number) => setActiveIndex((index + editCount) % editCount);
+  const frame = playerFrame(piece);
 
   return (
     <>
       <div
-        className={cn(
-          "w-full shrink-0 overflow-hidden rounded-sm bg-foreground",
-          piece.vertical
-            ? "aspect-[9/16] max-h-[62vh] max-w-[min(100%,34.875vh)]"
-            : "aspect-video max-w-6xl",
-        )}
+        className={cn("w-full shrink-0 overflow-hidden rounded-sm bg-foreground", frame.className)}
+        style={frame.style}
       >
         <iframe
           key={`${piece.key}-${activeIndex}`}
