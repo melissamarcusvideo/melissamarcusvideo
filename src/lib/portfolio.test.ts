@@ -31,6 +31,14 @@ describe("portfolio", () => {
     expect(piece?.video).toEqual({ provider: "vimeo", id: "1249555125" });
   });
 
+  it("keeps both Ford videos in item 04, original first", () => {
+    const piece = buildPortfolio(videos)[3];
+    expect(piece?.videos).toEqual([
+      { provider: "vimeo", id: "1249553680" },
+      { provider: "vimeo", id: "1252594534" },
+    ]);
+  });
+
   it("keeps all three Superbowl social edits together", () => {
     const superbowl = buildPortfolio(videos).find((piece) => piece.title === "Superbowl LIX Social Campaign");
     expect(superbowl?.videos).toHaveLength(3);

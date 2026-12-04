@@ -9,4 +9,6 @@
 - [x] Request unmuted sound on every video player
 - [x] Swap MJ the Musical tile cover to the new MJ key art
 - [x] Replace MJTV Social Promo video with the Vimeo upload (better quality)
+- [x] Rename item 04 to Ford Philanthropy
+- [x] Add Vimeo video 1252594534 as the second click-through video in item 04
 - [ ] Connect melissamarcusvideo.com — blocked: needs a paid plan (upgrade under Settings → Plans & credits)

@@ -51,11 +51,11 @@ function PlayerContent({ piece }: { piece: PortfolioPiece }) {
             type="button"
             onClick={() => goToEdit(activeIndex - 1)}
             className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-background/30 transition-colors hover:bg-background hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background"
-            aria-label="Previous social edit"
+            aria-label="Previous video"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
-          <div className="flex items-center gap-2" role="group" aria-label="Choose a social edit">
+          <div className="flex items-center gap-2" role="group" aria-label="Choose a video">
             {piece.videos.map((video, index) => (
               <button
                 key={video.id}
@@ -77,7 +77,7 @@ function PlayerContent({ piece }: { piece: PortfolioPiece }) {
             type="button"
             onClick={() => goToEdit(activeIndex + 1)}
             className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-background/30 transition-colors hover:bg-background hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background"
-            aria-label="Next social edit"
+            aria-label="Next video"
           >
             <ChevronRight className="h-4 w-4" />
           </button>

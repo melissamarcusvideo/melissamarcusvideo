@@ -36,10 +36,11 @@ export const videos: PortfolioEntry[] = [
     cover: suffs.url,
   },
   {
-    title: "Ford x Habitat for Humanity",
+    title: "Ford Philanthropy",
     client: "Ford",
     category: "Brand",
     url: "https://vimeo.com/1249553680",
+    additionalUrls: ["https://vimeo.com/1252594534"],
     cover: fordHabitat.url,
   },
   {
