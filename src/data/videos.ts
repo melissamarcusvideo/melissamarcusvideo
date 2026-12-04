@@ -58,7 +58,7 @@ export const videos: PortfolioEntry[] = [
     cover: shuk.url,
   },
   {
-    title: "West End Holiday Commercial",
+    title: "Mean Girls the Musical UK Holiday Commerical",
     client: "Mean Girls the Musical",
     category: "Theater",
     url: "https://vimeo.com/1249554701",
