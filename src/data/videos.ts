@@ -10,7 +10,7 @@ import michaelChow from "@/assets/covers/michael-chow.jpg.asset.json";
 import fordHabitat from "@/assets/covers/ford-habitat.jpg.asset.json";
 import mscCruises from "@/assets/covers/msc-cruises.jpg.asset.json";
 import mscSuperbowl from "@/assets/covers/msc-superbowl.jpg.asset.json";
-import mjMusical from "@/assets/covers/mj-musical.jpg.asset.json";
+import mjKeyart from "@/assets/covers/mj-keyart.jpg.asset.json";
 
 /** Portfolio pieces, shown in this order. */
 export const videos: PortfolioEntry[] = [
@@ -101,7 +101,7 @@ export const videos: PortfolioEntry[] = [
     client: "MJ the Musical",
     category: "Social",
     url: "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FMJtheMusical%2Fvideos%2F539179772062515%2F&show_text=false&autoplay=true",
-    cover: mjMusical.url,
+    cover: mjKeyart.url,
     vertical: true,
   },
 ];
