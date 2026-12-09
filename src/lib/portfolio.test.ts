@@ -26,6 +26,12 @@ describe("portfolio", () => {
     expect(buildPortfolio(videos)).toHaveLength(videos.length);
   });
 
+  it("shows Opening Night first and Basquiat third after the swap", () => {
+    const titles = buildPortfolio(videos).map((piece) => piece.title);
+    expect(titles[0]).toBe("Opening Night");
+    expect(titles[2]).toBe("Jean-Michel Basquiat's Crowns (Peso Neto)");
+  });
+
   it("plays the MJTV social promo from Vimeo", () => {
     const piece = buildPortfolio(videos).find((p) => p.title === "MJTV Social Promo");
     expect(piece?.video).toEqual({ provider: "vimeo", id: "1249555125" });

@@ -14,11 +14,11 @@ import mjKeyart from "@/assets/covers/mj-keyart.jpg.asset.json";
 /** Portfolio pieces, shown in this order. */
 export const videos: PortfolioEntry[] = [
   {
-    title: "Jean-Michel Basquiat's Crowns (Peso Neto)",
-    client: "Christie's",
-    category: "Arts & Culture",
-    url: "https://www.youtube.com/watch?v=39PLYD67v4E",
-    cover: basquiat.url,
+    title: "Opening Night",
+    client: "Suffs the Musical",
+    category: "Theater",
+    url: "https://www-ccv.adobe.io/v1/player/ccv/SbzMGeeRaQC/embed?bgcolor=%23191919&api_key=BehancePro2View",
+    cover: suffs.url,
   },
   {
     title: "Jackson Pollock #7A",
@@ -28,11 +28,11 @@ export const videos: PortfolioEntry[] = [
     cover: pollock.url,
   },
   {
-    title: "Opening Night",
-    client: "Suffs the Musical",
-    category: "Theater",
-    url: "https://www-ccv.adobe.io/v1/player/ccv/SbzMGeeRaQC/embed?bgcolor=%23191919&api_key=BehancePro2View",
-    cover: suffs.url,
+    title: "Jean-Michel Basquiat's Crowns (Peso Neto)",
+    client: "Christie's",
+    category: "Arts & Culture",
+    url: "https://www.youtube.com/watch?v=39PLYD67v4E",
+    cover: basquiat.url,
   },
   {
     title: "Ford Philanthropy",

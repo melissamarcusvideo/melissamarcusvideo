@@ -14,3 +14,4 @@
 - [x] Consolidate the two MSC Cruises items into one piece: title "MSC Cruises", subtitle "Let's Holiday Superbowl LIX Social Campaign", Superbowl cover, 4 click-through edits
 - [ ] Connect melissamarcusvideo.com — blocked: needs a paid plan (upgrade under Settings → Plans & credits)
 - [x] Replace item 04 Ford cover with the Ford Philanthropy logo centered on off-white
+- [x] Swap items 01 and 03 (Opening Night first, Basquiat third)
