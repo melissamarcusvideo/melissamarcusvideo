@@ -11,8 +11,9 @@ interface Props {
 }
 
 /** Player frame sized to the video's own shape: landscape by default, tall when told or a reel. */
-function playerFrame(piece: PortfolioPiece, video: ParsedVideo) {
-  const ratio = piece.ratio ?? (piece.vertical || isVerticalVideo(video) ? "9/16" : undefined);
+function playerFrame(piece: PortfolioPiece, video: ParsedVideo, index: number) {
+  const ratio =
+    piece.videoRatios?.[index] ?? piece.ratio ?? (piece.vertical || isVerticalVideo(video) ? "9/16" : undefined);
   const [w, h] = (ratio ?? "").split("/").map(Number);
   if (!w || !h) return { className: "aspect-video max-w-6xl", style: undefined };
   return {
@@ -27,7 +28,7 @@ function PlayerContent({ piece }: { piece: PortfolioPiece }) {
   const editCount = piece.videos.length;
   const hasMultipleEdits = editCount > 1;
   const goToEdit = (index: number) => setActiveIndex((index + editCount) % editCount);
-  const frame = playerFrame(piece, activeVideo);
+  const frame = playerFrame(piece, activeVideo, activeIndex);
 
   return (
     <>

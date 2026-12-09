@@ -14,6 +14,8 @@ export interface PortfolioEntry {
   vertical?: boolean;
   /** Player shape for tall videos, e.g. "9/16" or "4/5"; defaults to 9/16 */
   ratio?: string;
+  /** Player shape per video, in the same order as the piece's videos; wins over `ratio` */
+  videoRatios?: string[];
   /** Line shown under the title instead of "client · category" */
   subtitle?: string;
 }
