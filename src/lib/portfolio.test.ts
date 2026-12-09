@@ -48,6 +48,7 @@ describe("portfolio", () => {
       (piece) => piece.title === "Jean-Michel Basquiat's Crowns (Peso Neto)",
     );
     expect(basquiat && pieceSubtitle(basquiat)).toBe("Sotheby's");
+    expect(basquiat?.client).toBe("Sotheby's");
   });
 
   it("shows the MJ piece's own subtitle and client · category everywhere else", () => {
