@@ -31,6 +31,7 @@ export const videos: PortfolioEntry[] = [
     title: "Jean-Michel Basquiat's Crowns (Peso Neto)",
     client: "Christie's",
     category: "Arts & Culture",
+    subtitle: "Sotheby's",
     url: "https://www.youtube.com/watch?v=39PLYD67v4E",
     cover: basquiat.url,
   },

@@ -37,6 +37,13 @@ describe("portfolio", () => {
     expect(piece?.video).toEqual({ provider: "vimeo", id: "1249555125" });
   });
 
+  it("shows Sotheby's under the Basquiat piece", () => {
+    const basquiat = buildPortfolio(videos).find(
+      (piece) => piece.title === "Jean-Michel Basquiat's Crowns (Peso Neto)",
+    );
+    expect(basquiat && pieceSubtitle(basquiat)).toBe("Sotheby's");
+  });
+
   it("shows the MJ piece's own subtitle and client · category everywhere else", () => {
     const pieces = buildPortfolio(videos);
     const mj = pieces.find((p) => p.title === "MJ the Musical");
