@@ -26,10 +26,11 @@ describe("portfolio", () => {
     expect(buildPortfolio(videos)).toHaveLength(videos.length);
   });
 
-  it("shows Opening Night first and Basquiat third after the swap", () => {
+  it("shows Opening Night first, MSC Cruises third and Basquiat tenth after the swap", () => {
     const titles = buildPortfolio(videos).map((piece) => piece.title);
     expect(titles[0]).toBe("Opening Night");
-    expect(titles[2]).toBe("Jean-Michel Basquiat's Crowns (Peso Neto)");
+    expect(titles[2]).toBe("MSC Cruises");
+    expect(titles[9]).toBe("Jean-Michel Basquiat's Crowns (Peso Neto)");
   });
 
   it("plays the MJ the Musical social promo from Vimeo", () => {

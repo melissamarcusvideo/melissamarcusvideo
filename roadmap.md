@@ -18,4 +18,5 @@
 - [x] Rename item 11 to "MJ the Musical" with subtitle "Select social media cuts"
 - [x] Set item 03's subtitle to "Sotheby's"
 - [x] Set item 03's underlying client to "Sotheby's"
+- [x] Swap items 03 and 10 (MSC Cruises third, Basquiat tenth)
 - [x] Add Vimeo video 1252750221 as the second click-through edit in item 11
