@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildPortfolio, type PortfolioEntry } from "./portfolio";
+import { buildPortfolio, pieceSubtitle, type PortfolioEntry } from "./portfolio";
 import { embedUrl, isVerticalVideo, parseVideoUrl } from "./video";
 import { videos } from "@/data/videos";
 
@@ -32,9 +32,17 @@ describe("portfolio", () => {
     expect(titles[2]).toBe("Jean-Michel Basquiat's Crowns (Peso Neto)");
   });
 
-  it("plays the MJTV social promo from Vimeo", () => {
-    const piece = buildPortfolio(videos).find((p) => p.title === "MJTV Social Promo");
+  it("plays the MJ the Musical social promo from Vimeo", () => {
+    const piece = buildPortfolio(videos).find((p) => p.title === "MJ the Musical");
     expect(piece?.video).toEqual({ provider: "vimeo", id: "1249555125" });
+  });
+
+  it("shows the MJ piece's own subtitle and client · category everywhere else", () => {
+    const pieces = buildPortfolio(videos);
+    const mj = pieces.find((p) => p.title === "MJ the Musical");
+    const ford = pieces.find((p) => p.title === "Ford Philanthropy");
+    expect(mj && pieceSubtitle(mj)).toBe("select social media cuts");
+    expect(ford && pieceSubtitle(ford)).toBe("Ford · Brand");
   });
 
   it("keeps both Ford videos in item 04, original first", () => {

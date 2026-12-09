@@ -1,5 +1,5 @@
 import { Play } from "lucide-react";
-import type { PortfolioPiece } from "@/lib/portfolio";
+import { pieceSubtitle, type PortfolioPiece } from "@/lib/portfolio";
 
 interface Props {
   piece: PortfolioPiece;
@@ -15,7 +15,7 @@ export function VideoCard({ piece, index, onPlay }: Props) {
       onClick={onPlay}
       className="group block w-full cursor-pointer text-left animate-rise focus-visible:outline-none"
       style={{ animationDelay: `${120 + index * 70}ms` }}
-      aria-label={`Play ${piece.title} for ${piece.client}`}
+      aria-label={`Play ${piece.title}${piece.subtitle ? "" : ` for ${piece.client}`}`}
     >
       <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-muted ring-offset-4 ring-offset-background transition-shadow duration-500 ease-soft group-hover:shadow-lift group-focus-visible:ring-2 group-focus-visible:ring-ring">
         <img
@@ -35,9 +35,7 @@ export function VideoCard({ piece, index, onPlay }: Props) {
         <span className="eyebrow tabular-nums">{number}</span>
         <div className="min-w-0 flex-1">
           <h3 className="font-display text-2xl leading-tight text-foreground">{piece.title}</h3>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {piece.client} <span aria-hidden>·</span> {piece.category}
-          </p>
+          <p className="mt-1 text-sm text-muted-foreground">{pieceSubtitle(piece)}</p>
         </div>
       </div>
     </button>

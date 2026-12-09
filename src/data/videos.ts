@@ -90,9 +90,10 @@ export const videos: PortfolioEntry[] = [
     cover: mscSuperbowl.url,
   },
   {
-    title: "MJTV Social Promo",
+    title: "MJ the Musical",
     client: "MJ the Musical",
     category: "Social",
+    subtitle: "select social media cuts",
     url: "https://vimeo.com/1249555125",
     cover: mjKeyart.url,
     vertical: true,

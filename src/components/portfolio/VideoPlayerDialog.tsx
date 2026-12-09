@@ -2,7 +2,7 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useState } from "react";
 import { embedUrl, isVerticalVideo, type ParsedVideo } from "@/lib/video";
-import type { PortfolioPiece } from "@/lib/portfolio";
+import { pieceSubtitle, type PortfolioPiece } from "@/lib/portfolio";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -38,7 +38,7 @@ function PlayerContent({ piece }: { piece: PortfolioPiece }) {
         <iframe
           key={`${piece.key}-${activeIndex}`}
           src={embedUrl(activeVideo)}
-          title={`${piece.title}${hasMultipleEdits ? ` — Edit ${activeIndex + 1}` : ""} — ${piece.client}`}
+          title={`${piece.title}${hasMultipleEdits ? ` — Edit ${activeIndex + 1}` : ""}${piece.subtitle ? "" : ` — ${piece.client}`}`}
           className="h-full w-full"
           allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
           allowFullScreen
@@ -90,7 +90,7 @@ function PlayerContent({ piece }: { piece: PortfolioPiece }) {
             {piece.title}
           </DialogPrimitive.Title>
           <DialogPrimitive.Description className="mt-1 text-sm opacity-70">
-            {piece.client} · {piece.category}
+            {pieceSubtitle(piece)}
             {hasMultipleEdits ? ` · Edit ${activeIndex + 1} of ${editCount}` : ""}
           </DialogPrimitive.Description>
         </div>

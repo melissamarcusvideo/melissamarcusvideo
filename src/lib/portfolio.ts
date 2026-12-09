@@ -14,6 +14,8 @@ export interface PortfolioEntry {
   vertical?: boolean;
   /** Player shape for tall videos, e.g. "9/16" or "4/5"; defaults to 9/16 */
   ratio?: string;
+  /** Line shown under the title instead of "client · category" */
+  subtitle?: string;
 }
 
 export interface PortfolioPiece extends PortfolioEntry {
@@ -39,4 +41,9 @@ export function buildPortfolio(entries: PortfolioEntry[]): PortfolioPiece[] {
     pieces.push({ ...entry, video, videos: [video, ...additionalVideos], coverSrc, key: `piece-${pieces.length}` });
   }
   return pieces;
+}
+
+/** The line shown under a piece's title: a custom subtitle, or "client · category". */
+export function pieceSubtitle(piece: PortfolioEntry): string {
+  return piece.subtitle ?? `${piece.client} · ${piece.category}`;
 }

@@ -15,3 +15,4 @@
 - [ ] Connect melissamarcusvideo.com — blocked: needs a paid plan (upgrade under Settings → Plans & credits)
 - [x] Replace item 04 Ford cover with the Ford Philanthropy logo centered on off-white
 - [x] Swap items 01 and 03 (Opening Night first, Basquiat third)
+- [x] Rename item 11 to "MJ the Musical" with subtitle "select social media cuts"
