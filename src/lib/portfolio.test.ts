@@ -60,11 +60,12 @@ describe("portfolio", () => {
     expect(ford && pieceSubtitle(ford)).toBe("Ford · Brand");
   });
 
-  it("keeps both Ford videos in item 04, original first", () => {
+  it("keeps all three Ford videos in item 04, original first", () => {
     const piece = buildPortfolio(videos)[3];
     expect(piece?.videos).toEqual([
       { provider: "vimeo", id: "1249553680" },
       { provider: "vimeo", id: "1252594534" },
+      { provider: "vimeo", id: "1253953242" },
     ]);
   });
 

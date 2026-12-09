@@ -44,7 +44,7 @@ export const videos: PortfolioEntry[] = [
     client: "Ford",
     category: "Brand",
     url: "https://vimeo.com/1249553680",
-    additionalUrls: ["https://vimeo.com/1252594534"],
+    additionalUrls: ["https://vimeo.com/1252594534", "https://vimeo.com/1253953242"],
     cover: fordPhilanthropy.url,
   },
   {
