@@ -41,7 +41,7 @@ describe("portfolio", () => {
     const pieces = buildPortfolio(videos);
     const mj = pieces.find((p) => p.title === "MJ the Musical");
     const ford = pieces.find((p) => p.title === "Ford Philanthropy");
-    expect(mj && pieceSubtitle(mj)).toBe("select social media cuts");
+    expect(mj && pieceSubtitle(mj)).toBe("Select social media cuts");
     expect(ford && pieceSubtitle(ford)).toBe("Ford · Brand");
   });
 
