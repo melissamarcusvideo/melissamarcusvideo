@@ -13,3 +13,4 @@
 - [x] Add Vimeo video 1252594534 as the second click-through video in item 04
 - [x] Consolidate the two MSC Cruises items into one piece: title "MSC Cruises", subtitle "Let's Holiday Superbowl LIX Social Campaign", Superbowl cover, 4 click-through edits
 - [ ] Connect melissamarcusvideo.com — blocked: needs a paid plan (upgrade under Settings → Plans & credits)
+- [x] Replace item 04 Ford cover with the Ford Philanthropy logo centered on off-white

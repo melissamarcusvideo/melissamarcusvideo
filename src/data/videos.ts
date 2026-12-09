@@ -7,7 +7,7 @@ import shuk from "@/assets/covers/shuk.jpg.asset.json";
 import meanGirls from "@/assets/covers/mean-girls.jpg.asset.json";
 import patekPhilippe from "@/assets/covers/patek-philippe.jpg.asset.json";
 import michaelChow from "@/assets/covers/michael-chow.jpg.asset.json";
-import fordHabitat from "@/assets/covers/ford-habitat.jpg.asset.json";
+import fordPhilanthropy from "@/assets/covers/ford-philanthropy.jpg.asset.json";
 import mscSuperbowl from "@/assets/covers/msc-superbowl.jpg.asset.json";
 import mjKeyart from "@/assets/covers/mj-keyart.jpg.asset.json";
 
@@ -40,7 +40,7 @@ export const videos: PortfolioEntry[] = [
     category: "Brand",
     url: "https://vimeo.com/1249553680",
     additionalUrls: ["https://vimeo.com/1252594534"],
-    cover: fordHabitat.url,
+    cover: fordPhilanthropy.url,
   },
   {
     title: "Tag Heuer x Steve McQueen",
