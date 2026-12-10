@@ -42,11 +42,14 @@ describe("portfolio", () => {
     expect(pieces[0] && pieceSubtitle(pieces[0])).toBe("Coming soon");
   });
 
-  it("shows Selected Social Media Cuts last, with no video until one is added", () => {
-    const pieces = buildPortfolio(videos);
-    const last = pieces.at(-1);
+  it("plays both Selected Social Media Cuts edits from Vimeo, tall", () => {
+    const last = buildPortfolio(videos).at(-1);
     expect(last?.title).toBe("Selected Social Media Cuts");
-    expect(last?.videos).toEqual([]);
+    expect(last?.videos).toEqual([
+      { provider: "vimeo", id: "1252586400" },
+      { provider: "vimeo", id: "1253942056" },
+    ]);
+    expect(pieceSubtitle(last!)).toBe("Social");
   });
 
   it("shows Opening Night first, MJ the Musical sixth and Basquiat last after the move", () => {

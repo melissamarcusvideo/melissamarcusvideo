@@ -106,7 +106,10 @@ export const videos: PortfolioEntry[] = [
     title: "Selected Social Media Cuts",
     client: "Social",
     category: "Social",
-    subtitle: "Coming soon",
+    subtitle: "Social",
+    url: "https://vimeo.com/1252586400",
+    additionalUrls: ["https://vimeo.com/1253942056"],
     cover: selectedSocial.url,
+    vertical: true,
   },
 ];
