@@ -42,12 +42,13 @@ describe("portfolio", () => {
     expect(pieces[0] && pieceSubtitle(pieces[0])).toBe("Coming soon");
   });
 
-  it("plays both Selected Social Media Cuts edits from Vimeo, tall", () => {
+  it("plays all three Selected Social Media Cuts edits from Vimeo, tall", () => {
     const last = buildPortfolio(videos).at(-1);
     expect(last?.title).toBe("Selected Social Media Cuts");
     expect(last?.videos).toEqual([
       { provider: "vimeo", id: "1252586400" },
       { provider: "vimeo", id: "1253942056" },
+      { provider: "vimeo", id: "1249557555" },
     ]);
     expect(pieceSubtitle(last!)).toBe("Social");
   });
