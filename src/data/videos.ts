@@ -108,10 +108,7 @@ export const videos: PortfolioEntry[] = [
     category: "Social",
     subtitle: "Social",
     url: "https://vimeo.com/1252586400",
-    additionalUrls: [
-      "https://vimeo.com/1253942056",
-      "https://vimeo.com/1249557555",
-    ],
+    additionalUrls: ["https://vimeo.com/1253942056"],
     cover: selectedSocial.url,
     vertical: true,
   },
