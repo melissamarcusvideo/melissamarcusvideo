@@ -64,10 +64,14 @@ describe("portfolio", () => {
     expect(piece?.video).toEqual({ provider: "vimeo", id: "1249555125" });
   });
 
-  it("shows both MJ edits with their own player shapes", () => {
+  it("shows all three MJ edits with their own player shapes", () => {
     const piece = buildPortfolio(videos).find((p) => p.title === "MJ the Musical");
-    expect(piece?.videos.map((video) => video.id)).toEqual(["1249555125", "1252750221"]);
-    expect(piece?.videoRatios).toEqual(["4/5", "9/16"]);
+    expect(piece?.videos.map((video) => video.id)).toEqual([
+      "1249555125",
+      "1252750221",
+      "1254094904",
+    ]);
+    expect(piece?.videoRatios).toEqual(["4/5", "9/16", "9/16"]);
   });
 
   it("shows Sotheby's under the Basquiat piece", () => {

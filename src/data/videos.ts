@@ -61,10 +61,13 @@ export const videos: PortfolioEntry[] = [
     category: "Social",
     subtitle: "Select social media cuts",
     url: "https://vimeo.com/1249555125",
-    additionalUrls: ["https://vimeo.com/1252750221"],
+    additionalUrls: [
+      "https://vimeo.com/1252750221",
+      "https://vimeo.com/1254094904",
+    ],
     cover: mjKeyart.url,
     vertical: true,
-    videoRatios: ["4/5", "9/16"],
+    videoRatios: ["4/5", "9/16", "9/16"],
   },
   {
     title: "The Shuk Music Group",

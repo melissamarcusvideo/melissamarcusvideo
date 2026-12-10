@@ -24,3 +24,4 @@
 - [x] Add Vimeo video 1253953242 as the third click-through edit in item 04
 - [x] Change hero headline to "Visual Buzz for Arts, Culture & Purpose" and the subheader to the new crafting copy
 - [ ] Add item 12 "Selected Social Media Cuts" — cover done, two videos in (Vimeo 1252586400, 1253942056), more content expected
+- [ ] Third edit on MJ the Musical (Vimeo 1254094904) — added as tile 06, waiting on Melissa to confirm that's the tile she meant by "item 11"
