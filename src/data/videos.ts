@@ -10,6 +10,7 @@ import michaelChow from "@/assets/covers/michael-chow.jpg.asset.json";
 import fordPhilanthropy from "@/assets/covers/ford-philanthropy.jpg.asset.json";
 import mscSuperbowl from "@/assets/covers/msc-superbowl.jpg.asset.json";
 import mjKeyart from "@/assets/covers/mj-keyart.jpg.asset.json";
+import selectedSocial from "@/assets/covers/selected-social.jpg.asset.json";
 
 /** Portfolio pieces, shown in this order. */
 export const videos: PortfolioEntry[] = [
@@ -100,5 +101,12 @@ export const videos: PortfolioEntry[] = [
     subtitle: "Sotheby's",
     url: "https://www.youtube.com/watch?v=39PLYD67v4E",
     cover: basquiat.url,
+  },
+  {
+    title: "Selected Social Media Cuts",
+    client: "Social",
+    category: "Social",
+    subtitle: "Coming soon",
+    cover: selectedSocial.url,
   },
 ];

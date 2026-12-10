@@ -4,8 +4,8 @@ export interface PortfolioEntry {
   title: string;
   client: string;
   category: string;
-  /** YouTube, Vimeo, Adobe or Facebook player link */
-  url: string;
+  /** YouTube, Vimeo, Adobe or Facebook player link; omit until the video is ready */
+  url?: string;
   /** Additional edits that play inside the same portfolio piece */
   additionalUrls?: string[];
   /** Cover image; YouTube/Vimeo fall back to the video's own thumbnail */
@@ -22,25 +22,32 @@ export interface PortfolioEntry {
 
 export interface PortfolioPiece extends PortfolioEntry {
   key: string;
-  video: ParsedVideo;
+  /** Null for a piece whose video has not been added yet */
+  video: ParsedVideo | null;
   videos: ParsedVideo[];
   coverSrc: string;
 }
 
 /**
  * Keeps entries that can be played and have a cover, in the order given.
+ * An entry with no link at all is kept as a coming-soon tile; a link we cannot
+ * play is dropped.
  */
 export function buildPortfolio(entries: PortfolioEntry[]): PortfolioPiece[] {
   const pieces: PortfolioPiece[] = [];
   for (const entry of entries) {
-    const video = parseVideoUrl(entry.url);
-    if (!video) continue;
-    const additionalVideos = (entry.additionalUrls ?? [])
+    const url = entry.url?.trim();
+    const primary = url ? parseVideoUrl(url) : null;
+    const extras = (entry.additionalUrls ?? [])
       .map(parseVideoUrl)
-      .filter((additionalVideo): additionalVideo is ParsedVideo => additionalVideo !== null);
-    const coverSrc = entry.cover ?? thumbnailUrl(video);
+      .filter((video): video is ParsedVideo => video !== null);
+    const videos = primary ? [primary, ...extras] : extras;
+    const hasLink = Boolean(url) || (entry.additionalUrls?.length ?? 0) > 0;
+    if (hasLink && videos.length === 0) continue;
+    const first = videos[0];
+    const coverSrc = entry.cover ?? (first ? thumbnailUrl(first) : null);
     if (!coverSrc) continue;
-    pieces.push({ ...entry, video, videos: [video, ...additionalVideos], coverSrc, key: `piece-${pieces.length}` });
+    pieces.push({ ...entry, video: first ?? null, videos, coverSrc, key: `piece-${pieces.length}` });
   }
   return pieces;
 }

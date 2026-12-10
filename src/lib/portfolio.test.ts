@@ -26,6 +26,29 @@ describe("portfolio", () => {
     expect(buildPortfolio(videos)).toHaveLength(videos.length);
   });
 
+  it("keeps a piece with no video yet as a coming-soon tile", () => {
+    const pieces = buildPortfolio([
+      {
+        title: "Selected Social Media Cuts",
+        client: "Social",
+        category: "Social",
+        subtitle: "Coming soon",
+        cover: "https://example.com/cover.jpg",
+      },
+    ]);
+    expect(pieces).toHaveLength(1);
+    expect(pieces[0]?.videos).toEqual([]);
+    expect(pieces[0]?.video).toBeNull();
+    expect(pieces[0] && pieceSubtitle(pieces[0])).toBe("Coming soon");
+  });
+
+  it("shows Selected Social Media Cuts last, with no video until one is added", () => {
+    const pieces = buildPortfolio(videos);
+    const last = pieces.at(-1);
+    expect(last?.title).toBe("Selected Social Media Cuts");
+    expect(last?.videos).toEqual([]);
+  });
+
   it("shows Opening Night first, MJ the Musical sixth and Basquiat last after the move", () => {
     const titles = buildPortfolio(videos).map((piece) => piece.title);
     expect(titles[0]).toBe("Opening Night");
@@ -69,8 +92,7 @@ describe("portfolio", () => {
     ]);
   });
 
-  it("shows the Let's Holiday film with all three Superbowl social edits as one piece", () => {
-    const msc = buildPortfolio(videos).filter((piece) => piece.title === "MSC Cruises");
+  it("shows the Let's Holiday film with all three Superbowl social edits as one piece", () => {    const msc = buildPortfolio(videos).filter((piece) => piece.title === "MSC Cruises");
     expect(msc).toHaveLength(1);
     expect(msc[0]?.client).toBe("Let's Holiday Superbowl LIX Social Campaign");
     expect(msc[0]?.videos.map((video) => video.id)).toEqual([

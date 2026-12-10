@@ -23,3 +23,4 @@
 - [x] Move MJ the Musical to item 06, right after Tag Heuer x Steve McQueen
 - [x] Add Vimeo video 1253953242 as the third click-through edit in item 04
 - [x] Change hero headline to "Visual Buzz for Arts, Culture & Purpose" and the subheader to the new crafting copy
+- [ ] Add item 12 "Selected Social Media Cuts" — cover done, waiting on Melissa's video content

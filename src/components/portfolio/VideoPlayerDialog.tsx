@@ -25,6 +25,7 @@ function playerFrame(piece: PortfolioPiece, video: ParsedVideo, index: number) {
 function PlayerContent({ piece }: { piece: PortfolioPiece }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const activeVideo = piece.videos[activeIndex] ?? piece.video;
+  if (!activeVideo) return null;
   const editCount = piece.videos.length;
   const hasMultipleEdits = editCount > 1;
   const goToEdit = (index: number) => setActiveIndex((index + editCount) % editCount);
