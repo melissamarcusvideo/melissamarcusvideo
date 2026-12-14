@@ -14,7 +14,11 @@ export function VideoCard({ piece, index, onPlay }: Props) {
 
   const tile = (
     <>
-      <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-muted ring-offset-4 ring-offset-background transition-shadow duration-500 ease-soft group-hover:shadow-lift group-focus-visible:ring-2 group-focus-visible:ring-ring">
+      <div
+        className={`relative aspect-[4/3] overflow-hidden rounded-sm bg-muted ring-offset-4 ring-offset-background transition-shadow duration-500 ease-soft group-hover:shadow-lift group-focus-visible:ring-2 group-focus-visible:ring-ring ${
+          piece.coverFrame ? "border border-border shadow-lift" : ""
+        }`}
+      >
         <img
           src={piece.coverSrc}
           alt=""

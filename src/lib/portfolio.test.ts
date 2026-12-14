@@ -26,6 +26,21 @@ describe("portfolio", () => {
     expect(buildPortfolio(videos)).toHaveLength(videos.length);
   });
 
+  it("serves every portfolio cover from a lowercase public image path", () => {
+    for (const piece of buildPortfolio(videos)) {
+      expect(piece.coverSrc, piece.title).toMatch(/^\/images\/[a-z0-9-]+\.jpg$/);
+    }
+  });
+
+  it("frames only the Ford Philanthropy cover in item 04", () => {
+    const pieces = buildPortfolio(videos);
+    expect(pieces[3]?.title).toBe("Ford Philanthropy");
+    expect(pieces[3]?.coverFrame).toBe(true);
+    expect(pieces.filter((piece) => piece.coverFrame).map((piece) => piece.title)).toEqual([
+      "Ford Philanthropy",
+    ]);
+  });
+
   it("keeps a piece with no video yet as a coming-soon tile", () => {
     const pieces = buildPortfolio([
       {

@@ -25,3 +25,5 @@
 - [x] Change hero headline to "Visual Buzz for Arts, Culture & Purpose" and the subheader to the new crafting copy
 - [ ] Add item 12 "Selected Social Media Cuts" — cover done, three videos in (Vimeo 1252586400, 1253942056, 1254094904), more content expected
 - [x] Third edit (Vimeo 1254094904) moved from MJ the Musical to item 12 at Melissa's request
+- [x] Give item 04's cover a hairline frame and soft shadow
+- [x] Serve all covers from public/images with lowercase filenames and /images/... paths for Vercel

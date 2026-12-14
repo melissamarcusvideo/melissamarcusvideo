@@ -10,6 +10,8 @@ export interface PortfolioEntry {
   additionalUrls?: string[];
   /** Cover image; YouTube/Vimeo fall back to the video's own thumbnail */
   cover?: string;
+  /** Adds a hairline border and soft shadow to covers that blend into the page */
+  coverFrame?: boolean;
   /** True for tall (phone-shaped) videos */
   vertical?: boolean;
   /** Player shape for tall videos, e.g. "9/16" or "4/5"; defaults to 9/16 */

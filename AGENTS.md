@@ -31,5 +31,5 @@ use the editor.
 
 ## Project rules
 - Portfolio videos live in `src/data/videos.ts` and pass through `buildPortfolio` (`src/lib/portfolio.ts`), which drops unplayable entries and preserves order (no piece cap).
-- Cover images are CDN assets (`src/assets/covers/*.asset.json`); add new covers with `lovable-assets`, never commit binaries.
+- Cover images live in `public/images/` with lowercase filenames and are referenced as `/images/<filename>.<ext>`, so external deployments such as Vercel serve them without Lovable asset infrastructure.
 - Supported players are parsed in `src/lib/video.ts` (YouTube, Vimeo, plus Adobe/Facebook embeds that require a cover) — extend that parser rather than special-casing in components.
