@@ -35,7 +35,6 @@ export const videos: PortfolioEntry[] = [
     url: "https://vimeo.com/1249553680",
     additionalUrls: ["https://vimeo.com/1252594534", "https://vimeo.com/1253953242"],
     cover: "/images/ford-philanthropy.jpg",
-    coverFrame: true,
   },
   {
     title: "Tag Heuer x Steve McQueen",

@@ -1,6 +1,6 @@
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { embedUrl, isVerticalVideo, type ParsedVideo } from "@/lib/video";
 import { pieceSubtitle, type PortfolioPiece } from "@/lib/portfolio";
 import { cn } from "@/lib/utils";
@@ -25,16 +25,35 @@ function playerFrame(piece: PortfolioPiece, video: ParsedVideo, index: number) {
 function PlayerContent({ piece }: { piece: PortfolioPiece }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const activeVideo = piece.videos[activeIndex] ?? piece.video;
-  if (!activeVideo) return null;
   const editCount = piece.videos.length;
   const hasMultipleEdits = editCount > 1;
+
+  useEffect(() => {
+    if (!hasMultipleEdits) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "ArrowLeft") {
+        setActiveIndex((current) => (current - 1 + editCount) % editCount);
+      } else if (event.key === "ArrowRight") {
+        setActiveIndex((current) => (current + 1) % editCount);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [editCount, hasMultipleEdits]);
+
+  if (!activeVideo) return null;
   const goToEdit = (index: number) => setActiveIndex((index + editCount) % editCount);
   const frame = playerFrame(piece, activeVideo, activeIndex);
+  const iconButtonClass =
+    "flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-foreground/25 bg-card/85 text-foreground transition-colors hover:border-champagne hover:bg-card hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
   return (
     <>
       <div
-        className={cn("w-full shrink-0 overflow-hidden rounded-sm bg-foreground", frame.className)}
+        className={cn(
+          "w-full shrink-0 overflow-hidden rounded-sm border border-border/70 bg-background",
+          frame.className,
+        )}
         style={frame.style}
       >
         <iframe
@@ -48,16 +67,16 @@ function PlayerContent({ piece }: { piece: PortfolioPiece }) {
       </div>
 
       {hasMultipleEdits && (
-        <div className="mt-4 flex shrink-0 items-center justify-center gap-3 text-background">
+        <div className="mt-4 flex shrink-0 items-center justify-center gap-3 text-foreground">
           <button
             type="button"
             onClick={() => goToEdit(activeIndex - 1)}
-            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-background/30 transition-colors hover:bg-background hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background"
+            className={iconButtonClass}
             aria-label="Previous video"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
-          <div className="flex items-center gap-2" role="group" aria-label="Choose a video">
+          <div className="flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Choose a video">
             {piece.videos.map((video, index) => (
               <button
                 key={video.id}
@@ -65,10 +84,10 @@ function PlayerContent({ piece }: { piece: PortfolioPiece }) {
                 onClick={() => goToEdit(index)}
                 aria-pressed={activeIndex === index}
                 className={cn(
-                  "cursor-pointer rounded-full border px-4 py-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background",
+                  "cursor-pointer rounded-full border px-4 py-2 font-sans text-xs font-medium tracking-wide tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                   activeIndex === index
-                    ? "border-background bg-background text-foreground"
-                    : "border-background/30 text-background hover:bg-background/10",
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-foreground/25 bg-card/70 text-foreground/90 hover:border-champagne hover:text-champagne",
                 )}
               >
                 Edit {index + 1}
@@ -78,7 +97,7 @@ function PlayerContent({ piece }: { piece: PortfolioPiece }) {
           <button
             type="button"
             onClick={() => goToEdit(activeIndex + 1)}
-            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-background/30 transition-colors hover:bg-background hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background"
+            className={iconButtonClass}
             aria-label="Next video"
           >
             <ChevronRight className="h-4 w-4" />
@@ -86,17 +105,24 @@ function PlayerContent({ piece }: { piece: PortfolioPiece }) {
         </div>
       )}
 
-      <div className="mt-5 flex w-full max-w-6xl shrink-0 items-start justify-between gap-6 text-background">
+      <div className="mt-5 flex w-full max-w-6xl shrink-0 items-start justify-between gap-6 text-foreground">
         <div>
-          <DialogPrimitive.Title className="font-display text-2xl leading-tight sm:text-3xl">
+          <DialogPrimitive.Title className="font-display text-2xl leading-tight tracking-tight text-foreground sm:text-3xl">
             {piece.title}
           </DialogPrimitive.Title>
-          <DialogPrimitive.Description className="mt-1 text-sm opacity-70">
+          <DialogPrimitive.Description className="mt-1 font-sans text-sm text-muted-foreground">
             {pieceSubtitle(piece)}
-            {hasMultipleEdits ? ` · Edit ${activeIndex + 1} of ${editCount}` : ""}
+            {hasMultipleEdits && (
+              <>
+                {" · "}
+                <span className="text-champagne tabular-nums">
+                  Edit {activeIndex + 1} of {editCount}
+                </span>
+              </>
+            )}
           </DialogPrimitive.Description>
         </div>
-        <DialogPrimitive.Close className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-background/30 transition-colors hover:bg-background hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background">
+        <DialogPrimitive.Close className={iconButtonClass}>
           <X className="h-4 w-4" />
           <span className="sr-only">Close</span>
         </DialogPrimitive.Close>

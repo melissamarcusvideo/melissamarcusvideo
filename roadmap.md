@@ -29,4 +29,4 @@
 - [x] Serve all covers from public/images with lowercase filenames and /images/... paths for Vercel
 - [x] Change hero headline to "Melissa Marcus Video" — ink + italic dark gray
 - [x] Add art auctions and automotive brands to the hero subheader
-- [ ] Apply the minimalist Dark Cinema palette without changing fonts, sizes, layout, or grid spacing
+- [x] Apply the minimalist Dark Cinema palette without changing fonts, sizes, layout, or grid spacing

@@ -28,7 +28,7 @@ export function VideoCard({ piece, index, onPlay }: Props) {
         />
         {playable && (
           <span className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-500 ease-soft group-hover:opacity-100 group-focus-visible:opacity-100">
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-background/90 text-foreground backdrop-blur-sm">
+            <span className="flex h-14 w-14 items-center justify-center rounded-full border border-foreground/20 bg-background/90 text-foreground backdrop-blur-sm">
               <Play className="ml-0.5 h-5 w-5 fill-current" strokeWidth={0} />
             </span>
           </span>
@@ -37,7 +37,7 @@ export function VideoCard({ piece, index, onPlay }: Props) {
       <div className="mt-4 flex items-baseline gap-4">
         <span className="eyebrow tabular-nums">{number}</span>
         <div className="min-w-0 flex-1">
-          <h3 className="font-display text-2xl leading-tight text-foreground transition-colors group-hover:text-champagne">{piece.title}</h3>
+          <h3 className="font-display text-2xl leading-tight tracking-tight text-foreground transition-colors group-hover:text-champagne">{piece.title}</h3>
           <p className="mt-1 text-sm text-muted-foreground">{pieceSubtitle(piece)}</p>
         </div>
       </div>

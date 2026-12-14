@@ -53,7 +53,7 @@ function Resume() {
           <p className="eyebrow animate-rise">Resume</p>
           <div className="mt-6 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
             <div>
-              <h1 className="max-w-4xl font-display text-6xl leading-[1.02] tracking-tight animate-rise [animation-delay:80ms] sm:text-8xl">
+              <h1 className="max-w-4xl font-display text-5xl leading-[1.02] tracking-tight animate-rise [animation-delay:80ms] sm:text-7xl lg:text-8xl">
                 {resume.name}
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed animate-rise [animation-delay:160ms]">
@@ -67,7 +67,7 @@ function Resume() {
               href={site.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex w-fit items-center gap-3 rounded-full border border-border px-6 py-3 text-sm font-medium transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+              className="group inline-flex w-fit items-center gap-3 rounded-full border border-border px-6 py-3 text-sm font-medium transition-colors hover:border-champagne hover:bg-secondary hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
             >
               View LinkedIn
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 ease-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

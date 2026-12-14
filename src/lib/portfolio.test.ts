@@ -32,13 +32,11 @@ describe("portfolio", () => {
     }
   });
 
-  it("frames only the Ford Philanthropy cover in item 04", () => {
+  it("renders item 04 Ford Philanthropy without a cover border on the dark background", () => {
     const pieces = buildPortfolio(videos);
     expect(pieces[3]?.title).toBe("Ford Philanthropy");
-    expect(pieces[3]?.coverFrame).toBe(true);
-    expect(pieces.filter((piece) => piece.coverFrame).map((piece) => piece.title)).toEqual([
-      "Ford Philanthropy",
-    ]);
+    expect(pieces[3]?.coverFrame).toBeUndefined();
+    expect(pieces.filter((piece) => piece.coverFrame)).toEqual([]);
   });
 
   it("keeps a piece with no video yet as a coming-soon tile", () => {
