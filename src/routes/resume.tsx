@@ -28,18 +28,18 @@ function Resume() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 sm:px-10 sm:py-8">
-        <Link to="/" className="text-sm font-medium tracking-tight">
+        <Link to="/" className="text-sm font-medium tracking-tight transition-colors hover:text-champagne">
           {site.name} <span className="text-muted-foreground">| {site.role}</span>
         </Link>
         <nav className="flex items-center gap-4 text-sm sm:gap-6" aria-label="Main navigation">
           <Link
             to="/"
             hash="work"
-            className="hidden text-muted-foreground transition-colors hover:text-foreground sm:inline"
+            className="hidden text-muted-foreground transition-colors hover:text-champagne sm:inline"
           >
             Work
           </Link>
-          <Link to="/" hash="contact" className="text-muted-foreground transition-colors hover:text-foreground">
+          <Link to="/" hash="contact" className="text-muted-foreground transition-colors hover:text-champagne">
             Contact
           </Link>
           <Link to="/resume" aria-current="page" className="text-foreground underline underline-offset-4">
@@ -75,7 +75,7 @@ function Resume() {
           </div>
           <a
             href={`mailto:${site.email}`}
-            className="mt-8 inline-block text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+            className="mt-8 inline-block text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-champagne hover:underline"
           >
             {site.email}
           </a>
@@ -162,7 +162,7 @@ function Resume() {
 
       <footer className="mx-auto flex max-w-7xl items-center justify-between border-t border-border px-6 py-8 text-xs text-muted-foreground sm:px-10">
         <span>© {site.name} 2026</span>
-        <Link to="/" className="transition-colors hover:text-foreground">
+        <Link to="/" className="transition-colors hover:text-champagne">
           Back to portfolio ↑
         </Link>
       </footer>

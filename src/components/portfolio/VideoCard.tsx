@@ -15,8 +15,8 @@ export function VideoCard({ piece, index, onPlay }: Props) {
   const tile = (
     <>
       <div
-        className={`relative aspect-[4/3] overflow-hidden rounded-sm bg-muted ring-offset-4 ring-offset-background transition-shadow duration-500 ease-soft group-hover:shadow-lift group-focus-visible:ring-2 group-focus-visible:ring-ring ${
-          piece.coverFrame ? "border border-border shadow-lift" : ""
+        className={`relative aspect-[4/3] overflow-hidden rounded-sm bg-muted ring-offset-4 ring-offset-background group-focus-visible:ring-2 group-focus-visible:ring-ring ${
+          piece.coverFrame ? "border border-border" : ""
         }`}
       >
         <img
@@ -24,7 +24,7 @@ export function VideoCard({ piece, index, onPlay }: Props) {
           alt=""
           loading={index < 2 ? "eager" : "lazy"}
           decoding="async"
-          className="h-full w-full object-cover transition-transform duration-700 ease-soft group-hover:scale-[1.03]"
+          className="h-full w-full object-cover transition-transform duration-700 ease-soft group-hover:scale-[1.02]"
         />
         {playable && (
           <span className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-500 ease-soft group-hover:opacity-100 group-focus-visible:opacity-100">
@@ -37,7 +37,7 @@ export function VideoCard({ piece, index, onPlay }: Props) {
       <div className="mt-4 flex items-baseline gap-4">
         <span className="eyebrow tabular-nums">{number}</span>
         <div className="min-w-0 flex-1">
-          <h3 className="font-display text-2xl leading-tight text-foreground">{piece.title}</h3>
+          <h3 className="font-display text-2xl leading-tight text-foreground transition-colors group-hover:text-champagne">{piece.title}</h3>
           <p className="mt-1 text-sm text-muted-foreground">{pieceSubtitle(piece)}</p>
         </div>
       </div>

@@ -35,17 +35,17 @@ function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 sm:px-10 sm:py-8">
-        <a href="#top" className="text-sm font-medium tracking-tight">
+        <a href="#top" className="text-sm font-medium tracking-tight transition-colors hover:text-champagne">
           {site.name} <span className="text-muted-foreground">| {site.role}</span>
         </a>
         <nav className="flex items-center gap-4 text-sm sm:gap-6" aria-label="Main navigation">
-          <a href="#work" className="hidden text-muted-foreground transition-colors hover:text-foreground sm:inline">
+          <a href="#work" className="hidden text-muted-foreground transition-colors hover:text-champagne sm:inline">
             Work
           </a>
-          <a href="#contact" className="text-muted-foreground transition-colors hover:text-foreground">
+          <a href="#contact" className="text-muted-foreground transition-colors hover:text-champagne">
             Contact
           </a>
-          <Link to="/resume" className="text-muted-foreground transition-colors hover:text-foreground">
+          <Link to="/resume" className="text-muted-foreground transition-colors hover:text-champagne">
             Resume
           </Link>
         </nav>
@@ -53,14 +53,14 @@ function Index() {
 
       <main id="top">
         <section className="mx-auto max-w-7xl px-6 pb-16 pt-14 sm:px-10 sm:pb-24 sm:pt-24">
-          <p className="eyebrow flex items-center gap-2 animate-rise">
+          <p className="eyebrow relative flex w-fit items-center gap-2 rounded-full animate-rise before:pointer-events-none before:absolute before:-inset-x-3 before:-inset-y-1.5 before:rounded-full before:border before:border-border before:content-['']">
             <span className="h-1.5 w-1.5 rounded-full bg-rec animate-rec" aria-hidden />
             Available for freelance
           </p>
           <h1 className="mt-6 max-w-4xl font-display text-5xl leading-[1.02] tracking-tight animate-rise sm:text-7xl lg:text-8xl [animation-delay:80ms]">
-            Melissa Marcus <em className="text-muted-foreground">Video</em>
+            Melissa Marcus <em className="text-champagne">Video</em>
           </h1>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground animate-rise [animation-delay:160ms]">
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-foreground animate-rise [animation-delay:160ms]">
             Crafting high-impact digital cuts for Broadway, global brands, art auctions, non-profits, and live entertainment.
           </p>
         </section>
@@ -82,7 +82,7 @@ function Index() {
             <h2 className="eyebrow">Contact</h2>
           </div>
           <p className="mt-10 max-w-3xl font-display text-4xl leading-[1.05] tracking-tight sm:text-6xl">
-            Have footage that needs a story? <em className="text-muted-foreground">Let's talk.</em>
+            Have footage that needs a story? <em className="text-champagne">Let's talk.</em>
           </p>
           <a
             href={`mailto:${site.email}`}
@@ -93,10 +93,10 @@ function Index() {
           </a>
           <p className="mt-5 text-sm text-muted-foreground">{site.email}</p>
           <div className="mt-8 flex gap-6 text-sm">
-            <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline">
+            <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="text-muted-foreground underline-offset-4 transition-colors hover:text-champagne hover:underline">
               Instagram @mayarifilms
             </a>
-            <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline">
+            <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="text-muted-foreground underline-offset-4 transition-colors hover:text-champagne hover:underline">
               LinkedIn
             </a>
           </div>
@@ -106,10 +106,10 @@ function Index() {
       <footer className="mx-auto flex max-w-7xl items-center justify-between border-t border-border px-6 py-8 text-xs text-muted-foreground sm:px-10">
         <span className="flex gap-4">
           <span>© {site.name} 2026</span>
-          <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-foreground">Instagram</a>
-          <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-foreground">LinkedIn</a>
+          <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-champagne">Instagram</a>
+          <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-champagne">LinkedIn</a>
         </span>
-        <a href="#top" className="transition-colors hover:text-foreground">
+        <a href="#top" className="transition-colors hover:text-champagne">
           Back to top ↑
         </a>
       </footer>
