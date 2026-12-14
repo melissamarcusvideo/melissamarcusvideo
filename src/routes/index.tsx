@@ -58,7 +58,7 @@ function Index() {
             Available for freelance
           </p>
           <h1 className="mt-6 max-w-4xl font-display text-5xl leading-[1.02] tracking-tight animate-rise sm:text-7xl lg:text-8xl [animation-delay:80ms]">
-            Visual Buzz <em className="text-muted-foreground">for Arts, Culture &amp; Purpose</em>
+            Melissa Marcus <em className="text-muted-foreground">Video</em>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground animate-rise [animation-delay:160ms]">
             Crafting high-impact digital cuts, Broadway trailers, and storytelling for theater, non-profits, and

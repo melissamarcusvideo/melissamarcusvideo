@@ -27,3 +27,4 @@
 - [x] Third edit (Vimeo 1254094904) moved from MJ the Musical to item 12 at Melissa's request
 - [x] Give item 04's cover a hairline frame and soft shadow
 - [x] Serve all covers from public/images with lowercase filenames and /images/... paths for Vercel
+- [x] Change hero headline to "Melissa Marcus Video" — ink + italic dark gray
