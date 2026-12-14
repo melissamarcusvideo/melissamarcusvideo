@@ -61,8 +61,8 @@ function Index() {
             Melissa Marcus <em className="text-muted-foreground">Video</em>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground animate-rise [animation-delay:160ms]">
-            Crafting high-impact digital cuts, Broadway trailers, and storytelling for theater, non-profits, and
-            cultural institutions. Always busy, always crafted, always sweet.
+            Crafting high-impact digital cuts, Broadway trailers, and storytelling for art auctions, automotive
+            brands, theater, non-profits, and cultural institutions. Always busy, always crafted, always sweet.
           </p>
         </section>
 
