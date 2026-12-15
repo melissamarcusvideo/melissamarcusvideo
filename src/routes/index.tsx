@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { VideoCard } from "@/components/portfolio/VideoCard";
@@ -63,13 +63,16 @@ function Index() {
           <a href="#top" className="text-sm font-medium tracking-tight transition-colors hover:text-champagne">
             {site.name} <span className="text-muted-foreground">| {site.role}</span>
           </a>
-          <nav className="flex items-center gap-6 text-sm" aria-label="Main navigation">
+          <nav className="flex items-center gap-4 text-sm sm:gap-6" aria-label="Main navigation">
             <a href="#work" className="text-muted-foreground transition-colors hover:text-champagne">
               Work
             </a>
             <a href="#contact" className="text-muted-foreground transition-colors hover:text-champagne">
               Contact
             </a>
+            <Link to="/resume" className="text-muted-foreground transition-colors hover:text-champagne">
+              Resume
+            </Link>
           </nav>
         </header>
 
