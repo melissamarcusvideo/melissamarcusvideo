@@ -62,9 +62,10 @@ export const videos: PortfolioEntry[] = [
     cover: "/images/shuk.jpg",
   },
   {
-    title: "Mean Girls the Musical UK Holiday Commerical",
+    title: "Mean Girls the Musical",
     client: "Mean Girls the Musical",
     category: "Theater",
+    subtitle: "West End | Holiday Streaming Ad",
     url: "https://vimeo.com/1249554701",
     cover: "/images/mean-girls.jpg",
   },
