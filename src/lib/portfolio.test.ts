@@ -147,13 +147,21 @@ describe("portfolio", () => {
     const featuredTitles = featured.map((piece) => piece.title);
     expect(featured).toHaveLength(pieces.length - 3);
     expect(featuredTitles).not.toContain("Jean-Michel Basquiat's Crowns (Peso Neto)");
-    expect(featured.map(pieceSubtitle)).not.toContain("West End UK Opening Night Edit");
+    expect(featuredTitles).not.toContain("Redwood Musical");
     expect(featuredTitles).not.toContain("Selected Social Media Cuts");
     expect(filterPortfolio(pieces, "Theater").map((piece) => piece.title)).toEqual([
       "Suffs the Musical",
       "MJ the Musical",
       "Mean Girls the Musical",
-      "Mean Girls the Musical",
+      "Redwood Musical",
+    ]);
+    const redwood = pieces.find((piece) => piece.title === "Redwood Musical");
+    expect(redwood?.fullVideoUrl).toBe("https://www.youtube.com/watch?v=13K-FFabE24");
+    const meanGirls = pieces.find((piece) => piece.title === "Mean Girls the Musical");
+    expect(meanGirls?.videos.map((video) => video.id)).toEqual(["1254039102", "1249554701"]);
+    expect(meanGirls?.videos.map((_, i) => videoLabel(meanGirls, i))).toEqual([
+      "West End Opening",
+      "Holiday CTV Ad",
     ]);
     expect(filterPortfolio(pieces, "Art").map((piece) => piece.title)).toEqual([
       "Jackson Pollock #7A",

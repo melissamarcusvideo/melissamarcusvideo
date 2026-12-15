@@ -1,7 +1,7 @@
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { embedUrl, isVerticalVideo, type ParsedVideo } from "@/lib/video";
+import { embedUrl, isVerticalVideo, parseVideoUrl, type ParsedVideo } from "@/lib/video";
 import { pieceSubtitle, videoLabel, type PortfolioPiece } from "@/lib/portfolio";
 import { cn } from "@/lib/utils";
 
@@ -24,12 +24,15 @@ function playerFrame(piece: PortfolioPiece, video: ParsedVideo, index: number) {
 
 function PlayerContent({ piece }: { piece: PortfolioPiece }) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const activeVideo = piece.videos[activeIndex] ?? piece.video;
+  const [showingFullVideo, setShowingFullVideo] = useState(false);
+  const fullVideo = piece.fullVideoUrl ? parseVideoUrl(piece.fullVideoUrl) : null;
+  const activeVideo =
+    showingFullVideo && fullVideo ? fullVideo : (piece.videos[activeIndex] ?? piece.video);
   const editCount = piece.videos.length;
   const hasMultipleEdits = editCount > 1;
 
   useEffect(() => {
-    if (!hasMultipleEdits) return;
+    if (!hasMultipleEdits || showingFullVideo) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "ArrowLeft") {
         setActiveIndex((current) => (current - 1 + editCount) % editCount);
@@ -39,13 +42,18 @@ function PlayerContent({ piece }: { piece: PortfolioPiece }) {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [editCount, hasMultipleEdits]);
+  }, [editCount, hasMultipleEdits, showingFullVideo]);
 
   if (!activeVideo) return null;
-  const goToEdit = (index: number) => setActiveIndex((index + editCount) % editCount);
+  const goToEdit = (index: number) => {
+    setShowingFullVideo(false);
+    setActiveIndex((index + editCount) % editCount);
+  };
   const activeLabel = videoLabel(piece, activeIndex);
   const hasCustomLabel = Boolean(piece.videoLabels?.[activeIndex]);
-  const frame = playerFrame(piece, activeVideo, activeIndex);
+  const frame = showingFullVideo
+    ? { className: "aspect-video max-w-6xl", style: undefined }
+    : playerFrame(piece, activeVideo, activeIndex);
   const iconButtonClass =
     "flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-foreground/25 bg-card/85 text-foreground transition-colors hover:border-champagne hover:bg-card hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
@@ -59,9 +67,9 @@ function PlayerContent({ piece }: { piece: PortfolioPiece }) {
         style={frame.style}
       >
         <iframe
-          key={`${piece.key}-${activeIndex}`}
+          key={showingFullVideo ? `${piece.key}-full` : `${piece.key}-${activeIndex}`}
           src={embedUrl(activeVideo)}
-          title={`${piece.title}${hasMultipleEdits ? ` — ${activeLabel}` : ""}${piece.subtitle ? "" : ` — ${piece.client}`}`}
+          title={`${piece.title}${showingFullVideo ? " — Full video" : hasMultipleEdits ? ` — ${activeLabel}` : ""}${piece.subtitle ? "" : ` — ${piece.client}`}`}
           className="h-full w-full"
           allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
           allowFullScreen
@@ -114,22 +122,67 @@ function PlayerContent({ piece }: { piece: PortfolioPiece }) {
           </DialogPrimitive.Title>
           <DialogPrimitive.Description className="mt-1 font-sans text-sm text-muted-foreground">
             {pieceSubtitle(piece)}
-            {hasMultipleEdits && (
+            {showingFullVideo ? (
               <>
                 {" · "}
-                <span className="text-champagne tabular-nums">
-                  {hasCustomLabel
-                    ? `${activeLabel} (${activeIndex + 1} of ${editCount})`
-                    : `Edit ${activeIndex + 1} of ${editCount}`}
-                </span>
+                <span className="text-champagne">Full video</span>
               </>
+            ) : (
+              hasMultipleEdits && (
+                <>
+                  {" · "}
+                  <span className="text-champagne tabular-nums">
+                    {hasCustomLabel
+                      ? `${activeLabel} (${activeIndex + 1} of ${editCount})`
+                      : `Edit ${activeIndex + 1} of ${editCount}`}
+                  </span>
+                </>
+              )
             )}
           </DialogPrimitive.Description>
         </div>
-        <DialogPrimitive.Close className={iconButtonClass}>
-          <X className="h-4 w-4" />
-          <span className="sr-only">Close</span>
-        </DialogPrimitive.Close>
+        <div className="flex shrink-0 items-center gap-3">
+          {fullVideo ? (
+            <button
+              type="button"
+              onClick={() => setShowingFullVideo((prev) => !prev)}
+              className={cn(
+                "inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border px-4 font-sans text-xs font-medium tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                showingFullVideo
+                  ? "border-primary bg-primary text-primary-foreground hover:bg-primary/90"
+                  : "border-foreground/25 bg-card/85 text-foreground hover:border-champagne hover:bg-card hover:text-champagne",
+              )}
+            >
+              {showingFullVideo ? (
+                <>
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  Back to short cut
+                </>
+              ) : (
+                <>
+                  <Play className="h-3 w-3 fill-current" strokeWidth={0} />
+                  Watch FULL video
+                </>
+              )}
+            </button>
+          ) : (
+            piece.fullVideoUrl && (
+              <a
+                href={piece.fullVideoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex h-10 items-center gap-2 rounded-full border border-foreground/25 bg-card/85 px-4 font-sans text-xs font-medium tracking-wide text-foreground transition-colors hover:border-champagne hover:bg-card hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                Watch FULL video
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 ease-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
+            )
+          )}
+          <DialogPrimitive.Close className={iconButtonClass}>
+            <X className="h-4 w-4" />
+            <span className="sr-only">Close</span>
+          </DialogPrimitive.Close>
+        </div>
       </div>
     </>
   );

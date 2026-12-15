@@ -32,6 +32,8 @@ export interface PortfolioEntry {
   videoLabels?: string[];
   /** Line shown under the title instead of "client · category" */
   subtitle?: string;
+  /** Optional external link to the full-length video shown inside the player modal */
+  fullVideoUrl?: string;
 }
 
 export interface PortfolioPiece extends PortfolioEntry {
