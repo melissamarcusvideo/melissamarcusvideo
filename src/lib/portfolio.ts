@@ -1,9 +1,17 @@
 import { parseVideoUrl, thumbnailUrl, type ParsedVideo } from "./video";
 
+export const PORTFOLIO_FILTERS = ["Featured", "Theater", "Brands", "Streaming Ads", "Social"] as const;
+export type PortfolioFilter = (typeof PORTFOLIO_FILTERS)[number];
+export type PortfolioTag = Exclude<PortfolioFilter, "Featured">;
+
 export interface PortfolioEntry {
   title: string;
   client: string;
   category: string;
+  /** Filter tabs this piece belongs to */
+  tags?: PortfolioTag[];
+  /** Exclude from the default "Featured" tab (shown only under its assigned filter tabs) */
+  hideFromFeatured?: boolean;
   /** YouTube, Vimeo, Adobe or Facebook player link; omit until the video is ready */
   url?: string;
   /** Additional edits that play inside the same portfolio piece */
@@ -18,6 +26,8 @@ export interface PortfolioEntry {
   ratio?: string;
   /** Player shape per video, in the same order as the piece's videos; wins over `ratio` */
   videoRatios?: string[];
+  /** Custom labels per video in a multi-video piece; defaults to "Edit 1", "Edit 2", ... */
+  videoLabels?: string[];
   /** Line shown under the title instead of "client · category" */
   subtitle?: string;
 }
@@ -57,4 +67,15 @@ export function buildPortfolio(entries: PortfolioEntry[]): PortfolioPiece[] {
 /** The line shown under a piece's title: a custom subtitle, or "client · category". */
 export function pieceSubtitle(piece: PortfolioEntry): string {
   return piece.subtitle ?? `${piece.client} · ${piece.category}`;
+}
+
+/** Display label for a single edit inside a multi-video piece. */
+export function videoLabel(piece: PortfolioEntry, index: number): string {
+  return piece.videoLabels?.[index] ?? `Edit ${index + 1}`;
+}
+
+/** Returns pieces matching the chosen portfolio filter, preserving order. */
+export function filterPortfolio(pieces: PortfolioPiece[], filter: PortfolioFilter): PortfolioPiece[] {
+  if (filter === "Featured") return pieces.filter((piece) => !piece.hideFromFeatured);
+  return pieces.filter((piece) => piece.tags?.includes(filter));
 }

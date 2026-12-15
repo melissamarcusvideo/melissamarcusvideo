@@ -2,7 +2,7 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { embedUrl, isVerticalVideo, type ParsedVideo } from "@/lib/video";
-import { pieceSubtitle, type PortfolioPiece } from "@/lib/portfolio";
+import { pieceSubtitle, videoLabel, type PortfolioPiece } from "@/lib/portfolio";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -43,6 +43,8 @@ function PlayerContent({ piece }: { piece: PortfolioPiece }) {
 
   if (!activeVideo) return null;
   const goToEdit = (index: number) => setActiveIndex((index + editCount) % editCount);
+  const activeLabel = videoLabel(piece, activeIndex);
+  const hasCustomLabel = Boolean(piece.videoLabels?.[activeIndex]);
   const frame = playerFrame(piece, activeVideo, activeIndex);
   const iconButtonClass =
     "flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-foreground/25 bg-card/85 text-foreground transition-colors hover:border-champagne hover:bg-card hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
@@ -59,7 +61,7 @@ function PlayerContent({ piece }: { piece: PortfolioPiece }) {
         <iframe
           key={`${piece.key}-${activeIndex}`}
           src={embedUrl(activeVideo)}
-          title={`${piece.title}${hasMultipleEdits ? ` — Edit ${activeIndex + 1}` : ""}${piece.subtitle ? "" : ` — ${piece.client}`}`}
+          title={`${piece.title}${hasMultipleEdits ? ` — ${activeLabel}` : ""}${piece.subtitle ? "" : ` — ${piece.client}`}`}
           className="h-full w-full"
           allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
           allowFullScreen
@@ -90,7 +92,7 @@ function PlayerContent({ piece }: { piece: PortfolioPiece }) {
                     : "border-foreground/25 bg-card/70 text-foreground/90 hover:border-champagne hover:text-champagne",
                 )}
               >
-                Edit {index + 1}
+                {videoLabel(piece, index)}
               </button>
             ))}
           </div>
@@ -116,7 +118,9 @@ function PlayerContent({ piece }: { piece: PortfolioPiece }) {
               <>
                 {" · "}
                 <span className="text-champagne tabular-nums">
-                  Edit {activeIndex + 1} of {editCount}
+                  {hasCustomLabel
+                    ? `${activeLabel} (${activeIndex + 1} of ${editCount})`
+                    : `Edit ${activeIndex + 1} of ${editCount}`}
                 </span>
               </>
             )}

@@ -1,17 +1,24 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { VideoCard } from "@/components/portfolio/VideoCard";
 import { VideoPlayerDialog } from "@/components/portfolio/VideoPlayerDialog";
 import { videos } from "@/data/videos";
 import { site } from "@/data/site";
-import { buildPortfolio, type PortfolioPiece } from "@/lib/portfolio";
+import {
+  buildPortfolio,
+  filterPortfolio,
+  PORTFOLIO_FILTERS,
+  type PortfolioFilter,
+  type PortfolioPiece,
+} from "@/lib/portfolio";
+import { cn } from "@/lib/utils";
 
 const pieces = buildPortfolio(videos);
 
 const TITLE = "Melissa Marcus | Video Editor — New York";
 const DESCRIPTION =
-  "Selected work by Melissa Marcus, a freelance video editor in Long Island City, New York — brand films, arts & culture, theater and social.";
+  "Digital marketing cuts for art auctions, Broadway, brands, and mission-driven work — selected video editing portfolio by Melissa Marcus in New York.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -31,6 +38,8 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const [playing, setPlaying] = useState<PortfolioPiece | null>(null);
+  const [activeFilter, setActiveFilter] = useState<PortfolioFilter>("Featured");
+  const visiblePieces = filterPortfolio(pieces, activeFilter);
 
   return (
     <div id="top" className="min-h-screen bg-background text-foreground">
@@ -43,26 +52,23 @@ function Index() {
             muted
             playsInline
             preload="auto"
-            className="h-full w-full object-cover opacity-[0.18] motion-reduce:hidden"
+            className="h-full w-full object-cover opacity-[0.28] motion-reduce:hidden"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/55 via-background/20 to-background" />
-          <div className="absolute inset-0 bg-gradient-to-r from-background/60 via-background/20 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-background/15 to-background" />
+          <div className="absolute inset-0 bg-gradient-to-r from-background/50 via-background/15 to-transparent" />
         </div>
 
         <header className="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-6 py-6 sm:px-10 sm:py-8">
           <a href="#top" className="text-sm font-medium tracking-tight transition-colors hover:text-champagne">
             {site.name} <span className="text-muted-foreground">| {site.role}</span>
           </a>
-          <nav className="flex items-center gap-4 text-sm sm:gap-6" aria-label="Main navigation">
-            <a href="#work" className="hidden text-muted-foreground transition-colors hover:text-champagne sm:inline">
+          <nav className="flex items-center gap-6 text-sm" aria-label="Main navigation">
+            <a href="#work" className="text-muted-foreground transition-colors hover:text-champagne">
               Work
             </a>
             <a href="#contact" className="text-muted-foreground transition-colors hover:text-champagne">
               Contact
             </a>
-            <Link to="/resume" className="text-muted-foreground transition-colors hover:text-champagne">
-              Resume
-            </Link>
           </nav>
         </header>
 
@@ -75,7 +81,7 @@ function Index() {
             Melissa Marcus <em className="text-champagne">Video</em>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-foreground animate-rise [animation-delay:160ms]">
-            Crafting high-impact digital cuts for Broadway, global brands, art auctions, non-profits, and live entertainment.
+            Digital marketing cuts for art auctions, Broadway, brands, and mission-driven work.
           </p>
         </section>
       </div>
@@ -85,11 +91,46 @@ function Index() {
         <section id="work" className="mx-auto max-w-7xl scroll-mt-8 px-6 sm:px-10">
           <div className="flex items-baseline justify-between border-t border-border pt-6">
             <h2 className="eyebrow">Selected work</h2>
-            <span className="eyebrow tabular-nums">{String(pieces.length).padStart(2, "0")} films</span>
+            <span className="eyebrow tabular-nums">
+              {String(visiblePieces.length).padStart(2, "0")} {visiblePieces.length === 1 ? "film" : "films"}
+            </span>
           </div>
+
+          <div
+            role="tablist"
+            aria-label="Filter work by category"
+            className="mt-6 flex items-center gap-6 overflow-x-auto whitespace-nowrap border-b border-border/60 sm:gap-7"
+          >
+            {PORTFOLIO_FILTERS.map((filter) => {
+              const isActive = activeFilter === filter;
+              return (
+                <button
+                  key={filter}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveFilter(filter)}
+                  className={cn(
+                    "-mb-px cursor-pointer border-b pb-3 text-sm font-medium tracking-tight transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background",
+                    isActive
+                      ? "border-foreground text-foreground"
+                      : "border-transparent text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  {filter}
+                </button>
+              );
+            })}
+          </div>
+
           <div className="mt-10 grid items-start gap-x-8 gap-y-14 md:grid-cols-2 md:gap-x-10 md:gap-y-20">
-            {pieces.map((piece, i) => (
-              <VideoCard key={piece.key} piece={piece} index={i} onPlay={() => setPlaying(piece)} />
+            {visiblePieces.map((piece, i) => (
+              <VideoCard
+                key={`${activeFilter}-${piece.key}`}
+                piece={piece}
+                index={i}
+                onPlay={() => setPlaying(piece)}
+              />
             ))}
           </div>
         </section>

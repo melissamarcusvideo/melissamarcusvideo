@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildPortfolio, pieceSubtitle, type PortfolioEntry } from "./portfolio";
+import { buildPortfolio, filterPortfolio, pieceSubtitle, videoLabel, type PortfolioEntry } from "./portfolio";
 import { embedUrl, isVerticalVideo, parseVideoUrl } from "./video";
 import { videos } from "@/data/videos";
 
@@ -55,15 +55,28 @@ describe("portfolio", () => {
     expect(pieces[0] && pieceSubtitle(pieces[0])).toBe("Coming soon");
   });
 
-  it("plays all three Selected Social Media Cuts edits from Vimeo, tall", () => {
+  it("plays all four Selected Social Media Cuts edits from Vimeo, tall", () => {
     const last = buildPortfolio(videos).at(-1);
     expect(last?.title).toBe("Selected Social Media Cuts");
     expect(last?.videos).toEqual([
       { provider: "vimeo", id: "1252586400" },
       { provider: "vimeo", id: "1253942056" },
       { provider: "vimeo", id: "1254094904" },
+      { provider: "vimeo", id: "1254038300" },
+    ]);
+    expect(last?.videos.map((_, i) => videoLabel(last, i))).toEqual([
+      "Mean Girls Musical",
+      "Vintage Watch Explainer",
+      "Empire State Building Holiday",
+      "Summit One Vanderbilt",
     ]);
     expect(pieceSubtitle(last!)).toBe("Social");
+  });
+
+  it("falls back to Edit N labels when a multi-video piece has no custom labels", () => {
+    const msc = buildPortfolio(videos).find((piece) => piece.title === "MSC Cruises");
+    expect(msc && videoLabel(msc, 0)).toBe("Edit 1");
+    expect(msc && videoLabel(msc, 1)).toBe("Edit 2");
   });
 
   it("shows Suffs the Musical first, MJ the Musical sixth and Basquiat eleventh", () => {
@@ -126,6 +139,29 @@ describe("portfolio", () => {
     const [film, ...reels] = buildPortfolio(videos).find((piece) => piece.title === "MSC Cruises")?.videos ?? [];
     expect(film ? isVerticalVideo(film) : null).toBe(false);
     expect(reels.map(isVerticalVideo)).toEqual([true, true, true]);
+  });
+
+  it("filters portfolio pieces cleanly for Featured, Theater, Brands, Streaming Ads, and Social", () => {
+    const pieces = buildPortfolio(videos);
+    expect(filterPortfolio(pieces, "Featured")).toHaveLength(pieces.length - 1);
+    expect(filterPortfolio(pieces, "Featured").map((piece) => piece.title)).not.toContain(
+      "Selected Social Media Cuts",
+    );
+    expect(filterPortfolio(pieces, "Theater").map((piece) => piece.title)).toEqual([
+      "Suffs the Musical",
+      "MJ the Musical",
+      "Mean Girls the Musical",
+    ]);
+    expect(filterPortfolio(pieces, "Brands").map((piece) => piece.title)).toEqual([
+      "MSC Cruises",
+      "Ford Philanthropy",
+    ]);
+    expect(filterPortfolio(pieces, "Streaming Ads").map((piece) => piece.title)).toEqual([
+      "Mean Girls the Musical",
+    ]);
+    expect(filterPortfolio(pieces, "Social").map((piece) => piece.title)).toEqual([
+      "Selected Social Media Cuts",
+    ]);
   });
 });
 
