@@ -1,4 +1,4 @@
-import { Play } from "lucide-react";
+import { ArrowUpRight, Play } from "lucide-react";
 import { pieceSubtitle, type PortfolioPiece } from "@/lib/portfolio";
 
 interface Props {
@@ -59,23 +59,43 @@ export function VideoCard({ piece, index, variant = "landscape", onPlay }: Props
     </>
   );
 
+  const pressLink = piece.press && (
+    <div className={isReel ? "mt-1.5 flex items-baseline gap-3" : "mt-2 flex items-baseline gap-4"}>
+      <span className="eyebrow invisible select-none tabular-nums" aria-hidden>
+        {number}
+      </span>
+      <a
+        href={piece.press.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group/press inline-flex items-center gap-1 font-sans text-xs font-medium tracking-wide text-champagne underline-offset-4 transition-opacity hover:underline"
+      >
+        {piece.press.label}
+        <ArrowUpRight className="h-3 w-3 transition-transform duration-300 ease-soft group-hover/press:-translate-y-0.5 group-hover/press:translate-x-0.5" />
+      </a>
+    </div>
+  );
+
   if (!playable) {
     return (
       <div className="block w-full text-left animate-rise" style={delay}>
         {tile}
+        {pressLink}
       </div>
     );
   }
 
   return (
-    <button
-      type="button"
-      onClick={onPlay}
-      className="group block w-full cursor-pointer text-left animate-rise focus-visible:outline-none"
-      style={delay}
-      aria-label={`Play ${piece.title}${piece.subtitle ? "" : ` for ${piece.client}`}`}
-    >
-      {tile}
-    </button>
+    <div className="block w-full text-left animate-rise" style={delay}>
+      <button
+        type="button"
+        onClick={onPlay}
+        className="group block w-full cursor-pointer text-left focus-visible:outline-none"
+        aria-label={`Play ${piece.title}${piece.subtitle ? "" : ` for ${piece.client}`}`}
+      >
+        {tile}
+      </button>
+      {pressLink}
+    </div>
   );
 }

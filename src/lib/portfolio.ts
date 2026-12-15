@@ -40,6 +40,11 @@ export interface PortfolioEntry {
   subtitle?: string;
   /** Optional external link to the full-length video shown inside the player modal */
   fullVideoUrl?: string;
+  /** Optional press feature badge/link shown under the subtitle and inside the player modal */
+  press?: {
+    label: string;
+    url: string;
+  };
 }
 
 export interface PortfolioPiece extends PortfolioEntry {

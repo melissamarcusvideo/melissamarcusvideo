@@ -141,7 +141,18 @@ function PlayerContent({ piece }: { piece: PortfolioPiece }) {
             )}
           </DialogPrimitive.Description>
         </div>
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="flex shrink-0 flex-wrap items-center justify-end gap-3">
+          {piece.press && (
+            <a
+              href={piece.press.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex h-10 items-center gap-2 rounded-full border border-champagne/40 bg-card/85 px-4 font-sans text-xs font-medium tracking-wide text-champagne transition-colors hover:border-champagne hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              {piece.press.label}
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 ease-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
+          )}
           {fullVideo ? (
             <button
               type="button"

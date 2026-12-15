@@ -169,6 +169,12 @@ export const videos: PortfolioEntry[] = [
     hideFromFeatured: true,
     subtitle: "Jordan Fisher: Becoming Evan Hansen",
     url: "https://vimeo.com/429704945",
+    additionalUrls: ["https://www.youtube.com/watch?v=KsRi-Aj9fQs"],
+    videoLabels: ["Becoming Evan Hansen", "Music Video"],
+    press: {
+      label: "Featured on Playbill",
+      url: "https://playbill.com/article/get-your-first-look-at-jordan-fisher-in-broadways-dear-evan-hansen",
+    },
     cover: "/images/dear-evan-hansen.jpg",
   },
   {

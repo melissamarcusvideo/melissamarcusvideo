@@ -184,6 +184,19 @@ describe("portfolio", () => {
     ]);
     const redwood = pieces.find((piece) => piece.title === "Redwood Musical");
     expect(redwood?.fullVideoUrl).toBe("https://www.youtube.com/watch?v=13K-FFabE24");
+    const deh = pieces.find((piece) => piece.title === "Dear Evan Hansen");
+    expect(deh?.videos).toEqual([
+      { provider: "vimeo", id: "429704945" },
+      { provider: "youtube", id: "KsRi-Aj9fQs" },
+    ]);
+    expect(deh?.videos.map((_, i) => videoLabel(deh, i))).toEqual([
+      "Becoming Evan Hansen",
+      "Music Video",
+    ]);
+    expect(deh?.press?.label).toBe("Featured on Playbill");
+    expect(deh?.press?.url).toBe(
+      "https://playbill.com/article/get-your-first-look-at-jordan-fisher-in-broadways-dear-evan-hansen",
+    );
     const meanGirls = pieces.find((piece) => piece.title === "Mean Girls the Musical");
     expect(meanGirls?.videos.map((video) => video.id)).toEqual([
       "1254039102",
