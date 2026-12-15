@@ -1,6 +1,6 @@
 import { parseVideoUrl, thumbnailUrl, type ParsedVideo } from "./video";
 
-export const PORTFOLIO_FILTERS = ["Featured", "Theater", "Brands", "Streaming Ads", "Social"] as const;
+export const PORTFOLIO_FILTERS = ["Featured", "Theater", "Art", "Brands", "Streaming Ads", "Social"] as const;
 export type PortfolioFilter = (typeof PORTFOLIO_FILTERS)[number];
 export type PortfolioTag = Exclude<PortfolioFilter, "Featured">;
 
@@ -10,6 +10,8 @@ export interface PortfolioEntry {
   category: string;
   /** Filter tabs this piece belongs to */
   tags?: PortfolioTag[];
+  /** Optional per-tab display order (lower numbers appear first within that tab) */
+  tabOrder?: Partial<Record<PortfolioTag, number>>;
   /** Exclude from the default "Featured" tab (shown only under its assigned filter tabs) */
   hideFromFeatured?: boolean;
   /** YouTube, Vimeo, Adobe or Facebook player link; omit until the video is ready */
@@ -74,8 +76,14 @@ export function videoLabel(piece: PortfolioEntry, index: number): string {
   return piece.videoLabels?.[index] ?? `Edit ${index + 1}`;
 }
 
-/** Returns pieces matching the chosen portfolio filter, preserving order. */
+/** Returns pieces matching the chosen portfolio filter, preserving default or per-tab order. */
 export function filterPortfolio(pieces: PortfolioPiece[], filter: PortfolioFilter): PortfolioPiece[] {
   if (filter === "Featured") return pieces.filter((piece) => !piece.hideFromFeatured);
-  return pieces.filter((piece) => piece.tags?.includes(filter));
+  return pieces
+    .filter((piece) => piece.tags?.includes(filter))
+    .sort(
+      (a, b) =>
+        (a.tabOrder?.[filter] ?? Number.MAX_SAFE_INTEGER) -
+        (b.tabOrder?.[filter] ?? Number.MAX_SAFE_INTEGER),
+    );
 }

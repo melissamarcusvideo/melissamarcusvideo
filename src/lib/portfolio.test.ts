@@ -112,7 +112,7 @@ describe("portfolio", () => {
     const pollock = pieces.find((p) => p.title === "Jackson Pollock #7A");
     expect(mj && pieceSubtitle(mj)).toBe("Select social media cuts");
     expect(ford && pieceSubtitle(ford)).toBe("Selected Social Cuts");
-    expect(pollock && pieceSubtitle(pollock)).toBe("Christie's · Arts & Culture");
+    expect(pollock && pieceSubtitle(pollock)).toBe("Christie's · Art Auctions");
   });
 
   it("keeps all three Ford videos in item 04, original first", () => {
@@ -141,16 +141,22 @@ describe("portfolio", () => {
     expect(reels.map(isVerticalVideo)).toEqual([true, true, true]);
   });
 
-  it("filters portfolio pieces cleanly for Featured, Theater, Brands, Streaming Ads, and Social", () => {
+  it("filters portfolio pieces cleanly for Featured, Theater, Art, Brands, Streaming Ads, and Social", () => {
     const pieces = buildPortfolio(videos);
-    expect(filterPortfolio(pieces, "Featured")).toHaveLength(pieces.length - 1);
-    expect(filterPortfolio(pieces, "Featured").map((piece) => piece.title)).not.toContain(
-      "Selected Social Media Cuts",
-    );
+    const featuredTitles = filterPortfolio(pieces, "Featured").map((piece) => piece.title);
+    expect(featuredTitles).toHaveLength(pieces.length - 2);
+    expect(featuredTitles).not.toContain("Jean-Michel Basquiat's Crowns (Peso Neto)");
+    expect(featuredTitles).not.toContain("Selected Social Media Cuts");
     expect(filterPortfolio(pieces, "Theater").map((piece) => piece.title)).toEqual([
       "Suffs the Musical",
       "MJ the Musical",
       "Mean Girls the Musical",
+    ]);
+    expect(filterPortfolio(pieces, "Art").map((piece) => piece.title)).toEqual([
+      "Jackson Pollock #7A",
+      "Jean-Michel Basquiat's Crowns (Peso Neto)",
+      "Tag Heuer x Steve McQueen",
+      "M aka Michael Chow",
     ]);
     expect(filterPortfolio(pieces, "Brands").map((piece) => piece.title)).toEqual([
       "MSC Cruises",
