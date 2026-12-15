@@ -33,26 +33,40 @@ function Index() {
   const [playing, setPlaying] = useState<PortfolioPiece | null>(null);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <header className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 sm:px-10 sm:py-8">
-        <a href="#top" className="text-sm font-medium tracking-tight transition-colors hover:text-champagne">
-          {site.name} <span className="text-muted-foreground">| {site.role}</span>
-        </a>
-        <nav className="flex items-center gap-4 text-sm sm:gap-6" aria-label="Main navigation">
-          <a href="#work" className="hidden text-muted-foreground transition-colors hover:text-champagne sm:inline">
-            Work
-          </a>
-          <a href="#contact" className="text-muted-foreground transition-colors hover:text-champagne">
-            Contact
-          </a>
-          <Link to="/resume" className="text-muted-foreground transition-colors hover:text-champagne">
-            Resume
-          </Link>
-        </nav>
-      </header>
+    <div id="top" className="min-h-screen bg-background text-foreground">
+      <div className="relative overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 select-none" aria-hidden="true">
+          <video
+            src="/videos/hero-loop.mp4"
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            className="h-full w-full object-cover opacity-[0.18] motion-reduce:hidden"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/55 via-background/20 to-background" />
+          <div className="absolute inset-0 bg-gradient-to-r from-background/60 via-background/20 to-transparent" />
+        </div>
 
-      <main id="top">
-        <section className="mx-auto max-w-7xl px-6 pb-16 pt-14 sm:px-10 sm:pb-24 sm:pt-24">
+        <header className="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-6 py-6 sm:px-10 sm:py-8">
+          <a href="#top" className="text-sm font-medium tracking-tight transition-colors hover:text-champagne">
+            {site.name} <span className="text-muted-foreground">| {site.role}</span>
+          </a>
+          <nav className="flex items-center gap-4 text-sm sm:gap-6" aria-label="Main navigation">
+            <a href="#work" className="hidden text-muted-foreground transition-colors hover:text-champagne sm:inline">
+              Work
+            </a>
+            <a href="#contact" className="text-muted-foreground transition-colors hover:text-champagne">
+              Contact
+            </a>
+            <Link to="/resume" className="text-muted-foreground transition-colors hover:text-champagne">
+              Resume
+            </Link>
+          </nav>
+        </header>
+
+        <section className="relative z-10 mx-auto max-w-7xl px-6 pb-16 pt-14 sm:px-10 sm:pb-24 sm:pt-24">
           <p className="eyebrow relative flex w-fit items-center gap-2 rounded-full animate-rise before:pointer-events-none before:absolute before:-inset-x-3 before:-inset-y-1.5 before:rounded-full before:border before:border-border before:content-['']">
             <span className="h-1.5 w-1.5 rounded-full bg-rec animate-rec" aria-hidden />
             Available for freelance
@@ -64,6 +78,9 @@ function Index() {
             Crafting high-impact digital cuts for Broadway, global brands, art auctions, non-profits, and live entertainment.
           </p>
         </section>
+      </div>
+
+      <main>
 
         <section id="work" className="mx-auto max-w-7xl scroll-mt-8 px-6 sm:px-10">
           <div className="flex items-baseline justify-between border-t border-border pt-6">
