@@ -183,11 +183,17 @@ describe("portfolio", () => {
     const redwood = pieces.find((piece) => piece.title === "Redwood Musical");
     expect(redwood?.fullVideoUrl).toBe("https://www.youtube.com/watch?v=13K-FFabE24");
     const meanGirls = pieces.find((piece) => piece.title === "Mean Girls the Musical");
-    expect(meanGirls?.videos.map((video) => video.id)).toEqual(["1254039102", "1249554701"]);
+    expect(meanGirls?.videos.map((video) => video.id)).toEqual([
+      "1254039102",
+      "1249554701",
+      "395541269",
+    ]);
     expect(meanGirls?.videos.map((_, i) => videoLabel(meanGirls, i))).toEqual([
       "West End Opening",
       "Holiday CTV Ad",
+      "Tina Fey",
     ]);
+    expect(meanGirls && pieceSubtitle(meanGirls)).toBe("Social Promotional Content");
     expect(filterPortfolio(pieces, "Art").map((piece) => piece.title)).toEqual([
       "Jackson Pollock #7A",
       "Jean-Michel Basquiat's Crowns (Peso Neto)",
@@ -220,7 +226,11 @@ describe("portfolio", () => {
     const theaterMeanGirls = filterPortfolio(pieces, "Theater").find(
       (piece) => piece.title === "Mean Girls the Musical",
     );
-    expect(theaterMeanGirls?.videos.map((video) => video.id)).toEqual(["1254039102", "1249554701"]);
+    expect(theaterMeanGirls?.videos.map((video) => video.id)).toEqual([
+      "1254039102",
+      "1249554701",
+      "395541269",
+    ]);
     expect(filterPortfolio(pieces, "Social").map((piece) => piece.title)).toEqual([
       "Mean Girls Musical",
       "Vintage Watch Explainer",
