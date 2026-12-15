@@ -161,7 +161,7 @@ function Resume() {
       </main>
 
       <footer className="mx-auto flex max-w-7xl items-center justify-between border-t border-border px-6 py-8 text-xs text-muted-foreground sm:px-10">
-        <span>© {site.name} 2026</span>
+        <span>© {site.name} 2027</span>
         <Link to="/" className="transition-colors hover:text-champagne">
           Back to portfolio ↑
         </Link>
