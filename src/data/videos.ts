@@ -3,9 +3,10 @@ import type { PortfolioEntry } from "@/lib/portfolio";
 /** Portfolio pieces, shown in this order. Covers are served from public/images. */
 export const videos: PortfolioEntry[] = [
   {
-    title: "Opening Night",
+    title: "Suffs the Musical",
     client: "Suffs the Musical",
     category: "Theater",
+    subtitle: "Opening Night Edit",
     url: "https://www-ccv.adobe.io/v1/player/ccv/SbzMGeeRaQC/embed?bgcolor=%23191919&api_key=BehancePro2View",
     cover: "/images/suffs.jpg",
   },

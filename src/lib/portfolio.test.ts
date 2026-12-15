@@ -66,9 +66,9 @@ describe("portfolio", () => {
     expect(pieceSubtitle(last!)).toBe("Social");
   });
 
-  it("shows Opening Night first, MJ the Musical sixth and Basquiat last after the move", () => {
+  it("shows Suffs the Musical first, MJ the Musical sixth and Basquiat eleventh", () => {
     const titles = buildPortfolio(videos).map((piece) => piece.title);
-    expect(titles[0]).toBe("Opening Night");
+    expect(titles[0]).toBe("Suffs the Musical");
     expect(titles[5]).toBe("MJ the Musical");
     expect(titles[10]).toBe("Jean-Michel Basquiat's Crowns (Peso Neto)");
   });
