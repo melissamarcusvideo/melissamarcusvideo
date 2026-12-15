@@ -1,26 +1,19 @@
-# Melissamarcusvideo
+# Melissa Marcus Video
 
-Make a single page video portfolio website. I am freelance video editor and want to show no more than 100 pieces.
+Single-page video editing portfolio built with React, TypeScript, Vite, TanStack Start, and Tailwind CSS.
 
-This project was built with [Lovable](https://lovable.dev).
+## Local development
 
-**Live app**: https://melissamarcusvideo.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/5a42e65d-fa54-43d8-b14e-fcbf73df2799).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Requires [Bun](https://bun.sh) (or Node.js):
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
 ```
+
+## Scripts
+
+- `bun run dev` — start the local dev server on `http://localhost:8080`
+- `bun run build` — build for production (auto-detects Vercel via Nitro)
+- `bun run test` — run unit tests with Vitest
+- `bun run lint` — lint with ESLint
