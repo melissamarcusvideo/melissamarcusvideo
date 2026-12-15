@@ -4,6 +4,8 @@ export interface ParsedVideo {
   provider: VideoProvider;
   /** Video id for YouTube/Vimeo; the full player link for other embeds */
   id: string;
+  /** Optional privacy hash for unlisted Vimeo videos */
+  hash?: string;
 }
 
 /** Other players we can show as-is (Adobe Portfolio video, Facebook video). */
@@ -31,8 +33,10 @@ export function parseVideoUrl(url: string): ParsedVideo | null {
     return m?.[1] ? { provider: "youtube", id: m[1] } : null;
   }
   if (host === "vimeo.com" || host === "player.vimeo.com") {
-    const m = u.pathname.match(/(?:^|\/)(\d{6,})(?:\/|$)/);
-    return m?.[1] ? { provider: "vimeo", id: m[1] } : null;
+    const m = u.pathname.match(/(?:^|\/)(\d{6,})(?:\/([a-zA-Z0-9]+))?(?:\/|$)/);
+    if (!m?.[1]) return null;
+    const hash = m[2] ?? u.searchParams.get("h") ?? undefined;
+    return hash ? { provider: "vimeo", id: m[1], hash } : { provider: "vimeo", id: m[1] };
   }
   if (EMBED_HOSTS.includes(host) || EMBED_HOSTS.includes(u.hostname.toLowerCase())) {
     return { provider: "embed", id: u.toString() };
@@ -54,8 +58,10 @@ export function isVerticalVideo(v: ParsedVideo): boolean {
 export function embedUrl(v: ParsedVideo): string {
   if (v.provider === "youtube")
     return `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&mute=0&rel=0&modestbranding=1`;
-  if (v.provider === "vimeo")
-    return `https://player.vimeo.com/video/${v.id}?autoplay=1&muted=0&title=0&byline=0&portrait=0`;
+  if (v.provider === "vimeo") {
+    const h = v.hash ? `h=${encodeURIComponent(v.hash)}&` : "";
+    return `https://player.vimeo.com/video/${v.id}?${h}autoplay=1&muted=0&title=0&byline=0&portrait=0`;
+  }
   const url = new URL(v.id);
   url.searchParams.set("mute", "0");
   return url.toString();

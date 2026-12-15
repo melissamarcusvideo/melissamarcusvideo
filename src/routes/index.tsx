@@ -40,6 +40,7 @@ function Index() {
   const [playing, setPlaying] = useState<PortfolioPiece | null>(null);
   const [activeFilter, setActiveFilter] = useState<PortfolioFilter>("Featured");
   const visiblePieces = filterPortfolio(pieces, activeFilter);
+  const isSocialGallery = activeFilter === "Social";
 
   return (
     <div id="top" className="min-h-screen bg-background text-foreground">
@@ -123,12 +124,20 @@ function Index() {
             })}
           </div>
 
-          <div className="mt-10 grid items-start gap-x-8 gap-y-14 md:grid-cols-2 md:gap-x-10 md:gap-y-20">
+          <div
+            className={cn(
+              "mt-10 grid items-start",
+              isSocialGallery
+                ? "grid-cols-2 gap-x-5 gap-y-10 sm:gap-x-7 sm:gap-y-14 lg:grid-cols-3 lg:gap-x-9"
+                : "gap-x-8 gap-y-14 md:grid-cols-2 md:gap-x-10 md:gap-y-20",
+            )}
+          >
             {visiblePieces.map((piece, i) => (
               <VideoCard
                 key={`${activeFilter}-${piece.key}`}
                 piece={piece}
                 index={i}
+                variant={isSocialGallery ? "reel" : "landscape"}
                 onPlay={() => setPlaying(piece)}
               />
             ))}

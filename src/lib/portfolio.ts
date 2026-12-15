@@ -16,6 +16,8 @@ export interface PortfolioEntry {
   tabVideoIndices?: Partial<Record<PortfolioTag, number[]>>;
   /** Optional per-tab custom subtitle override */
   tabSubtitle?: Partial<Record<PortfolioTag, string>>;
+  /** Optional per-tab cover image override */
+  tabCover?: Partial<Record<PortfolioTag, string>>;
   /** Exclude from the default "Featured" tab (shown only under its assigned filter tabs) */
   hideFromFeatured?: boolean;
   /** YouTube, Vimeo, Adobe or Facebook player link; omit until the video is ready */
@@ -95,7 +97,8 @@ export function filterPortfolio(pieces: PortfolioPiece[], filter: PortfolioFilte
     .map((piece) => {
       const indices = piece.tabVideoIndices?.[filter];
       const subtitleOverride = piece.tabSubtitle?.[filter];
-      if (!indices && !subtitleOverride) return piece;
+      const coverOverride = piece.tabCover?.[filter];
+      if (!indices && !subtitleOverride && !coverOverride) return piece;
       const filteredVideos = indices
         ? indices.map((i) => piece.videos[i]).filter((v): v is ParsedVideo => Boolean(v))
         : piece.videos;
@@ -106,6 +109,7 @@ export function filterPortfolio(pieces: PortfolioPiece[], filter: PortfolioFilte
       return {
         ...piece,
         ...(subtitleOverride !== undefined ? { subtitle: subtitleOverride } : {}),
+        ...(coverOverride !== undefined ? { coverSrc: coverOverride } : {}),
         videos: filteredVideos,
         video: filteredVideos[0] ?? null,
         ...(filteredLabels !== undefined ? { videoLabels: filteredLabels } : {}),
