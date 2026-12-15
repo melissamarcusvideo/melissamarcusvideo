@@ -74,9 +74,19 @@ describe("portfolio", () => {
   });
 
   it("falls back to Edit N labels when a multi-video piece has no custom labels", () => {
+    const ford = buildPortfolio(videos).find((piece) => piece.title === "Ford Philanthropy");
+    expect(ford && videoLabel(ford, 0)).toBe("Edit 1");
+    expect(ford && videoLabel(ford, 1)).toBe("Edit 2");
+  });
+
+  it("uses custom edit labels for MSC Cruises", () => {
     const msc = buildPortfolio(videos).find((piece) => piece.title === "MSC Cruises");
-    expect(msc && videoLabel(msc, 0)).toBe("Edit 1");
-    expect(msc && videoLabel(msc, 1)).toBe("Edit 2");
+    expect(msc?.videos.map((_, i) => videoLabel(msc, i))).toEqual([
+      "Godmother Announcement",
+      "Let's Holiday 1",
+      "Let's Holiday 2",
+      "Let's Holiday 3",
+    ]);
   });
 
   it("shows Suffs the Musical first, MJ the Musical sixth and Basquiat eleventh", () => {
@@ -141,13 +151,14 @@ describe("portfolio", () => {
     expect(reels.map(isVerticalVideo)).toEqual([true, true, true]);
   });
 
-  it("filters portfolio pieces cleanly for Featured, Theater, Art, Brands, Streaming Ads, and Social", () => {
+  it("filters portfolio pieces cleanly for Featured, Theater, Art, Brands, Commercials, and Social", () => {
     const pieces = buildPortfolio(videos);
     const featured = filterPortfolio(pieces, "Featured");
     const featuredTitles = featured.map((piece) => piece.title);
-    expect(featured).toHaveLength(pieces.length - 3);
+    expect(featured).toHaveLength(pieces.length - 4);
     expect(featuredTitles).not.toContain("Jean-Michel Basquiat's Crowns (Peso Neto)");
     expect(featuredTitles).not.toContain("Redwood Musical");
+    expect(featuredTitles).not.toContain("Summit One Vanderbilt");
     expect(featuredTitles).not.toContain("Selected Social Media Cuts");
     expect(filterPortfolio(pieces, "Theater").map((piece) => piece.title)).toEqual([
       "Suffs the Musical",
@@ -173,9 +184,19 @@ describe("portfolio", () => {
       "MSC Cruises",
       "Ford Philanthropy",
     ]);
-    expect(filterPortfolio(pieces, "Streaming Ads").map((piece) => piece.title)).toEqual([
+    const commercials = filterPortfolio(pieces, "Commercials");
+    expect(commercials.map((piece) => piece.title)).toEqual([
       "Mean Girls the Musical",
+      "Summit One Vanderbilt",
     ]);
+    expect(commercials[0]?.videos).toEqual([{ provider: "vimeo", id: "1249554701" }]);
+    expect(commercials[0] && pieceSubtitle(commercials[0])).toBe("West End | Holiday CTV Ad");
+    expect(commercials[1]?.videos).toEqual([{ provider: "vimeo", id: "1254038301" }]);
+    expect(commercials[1] && pieceSubtitle(commercials[1])).toBe("Streaming Ad");
+    const theaterMeanGirls = filterPortfolio(pieces, "Theater").find(
+      (piece) => piece.title === "Mean Girls the Musical",
+    );
+    expect(theaterMeanGirls?.videos.map((video) => video.id)).toEqual(["1254039102", "1249554701"]);
     expect(filterPortfolio(pieces, "Social").map((piece) => piece.title)).toEqual([
       "Selected Social Media Cuts",
     ]);

@@ -1,6 +1,6 @@
 import { parseVideoUrl, thumbnailUrl, type ParsedVideo } from "./video";
 
-export const PORTFOLIO_FILTERS = ["Featured", "Theater", "Art", "Brands", "Streaming Ads", "Social"] as const;
+export const PORTFOLIO_FILTERS = ["Featured", "Theater", "Art", "Brands", "Commercials", "Social"] as const;
 export type PortfolioFilter = (typeof PORTFOLIO_FILTERS)[number];
 export type PortfolioTag = Exclude<PortfolioFilter, "Featured">;
 
@@ -12,6 +12,10 @@ export interface PortfolioEntry {
   tags?: PortfolioTag[];
   /** Optional per-tab display order (lower numbers appear first within that tab) */
   tabOrder?: Partial<Record<PortfolioTag, number>>;
+  /** Optional per-tab subset of video indices (0-based) to play when opened from that tab */
+  tabVideoIndices?: Partial<Record<PortfolioTag, number[]>>;
+  /** Optional per-tab custom subtitle override */
+  tabSubtitle?: Partial<Record<PortfolioTag, string>>;
   /** Exclude from the default "Featured" tab (shown only under its assigned filter tabs) */
   hideFromFeatured?: boolean;
   /** YouTube, Vimeo, Adobe or Facebook player link; omit until the video is ready */
@@ -78,7 +82,7 @@ export function videoLabel(piece: PortfolioEntry, index: number): string {
   return piece.videoLabels?.[index] ?? `Edit ${index + 1}`;
 }
 
-/** Returns pieces matching the chosen portfolio filter, preserving default or per-tab order. */
+/** Returns pieces matching the chosen portfolio filter, preserving default or per-tab order and overrides. */
 export function filterPortfolio(pieces: PortfolioPiece[], filter: PortfolioFilter): PortfolioPiece[] {
   if (filter === "Featured") return pieces.filter((piece) => !piece.hideFromFeatured);
   return pieces
@@ -87,5 +91,25 @@ export function filterPortfolio(pieces: PortfolioPiece[], filter: PortfolioFilte
       (a, b) =>
         (a.tabOrder?.[filter] ?? Number.MAX_SAFE_INTEGER) -
         (b.tabOrder?.[filter] ?? Number.MAX_SAFE_INTEGER),
-    );
+    )
+    .map((piece) => {
+      const indices = piece.tabVideoIndices?.[filter];
+      const subtitleOverride = piece.tabSubtitle?.[filter];
+      if (!indices && !subtitleOverride) return piece;
+      const filteredVideos = indices
+        ? indices.map((i) => piece.videos[i]).filter((v): v is ParsedVideo => Boolean(v))
+        : piece.videos;
+      const filteredLabels =
+        indices && piece.videoLabels ? indices.map((i) => piece.videoLabels![i] ?? `Edit ${i + 1}`) : piece.videoLabels;
+      const filteredRatios =
+        indices && piece.videoRatios ? indices.map((i) => piece.videoRatios![i]).filter((r): r is string => Boolean(r)) : piece.videoRatios;
+      return {
+        ...piece,
+        ...(subtitleOverride !== undefined ? { subtitle: subtitleOverride } : {}),
+        videos: filteredVideos,
+        video: filteredVideos[0] ?? null,
+        ...(filteredLabels !== undefined ? { videoLabels: filteredLabels } : {}),
+        ...(filteredRatios !== undefined ? { videoRatios: filteredRatios } : {}),
+      };
+    });
 }
