@@ -70,7 +70,7 @@ function Index() {
             <h2 className="eyebrow">Selected work</h2>
             <span className="eyebrow tabular-nums">{String(pieces.length).padStart(2, "0")} films</span>
           </div>
-          <div className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-2 md:gap-x-10 md:gap-y-20">
+          <div className="mt-10 grid items-start gap-x-8 gap-y-14 md:grid-cols-2 md:gap-x-10 md:gap-y-20">
             {pieces.map((piece, i) => (
               <VideoCard key={piece.key} piece={piece} index={i} onPlay={() => setPlaying(piece)} />
             ))}

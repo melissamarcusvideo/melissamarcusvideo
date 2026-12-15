@@ -92,12 +92,14 @@ describe("portfolio", () => {
     expect(basquiat?.client).toBe("Sotheby's");
   });
 
-  it("shows the MJ piece's own subtitle and client · category everywhere else", () => {
+  it("shows custom subtitles when set and client · category otherwise", () => {
     const pieces = buildPortfolio(videos);
     const mj = pieces.find((p) => p.title === "MJ the Musical");
     const ford = pieces.find((p) => p.title === "Ford Philanthropy");
+    const pollock = pieces.find((p) => p.title === "Jackson Pollock #7A");
     expect(mj && pieceSubtitle(mj)).toBe("Select social media cuts");
-    expect(ford && pieceSubtitle(ford)).toBe("Ford · Brand");
+    expect(ford && pieceSubtitle(ford)).toBe("Selected Social Cuts");
+    expect(pollock && pieceSubtitle(pollock)).toBe("Christie's · Arts & Culture");
   });
 
   it("keeps all three Ford videos in item 04, original first", () => {

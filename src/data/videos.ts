@@ -33,6 +33,7 @@ export const videos: PortfolioEntry[] = [
     title: "Ford Philanthropy",
     client: "Ford",
     category: "Brand",
+    subtitle: "Selected Social Cuts",
     url: "https://vimeo.com/1249553680",
     additionalUrls: ["https://vimeo.com/1252594534", "https://vimeo.com/1253953242"],
     cover: "/images/ford-philanthropy.jpg",
