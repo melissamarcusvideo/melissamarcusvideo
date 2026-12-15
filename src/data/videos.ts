@@ -40,6 +40,7 @@ export const videos: PortfolioEntry[] = [
     title: "Tag Heuer x Steve McQueen",
     client: "Tag Heuer",
     category: "Brand",
+    subtitle: "Short Film | Sotheby's",
     url: "https://vimeo.com/1249556206",
     cover: "/images/tagheuer.jpg",
   },
