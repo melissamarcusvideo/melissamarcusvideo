@@ -155,13 +155,18 @@ describe("portfolio", () => {
     const pieces = buildPortfolio(videos);
     const featured = filterPortfolio(pieces, "Featured");
     const featuredTitles = featured.map((piece) => piece.title);
-    expect(featured).toHaveLength(pieces.length - 4);
+    expect(featured).toHaveLength(pieces.length - 8);
+    expect(featuredTitles).not.toContain("Vintage Watch Explainer");
+    expect(featuredTitles).not.toContain("M aka Michael Chow");
     expect(featuredTitles).not.toContain("Jean-Michel Basquiat's Crowns (Peso Neto)");
     expect(featuredTitles).not.toContain("Redwood Musical");
+    expect(featuredTitles).not.toContain("Death Becomes Her Musical");
     expect(featuredTitles).not.toContain("Summit One Vanderbilt");
+    expect(featuredTitles).not.toContain("Ford Building Together x Feeding America");
     expect(featuredTitles).not.toContain("Selected Social Media Cuts");
     expect(filterPortfolio(pieces, "Theater").map((piece) => piece.title)).toEqual([
       "Suffs the Musical",
+      "Death Becomes Her Musical",
       "MJ the Musical",
       "Mean Girls the Musical",
       "Redwood Musical",
@@ -188,11 +193,14 @@ describe("portfolio", () => {
     expect(commercials.map((piece) => piece.title)).toEqual([
       "Mean Girls the Musical",
       "Summit One Vanderbilt",
+      "Ford Building Together x Feeding America",
     ]);
     expect(commercials[0]?.videos).toEqual([{ provider: "vimeo", id: "1249554701" }]);
     expect(commercials[0] && pieceSubtitle(commercials[0])).toBe("West End | Holiday CTV Ad");
     expect(commercials[1]?.videos).toEqual([{ provider: "vimeo", id: "1254038301" }]);
     expect(commercials[1] && pieceSubtitle(commercials[1])).toBe("Streaming Ad");
+    expect(commercials[2]?.videos).toEqual([{ provider: "vimeo", id: "1255604449" }]);
+    expect(commercials[2] && pieceSubtitle(commercials[2])).toBe("Thanksgiving '26");
     const theaterMeanGirls = filterPortfolio(pieces, "Theater").find(
       (piece) => piece.title === "Mean Girls the Musical",
     );
