@@ -143,13 +143,16 @@ describe("portfolio", () => {
 
   it("filters portfolio pieces cleanly for Featured, Theater, Art, Brands, Streaming Ads, and Social", () => {
     const pieces = buildPortfolio(videos);
-    const featuredTitles = filterPortfolio(pieces, "Featured").map((piece) => piece.title);
-    expect(featuredTitles).toHaveLength(pieces.length - 2);
+    const featured = filterPortfolio(pieces, "Featured");
+    const featuredTitles = featured.map((piece) => piece.title);
+    expect(featured).toHaveLength(pieces.length - 3);
     expect(featuredTitles).not.toContain("Jean-Michel Basquiat's Crowns (Peso Neto)");
+    expect(featured.map(pieceSubtitle)).not.toContain("West End UK Opening Night Edit");
     expect(featuredTitles).not.toContain("Selected Social Media Cuts");
     expect(filterPortfolio(pieces, "Theater").map((piece) => piece.title)).toEqual([
       "Suffs the Musical",
       "MJ the Musical",
+      "Mean Girls the Musical",
       "Mean Girls the Musical",
     ]);
     expect(filterPortfolio(pieces, "Art").map((piece) => piece.title)).toEqual([

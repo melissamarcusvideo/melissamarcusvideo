@@ -112,6 +112,16 @@ export const videos: PortfolioEntry[] = [
     cover: "/images/basquiat.jpg",
   },
   {
+    title: "Mean Girls the Musical",
+    client: "Mean Girls the Musical",
+    category: "Theater",
+    tags: ["Theater"],
+    hideFromFeatured: true,
+    subtitle: "West End UK Opening Night Edit",
+    url: "https://vimeo.com/1254039102",
+    cover: "/images/mean-girls-opening-night.jpg",
+  },
+  {
     title: "Selected Social Media Cuts",
     client: "Social",
     category: "Social",
