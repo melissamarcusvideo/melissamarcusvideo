@@ -60,7 +60,7 @@ function Index() {
           aria-hidden="true"
         >
           <video
-            src="/videos/hero-loop-v2.mp4"
+            src="/videos/hero-loop-v3.mp4"
             autoPlay
             loop
             muted
