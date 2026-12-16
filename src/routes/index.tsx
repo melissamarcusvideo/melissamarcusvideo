@@ -54,7 +54,10 @@ function Index() {
   return (
     <div id="top" className="min-h-screen bg-background text-foreground">
       <div className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 select-none" aria-hidden="true">
+        <div
+          className="pointer-events-none absolute inset-y-0 left-1/2 w-full max-w-7xl -translate-x-1/2 select-none overflow-hidden"
+          aria-hidden="true"
+        >
           <video
             src="/videos/hero-loop-v2.mp4"
             autoPlay
@@ -62,10 +65,10 @@ function Index() {
             muted
             playsInline
             preload="auto"
-            className="h-full w-full object-cover opacity-[0.28] motion-reduce:hidden"
+            className="h-full w-full object-cover object-[50%_20%] opacity-[0.28] motion-reduce:hidden"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-background/15 to-background" />
-          <div className="absolute inset-0 bg-gradient-to-r from-background/50 via-background/15 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/55 via-background/10 to-background" />
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/15 to-background" />
         </div>
 
         <header className="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-6 py-6 sm:px-10 sm:py-8">
@@ -85,7 +88,7 @@ function Index() {
           </nav>
         </header>
 
-        <section className="relative z-10 mx-auto max-w-7xl px-6 pb-16 pt-14 sm:px-10 sm:pb-24 sm:pt-24">
+        <section className="relative z-10 mx-auto max-w-7xl px-6 pb-16 pt-14 sm:px-10 sm:pb-24 sm:pt-24 lg:pb-28 lg:pt-28">
           <p className="eyebrow relative flex w-fit items-center gap-2 rounded-full animate-rise before:pointer-events-none before:absolute before:-inset-x-3 before:-inset-y-1.5 before:rounded-full before:border before:border-border before:content-['']">
             <span className="h-1.5 w-1.5 rounded-full bg-rec animate-rec" aria-hidden />
             Available for freelance
