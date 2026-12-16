@@ -56,7 +56,7 @@ function Index() {
       <div className="relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0 select-none" aria-hidden="true">
           <video
-            src="/videos/hero-loop.mp4"
+            src="/videos/hero-loop-v2.mp4"
             autoPlay
             loop
             muted
@@ -93,7 +93,7 @@ function Index() {
           <h1 className="mt-6 max-w-4xl font-display text-5xl leading-[1.02] tracking-tight animate-rise sm:text-7xl lg:text-8xl [animation-delay:80ms]">
             Melissa Marcus <em className="text-champagne">Video</em>
           </h1>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-foreground animate-rise [animation-delay:160ms]">
+          <p className="mt-6 max-w-2xl text-balance text-base leading-relaxed text-foreground animate-rise [animation-delay:160ms]">
             Digital marketing cuts for art auctions, Broadway, brands, and mission-driven work.
           </p>
         </section>
