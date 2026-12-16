@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { FeaturedCarousel } from "@/components/portfolio/FeaturedCarousel";
 import { VideoCard } from "@/components/portfolio/VideoCard";
 import { VideoPlayerDialog } from "@/components/portfolio/VideoPlayerDialog";
 import { videos } from "@/data/videos";
@@ -139,24 +140,32 @@ function Index() {
             })}
           </div>
 
-          <div
-            className={cn(
-              "mt-10 grid items-start",
-              isSocialGallery
-                ? "grid-cols-2 gap-x-5 gap-y-10 sm:gap-x-7 sm:gap-y-14 lg:grid-cols-3 lg:gap-x-9"
-                : "gap-x-8 gap-y-14 md:grid-cols-2 md:gap-x-10 md:gap-y-20",
-            )}
-          >
-            {visiblePieces.map((piece, i) => (
-              <VideoCard
-                key={`${activeFilter}-${piece.key}`}
-                piece={piece}
-                index={i}
-                variant={isSocialGallery ? "reel" : "landscape"}
-                onPlay={() => setPlaying(piece)}
-              />
-            ))}
-          </div>
+          {activeFilter === "Featured" ? (
+            <FeaturedCarousel
+              pieces={visiblePieces}
+              onPlay={(piece) => setPlaying(piece)}
+              paused={playing !== null}
+            />
+          ) : (
+            <div
+              className={cn(
+                "mt-10 grid items-start",
+                isSocialGallery
+                  ? "grid-cols-2 gap-x-5 gap-y-10 sm:gap-x-7 sm:gap-y-14 lg:grid-cols-3 lg:gap-x-9"
+                  : "gap-x-8 gap-y-14 md:grid-cols-2 md:gap-x-10 md:gap-y-20",
+              )}
+            >
+              {visiblePieces.map((piece, i) => (
+                <VideoCard
+                  key={`${activeFilter}-${piece.key}`}
+                  piece={piece}
+                  index={i}
+                  variant={isSocialGallery ? "reel" : "landscape"}
+                  onPlay={() => setPlaying(piece)}
+                />
+              ))}
+            </div>
+          )}
         </section>
 
         <section id="contact" className="mx-auto max-w-7xl scroll-mt-8 px-6 py-28 sm:px-10 sm:py-40">

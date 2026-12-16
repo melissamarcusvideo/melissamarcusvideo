@@ -160,12 +160,13 @@ describe("portfolio", () => {
     const featured = filterPortfolio(pieces, "Featured");
     const featuredTitles = featured.map((piece) => piece.title);
     expect(featuredTitles).toEqual([
-      "Death Becomes Her Musical",
+      "Suffs the Musical",
+      "Ford Building Together x Feeding America",
+      "Jackson Pollock #7A",
       "Tag Heuer x Steve McQueen",
       "MSC Cruises",
-      "Ford Building Together x Feeding America",
+      "Death Becomes Her Musical",
       "Macy's Santaland",
-      "Jackson Pollock #7A",
       "A Soldier's Play",
       "MJ the Musical",
     ]);
