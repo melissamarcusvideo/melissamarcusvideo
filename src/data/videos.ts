@@ -65,7 +65,7 @@ export const videos: PortfolioEntry[] = [
     tags: ["Theater", "Social"],
     tabOrder: { Theater: 3, Social: 5 },
     tabCover: { Social: "/images/social-mj-keyart.jpg" },
-    subtitle: "Select social media cuts",
+    subtitle: "Selected Social Media Cuts",
     url: "https://vimeo.com/1249555125",
     additionalUrls: ["https://vimeo.com/1252750221"],
     cover: "/images/mj-keyart.jpg",

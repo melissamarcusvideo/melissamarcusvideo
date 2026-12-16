@@ -124,7 +124,7 @@ describe("portfolio", () => {
     const mj = pieces.find((p) => p.title === "MJ the Musical");
     const ford = pieces.find((p) => p.title === "Ford Philanthropy");
     const pollock = pieces.find((p) => p.title === "Jackson Pollock #7A");
-    expect(mj && pieceSubtitle(mj)).toBe("Select social media cuts");
+    expect(mj && pieceSubtitle(mj)).toBe("Selected Social Media Cuts");
     expect(ford && pieceSubtitle(ford)).toBe("Selected Social Cuts");
     expect(pollock && pieceSubtitle(pollock)).toBe("Christie's · Art Auctions");
   });

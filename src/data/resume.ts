@@ -6,7 +6,7 @@ export const resume = {
     "Senior Video Editor with 10+ years of experience creating high-impact branded and social content for global brands, entertainment properties, and cultural institutions. Background spans in-house studio leadership and freelance campaign work. Experienced managing post-production workflows, cross-functional collaboration, and technical delivery across social, broadcast, and digital platforms.",
   topSkills: ["Adobe Premiere", "DaVinci Resolve", "After Effects"],
   honors: [
-    "Live Entertainment: Social Media Bronze Winner | Mean Girls the Musical | Situation",
+    "2019 Live Entertainment: Social Media Bronze Winner | Mean Girls the Musical | Situation",
     "2020 Clio Sports Bronze | Budweiser | VaynerMedia",
     "2022 Clio Music Bronze | MJ The Musical | Situation",
   ],
@@ -29,7 +29,7 @@ export const resume = {
           dates: "December 2024 - February 2026 (1 year 3 months)",
           location: "New York, New York, United States",
           description:
-            "Brands worked on: MSC Cruises, nocow, National Grid, ENT & Allergy Associates, Zentoa, Weleda",
+            "Brands worked on: MSC Cruises, NoCow, National Grid, ENT & Allergy Associates, Zentoa, Weleda",
         },
       ],
     },
@@ -64,7 +64,7 @@ export const resume = {
       company: "RPM",
       roles: [
         {
-          title: "Video Editor",
+          title: "Freelance Video Editor",
           dates: "July 2021 - October 2024 (3 years 4 months)",
           location: "New York City Metropolitan Area",
           description:
