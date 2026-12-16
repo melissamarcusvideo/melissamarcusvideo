@@ -177,13 +177,18 @@ describe("portfolio", () => {
     expect(featuredTitles).not.toContain("Mean Girls Musical");
     expect(featuredTitles).not.toContain("Empire State Building Holiday");
     expect(filterPortfolio(pieces, "Theater").map((piece) => piece.title)).toEqual([
-      "Mean Girls the Musical",
       "Death Becomes Her Musical",
+      "Mean Girls the Musical",
       "MJ the Musical",
       "Suffs the Musical",
       "Redwood Musical",
       "Dear Evan Hansen",
     ]);
+    const dbh = pieces.find((piece) => piece.title === "Death Becomes Her Musical");
+    expect(dbh?.press?.label).toBe("Featured in Playbill");
+    expect(dbh?.press?.url).toBe(
+      "https://playbill.com/article/death-becomes-her-musical-releases-teaser-trailers",
+    );
     const redwood = pieces.find((piece) => piece.title === "Redwood Musical");
     expect(redwood?.fullVideoUrl).toBe("https://www.youtube.com/watch?v=13K-FFabE24");
     const deh = pieces.find((piece) => piece.title === "Dear Evan Hansen");
