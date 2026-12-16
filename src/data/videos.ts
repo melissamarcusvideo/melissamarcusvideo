@@ -81,7 +81,7 @@ export const videos: PortfolioEntry[] = [
     tags: ["Brands"],
     tabOrder: { Brands: 1 },
     hideFromFeatured: true,
-    subtitle: "Promotional Music Video",
+    subtitle: "Promotional Film",
     url: "https://www.youtube.com/watch?v=yiR_lBsRnfs",
     cover: "/images/shuk.jpg",
   },
