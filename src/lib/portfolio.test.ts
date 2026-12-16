@@ -159,7 +159,7 @@ describe("portfolio", () => {
     const pieces = buildPortfolio(videos);
     const featured = filterPortfolio(pieces, "Featured");
     const featuredTitles = featured.map((piece) => piece.title);
-    expect(featured).toHaveLength(pieces.length - 18);
+    expect(featured).toHaveLength(pieces.length - 19);
     expect(featuredTitles).not.toContain("Vintage Watch Explainer");
     expect(featuredTitles).not.toContain("M aka Michael Chow");
     expect(featuredTitles).not.toContain("Jean-Michel Basquiat's Crowns (Peso Neto)");
@@ -167,6 +167,7 @@ describe("portfolio", () => {
     expect(featuredTitles).not.toContain("Redwood Musical");
     expect(featuredTitles).not.toContain("Death Becomes Her Musical");
     expect(featuredTitles).not.toContain("Dear Evan Hansen");
+    expect(featuredTitles).not.toContain("A Soldier's Play");
     expect(featuredTitles).not.toContain("Summit One Vanderbilt");
     expect(featuredTitles).not.toContain("Ford Building Together x Feeding America");
     expect(featuredTitles).not.toContain("Empire State Building");
@@ -183,7 +184,15 @@ describe("portfolio", () => {
       "Suffs the Musical",
       "Redwood Musical",
       "Dear Evan Hansen",
+      "A Soldier's Play",
     ]);
+    const soldiersPlay = pieces.find((piece) => piece.title === "A Soldier's Play");
+    expect(soldiersPlay?.video).toEqual({ provider: "vimeo", id: "1255846553" });
+    expect(soldiersPlay && pieceSubtitle(soldiersPlay)).toBe("First Look Teaser");
+    expect(soldiersPlay?.press?.label).toBe("Featured on The Hollywood Reporter");
+    expect(soldiersPlay?.press?.url).toBe(
+      "https://www.hollywoodreporter.com/video/first-look-a-soldiers-play-broadway-1262538/",
+    );
     const dbh = pieces.find((piece) => piece.title === "Death Becomes Her Musical");
     expect(dbh?.press?.label).toBe("Featured in Playbill");
     expect(dbh?.press?.url).toBe(

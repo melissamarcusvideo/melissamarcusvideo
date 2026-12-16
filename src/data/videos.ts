@@ -182,6 +182,21 @@ export const videos: PortfolioEntry[] = [
     cover: "/images/dear-evan-hansen.jpg",
   },
   {
+    title: "A Soldier's Play",
+    client: "A Soldier's Play",
+    category: "Theater",
+    tags: ["Theater"],
+    tabOrder: { Theater: 7 },
+    hideFromFeatured: true,
+    subtitle: "First Look Teaser",
+    url: "https://vimeo.com/1255846553",
+    press: {
+      label: "Featured on The Hollywood Reporter",
+      url: "https://www.hollywoodreporter.com/video/first-look-a-soldiers-play-broadway-1262538/",
+    },
+    cover: "/images/a-soldiers-play.jpg",
+  },
+  {
     title: "Summit One Vanderbilt",
     client: "Summit One Vanderbilt",
     category: "Commercial",
