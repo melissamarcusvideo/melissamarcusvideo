@@ -159,7 +159,7 @@ describe("portfolio", () => {
     const pieces = buildPortfolio(videos);
     const featured = filterPortfolio(pieces, "Featured");
     const featuredTitles = featured.map((piece) => piece.title);
-    expect(featured).toHaveLength(pieces.length - 17);
+    expect(featured).toHaveLength(pieces.length - 18);
     expect(featuredTitles).not.toContain("Vintage Watch Explainer");
     expect(featuredTitles).not.toContain("M aka Michael Chow");
     expect(featuredTitles).not.toContain("Jean-Michel Basquiat's Crowns (Peso Neto)");
@@ -171,6 +171,7 @@ describe("portfolio", () => {
     expect(featuredTitles).not.toContain("Ford Building Together x Feeding America");
     expect(featuredTitles).not.toContain("Empire State Building");
     expect(featuredTitles).not.toContain("ENT & Allergy Associates");
+    expect(featuredTitles).not.toContain("Djembe the Show");
     expect(featuredTitles).not.toContain("NoCow");
     expect(featuredTitles).not.toContain("Rubbermaid");
     expect(featuredTitles).not.toContain("Mean Girls Musical");
@@ -235,6 +236,7 @@ describe("portfolio", () => {
       "Summit One Vanderbilt",
       "Empire State Building",
       "ENT & Allergy Associates",
+      "Djembe the Show",
     ]);
     expect(commercials[0]?.videos).toEqual([{ provider: "vimeo", id: "1255604449" }]);
     expect(commercials[0] && pieceSubtitle(commercials[0])).toBe("Thanksgiving Day CTA Commercial");
@@ -246,6 +248,8 @@ describe("portfolio", () => {
     expect(commercials[3] && pieceSubtitle(commercials[3])).toBe("Holiday Commercial");
     expect(commercials[4]?.videos).toEqual([{ provider: "vimeo", id: "1255697567" }]);
     expect(commercials[4] && pieceSubtitle(commercials[4])).toBe("Commercial");
+    expect(commercials[5]?.videos).toEqual([{ provider: "vimeo", id: "322807293" }]);
+    expect(commercials[5] && pieceSubtitle(commercials[5])).toBe("Streaming Ad");
     const theaterMeanGirls = filterPortfolio(pieces, "Theater").find(
       (piece) => piece.title === "Mean Girls the Musical",
     );

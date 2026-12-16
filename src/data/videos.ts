@@ -222,6 +222,17 @@ export const videos: PortfolioEntry[] = [
     cover: "/images/ent-allergy-associates.jpg",
   },
   {
+    title: "Djembe the Show",
+    client: "Djembe the Show",
+    category: "Commercial",
+    tags: ["Commercials"],
+    tabOrder: { Commercials: 6 },
+    hideFromFeatured: true,
+    subtitle: "Streaming Ad",
+    url: "https://vimeo.com/322807293",
+    cover: "/images/djembe-the-show-hd.jpg",
+  },
+  {
     title: "NoCow",
     client: "NoCow",
     category: "Brand",
