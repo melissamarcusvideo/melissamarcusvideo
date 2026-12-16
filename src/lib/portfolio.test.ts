@@ -159,7 +159,7 @@ describe("portfolio", () => {
     const pieces = buildPortfolio(videos);
     const featured = filterPortfolio(pieces, "Featured");
     const featuredTitles = featured.map((piece) => piece.title);
-    expect(featured).toHaveLength(pieces.length - 16);
+    expect(featured).toHaveLength(pieces.length - 17);
     expect(featuredTitles).not.toContain("Vintage Watch Explainer");
     expect(featuredTitles).not.toContain("M aka Michael Chow");
     expect(featuredTitles).not.toContain("Jean-Michel Basquiat's Crowns (Peso Neto)");
@@ -170,6 +170,7 @@ describe("portfolio", () => {
     expect(featuredTitles).not.toContain("Summit One Vanderbilt");
     expect(featuredTitles).not.toContain("Ford Building Together x Feeding America");
     expect(featuredTitles).not.toContain("Empire State Building");
+    expect(featuredTitles).not.toContain("ENT & Allergy Associates");
     expect(featuredTitles).not.toContain("NoCow");
     expect(featuredTitles).not.toContain("Rubbermaid");
     expect(featuredTitles).not.toContain("Mean Girls Musical");
@@ -233,15 +234,18 @@ describe("portfolio", () => {
       "Mean Girls the Musical",
       "Summit One Vanderbilt",
       "Empire State Building",
+      "ENT & Allergy Associates",
     ]);
     expect(commercials[0]?.videos).toEqual([{ provider: "vimeo", id: "1255604449" }]);
-    expect(commercials[0] && pieceSubtitle(commercials[0])).toBe("Thanksgiving '26");
+    expect(commercials[0] && pieceSubtitle(commercials[0])).toBe("Thanksgiving Day CTA Commercial");
     expect(commercials[1]?.videos).toEqual([{ provider: "vimeo", id: "1249554701" }]);
     expect(commercials[1] && pieceSubtitle(commercials[1])).toBe("West End | Holiday CTV Ad");
     expect(commercials[2]?.videos).toEqual([{ provider: "vimeo", id: "1254038301" }]);
     expect(commercials[2] && pieceSubtitle(commercials[2])).toBe("Streaming Ad");
     expect(commercials[3]?.videos).toEqual([{ provider: "vimeo", id: "1255631259" }]);
     expect(commercials[3] && pieceSubtitle(commercials[3])).toBe("Holiday Commercial");
+    expect(commercials[4]?.videos).toEqual([{ provider: "vimeo", id: "1255697567" }]);
+    expect(commercials[4] && pieceSubtitle(commercials[4])).toBe("Commercial");
     const theaterMeanGirls = filterPortfolio(pieces, "Theater").find(
       (piece) => piece.title === "Mean Girls the Musical",
     );
