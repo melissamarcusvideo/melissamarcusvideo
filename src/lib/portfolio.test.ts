@@ -227,25 +227,26 @@ describe("portfolio", () => {
     ]);
     const brands = filterPortfolio(pieces, "Brands");
     expect(brands.map((piece) => piece.title)).toEqual([
+      "The Shuk Music Group",
       "MSC Cruises",
       "Ford Philanthropy",
       "Macy's Santaland",
       "NoCow",
       "Rubbermaid",
     ]);
-    expect(brands[2]?.video).toEqual({ provider: "vimeo", id: "1255854090" });
-    expect(brands[2] && pieceSubtitle(brands[2])).toBe("A Digital Journey");
-    expect(brands[2]?.press?.label).toBe("TimeOut Press Release");
-    expect(brands[2]?.press?.url).toBe(
+    expect(brands[3]?.video).toEqual({ provider: "vimeo", id: "1255854090" });
+    expect(brands[3] && pieceSubtitle(brands[3])).toBe("A Digital Journey");
+    expect(brands[3]?.press?.label).toBe("TimeOut Press Release");
+    expect(brands[3]?.press?.url).toBe(
       "https://www.timeout.com/new-york-kids/news/macys-santaland-is-making-some-changes-for-its-2020-celebration-102220",
     );
-    expect(brands[3]?.videos).toEqual([
+    expect(brands[4]?.videos).toEqual([
       { provider: "vimeo", id: "740472077", hash: "7b3d332eb0" },
       { provider: "vimeo", id: "1255707653" },
     ]);
-    expect(brands[3] && pieceSubtitle(brands[3])).toBe("Amazon Product Video");
-    expect(brands[4]?.video).toEqual({ provider: "vimeo", id: "640387478" });
     expect(brands[4] && pieceSubtitle(brands[4])).toBe("Amazon Product Video");
+    expect(brands[5]?.video).toEqual({ provider: "vimeo", id: "640387478" });
+    expect(brands[5] && pieceSubtitle(brands[5])).toBe("Amazon Product Video");
     const commercials = filterPortfolio(pieces, "Commercials");
     expect(commercials.map((piece) => piece.title)).toEqual([
       "Ford Building Together x Feeding America",
