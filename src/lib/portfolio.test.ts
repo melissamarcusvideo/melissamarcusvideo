@@ -296,6 +296,26 @@ describe("embedUrl", () => {
       }
     }
   });
+
+  it("can disable autoplay for mobile while keeping sound unmuted", () => {
+    const vimeo = new URL(embedUrl({ provider: "vimeo", id: "1255606139" }, { autoplay: false }));
+    expect(vimeo.searchParams.get("autoplay")).toBe("0");
+    expect(vimeo.searchParams.get("muted")).toBe("0");
+    const yt = new URL(embedUrl({ provider: "youtube", id: "KsRi-Aj9fQs" }, { autoplay: false }));
+    expect(yt.searchParams.get("autoplay")).toBe("0");
+    expect(yt.searchParams.get("mute")).toBe("0");
+    const fb = new URL(
+      embedUrl(
+        {
+          provider: "embed",
+          id: "https://www.facebook.com/plugins/video.php?href=x&autoplay=true",
+        },
+        { autoplay: false },
+      ),
+    );
+    expect(fb.searchParams.get("autoplay")).toBe("false");
+    expect(fb.searchParams.get("mute")).toBe("0");
+  });
 });
 
 describe("parseVideoUrl", () => {

@@ -22,9 +22,18 @@ function playerFrame(piece: PortfolioPiece, video: ParsedVideo, index: number) {
   };
 }
 
+/** Mobile browsers block unmuted iframe autoplay; disable autoplay on phones so tapping Play starts with sound on. */
+function shouldAutoplay(): boolean {
+  if (typeof window === "undefined") return true;
+  const coarseTouch = window.matchMedia?.("(hover: none) and (pointer: coarse)").matches ?? false;
+  const mobileUa = /iPhone|iPad|iPod|Android/i.test(window.navigator.userAgent);
+  return !(coarseTouch || mobileUa);
+}
+
 function PlayerContent({ piece }: { piece: PortfolioPiece }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [showingFullVideo, setShowingFullVideo] = useState(false);
+  const autoplay = shouldAutoplay();
   const fullVideo = piece.fullVideoUrl ? parseVideoUrl(piece.fullVideoUrl) : null;
   const activeVideo =
     showingFullVideo && fullVideo ? fullVideo : (piece.videos[activeIndex] ?? piece.video);
@@ -68,7 +77,7 @@ function PlayerContent({ piece }: { piece: PortfolioPiece }) {
       >
         <iframe
           key={showingFullVideo ? `${piece.key}-full` : `${piece.key}-${activeIndex}`}
-          src={embedUrl(activeVideo)}
+          src={embedUrl(activeVideo, { autoplay })}
           title={`${piece.title}${showingFullVideo ? " — Full video" : hasMultipleEdits ? ` — ${activeLabel}` : ""}${piece.subtitle ? "" : ` — ${piece.client}`}`}
           className="h-full w-full"
           allow="autoplay; fullscreen; picture-in-picture; encrypted-media"

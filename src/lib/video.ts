@@ -55,15 +55,25 @@ export function isVerticalVideo(v: ParsedVideo): boolean {
   }
 }
 
-export function embedUrl(v: ParsedVideo): string {
-  if (v.provider === "youtube")
-    return `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&mute=0&rel=0&modestbranding=1`;
+export interface EmbedOptions {
+  /** Whether to autoplay on load; set false on mobile so tapping Play starts with sound on. */
+  autoplay?: boolean;
+}
+
+export function embedUrl(v: ParsedVideo, options?: EmbedOptions): string {
+  const autoplay = options?.autoplay ?? true;
+  if (v.provider === "youtube") {
+    return `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=${autoplay ? 1 : 0}&mute=0&playsinline=1&rel=0&modestbranding=1`;
+  }
   if (v.provider === "vimeo") {
     const h = v.hash ? `h=${encodeURIComponent(v.hash)}&` : "";
-    return `https://player.vimeo.com/video/${v.id}?${h}autoplay=1&muted=0&title=0&byline=0&portrait=0`;
+    return `https://player.vimeo.com/video/${v.id}?${h}autoplay=${autoplay ? 1 : 0}&muted=0&playsinline=1&title=0&byline=0&portrait=0`;
   }
   const url = new URL(v.id);
   url.searchParams.set("mute", "0");
+  if (!autoplay && url.searchParams.has("autoplay")) {
+    url.searchParams.set("autoplay", "false");
+  }
   return url.toString();
 }
 
