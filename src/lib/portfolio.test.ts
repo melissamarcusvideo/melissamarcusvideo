@@ -58,16 +58,16 @@ describe("portfolio", () => {
   it("shows all six vertical reels in the Social gallery", () => {
     const social = filterPortfolio(buildPortfolio(videos), "Social");
     expect(social.map((piece) => piece.title)).toEqual([
-      "Mean Girls Musical",
       "Vintage Watch Explainer",
+      "Mean Girls Musical",
       "Empire State Building Holiday",
       "Summit One Vanderbilt",
       "MJ the Musical",
       "Ford Philanthropy",
     ]);
     expect(social.slice(0, 4).map((piece) => piece.video?.id)).toEqual([
-      "1252586400",
       "1253942056",
+      "1252586400",
       "1254094904",
       "1254038300",
     ]);
@@ -175,10 +175,10 @@ describe("portfolio", () => {
     expect(featuredTitles).not.toContain("Mean Girls Musical");
     expect(featuredTitles).not.toContain("Empire State Building Holiday");
     expect(filterPortfolio(pieces, "Theater").map((piece) => piece.title)).toEqual([
-      "Suffs the Musical",
+      "Mean Girls the Musical",
       "Death Becomes Her Musical",
       "MJ the Musical",
-      "Mean Girls the Musical",
+      "Suffs the Musical",
       "Redwood Musical",
       "Dear Evan Hansen",
     ]);
@@ -210,11 +210,11 @@ describe("portfolio", () => {
     ]);
     expect(meanGirls && pieceSubtitle(meanGirls)).toBe("Social Promotional Content");
     expect(filterPortfolio(pieces, "Art").map((piece) => piece.title)).toEqual([
-      "Jackson Pollock #7A",
-      "Jean-Michel Basquiat's Crowns (Peso Neto)",
       "Tag Heuer x Steve McQueen",
+      "Jean-Michel Basquiat's Crowns (Peso Neto)",
       "M aka Michael Chow",
       "Alberto + Diego Giacometti",
+      "Jackson Pollock #7A",
     ]);
     const brands = filterPortfolio(pieces, "Brands");
     expect(brands.map((piece) => piece.title)).toEqual([
@@ -229,17 +229,17 @@ describe("portfolio", () => {
     expect(brands[3] && pieceSubtitle(brands[3])).toBe("Amazon Product Video");
     const commercials = filterPortfolio(pieces, "Commercials");
     expect(commercials.map((piece) => piece.title)).toEqual([
+      "Ford Building Together x Feeding America",
       "Mean Girls the Musical",
       "Summit One Vanderbilt",
-      "Ford Building Together x Feeding America",
       "Empire State Building",
     ]);
-    expect(commercials[0]?.videos).toEqual([{ provider: "vimeo", id: "1249554701" }]);
-    expect(commercials[0] && pieceSubtitle(commercials[0])).toBe("West End | Holiday CTV Ad");
-    expect(commercials[1]?.videos).toEqual([{ provider: "vimeo", id: "1254038301" }]);
-    expect(commercials[1] && pieceSubtitle(commercials[1])).toBe("Streaming Ad");
-    expect(commercials[2]?.videos).toEqual([{ provider: "vimeo", id: "1255604449" }]);
-    expect(commercials[2] && pieceSubtitle(commercials[2])).toBe("Thanksgiving '26");
+    expect(commercials[0]?.videos).toEqual([{ provider: "vimeo", id: "1255604449" }]);
+    expect(commercials[0] && pieceSubtitle(commercials[0])).toBe("Thanksgiving '26");
+    expect(commercials[1]?.videos).toEqual([{ provider: "vimeo", id: "1249554701" }]);
+    expect(commercials[1] && pieceSubtitle(commercials[1])).toBe("West End | Holiday CTV Ad");
+    expect(commercials[2]?.videos).toEqual([{ provider: "vimeo", id: "1254038301" }]);
+    expect(commercials[2] && pieceSubtitle(commercials[2])).toBe("Streaming Ad");
     expect(commercials[3]?.videos).toEqual([{ provider: "vimeo", id: "1255631259" }]);
     expect(commercials[3] && pieceSubtitle(commercials[3])).toBe("Holiday Commercial");
     const theaterMeanGirls = filterPortfolio(pieces, "Theater").find(
@@ -251,8 +251,8 @@ describe("portfolio", () => {
       "395541269",
     ]);
     expect(filterPortfolio(pieces, "Social").map((piece) => piece.title)).toEqual([
-      "Mean Girls Musical",
       "Vintage Watch Explainer",
+      "Mean Girls Musical",
       "Empire State Building Holiday",
       "Summit One Vanderbilt",
       "MJ the Musical",
