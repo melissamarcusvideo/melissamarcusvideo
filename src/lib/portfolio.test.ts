@@ -159,25 +159,16 @@ describe("portfolio", () => {
     const pieces = buildPortfolio(videos);
     const featured = filterPortfolio(pieces, "Featured");
     const featuredTitles = featured.map((piece) => piece.title);
-    expect(featured).toHaveLength(pieces.length - 20);
-    expect(featuredTitles).not.toContain("Vintage Watch Explainer");
-    expect(featuredTitles).not.toContain("M aka Michael Chow");
-    expect(featuredTitles).not.toContain("Jean-Michel Basquiat's Crowns (Peso Neto)");
-    expect(featuredTitles).not.toContain("Alberto + Diego Giacometti");
-    expect(featuredTitles).not.toContain("Redwood Musical");
-    expect(featuredTitles).not.toContain("Death Becomes Her Musical");
-    expect(featuredTitles).not.toContain("Dear Evan Hansen");
-    expect(featuredTitles).not.toContain("A Soldier's Play");
-    expect(featuredTitles).not.toContain("Summit One Vanderbilt");
-    expect(featuredTitles).not.toContain("Ford Building Together x Feeding America");
-    expect(featuredTitles).not.toContain("Empire State Building");
-    expect(featuredTitles).not.toContain("ENT & Allergy Associates");
-    expect(featuredTitles).not.toContain("Djembe the Show");
-    expect(featuredTitles).not.toContain("Macy's Santaland");
-    expect(featuredTitles).not.toContain("NoCow");
-    expect(featuredTitles).not.toContain("Rubbermaid");
-    expect(featuredTitles).not.toContain("Mean Girls Musical");
-    expect(featuredTitles).not.toContain("Empire State Building Holiday");
+    expect(featuredTitles).toEqual([
+      "Death Becomes Her Musical",
+      "Tag Heuer x Steve McQueen",
+      "MSC Cruises",
+      "Ford Building Together x Feeding America",
+      "Macy's Santaland",
+      "Jackson Pollock #7A",
+      "A Soldier's Play",
+      "MJ the Musical",
+    ]);
     expect(filterPortfolio(pieces, "Theater").map((piece) => piece.title)).toEqual([
       "Death Becomes Her Musical",
       "Mean Girls the Musical",

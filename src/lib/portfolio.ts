@@ -11,7 +11,7 @@ export interface PortfolioEntry {
   /** Filter tabs this piece belongs to */
   tags?: PortfolioTag[];
   /** Optional per-tab display order (lower numbers appear first within that tab) */
-  tabOrder?: Partial<Record<PortfolioTag, number>>;
+  tabOrder?: Partial<Record<PortfolioFilter, number>>;
   /** Optional per-tab subset of video indices (0-based) to play when opened from that tab */
   tabVideoIndices?: Partial<Record<PortfolioTag, number[]>>;
   /** Optional per-tab custom subtitle override */
@@ -91,7 +91,15 @@ export function videoLabel(piece: PortfolioEntry, index: number): string {
 
 /** Returns pieces matching the chosen portfolio filter, preserving default or per-tab order and overrides. */
 export function filterPortfolio(pieces: PortfolioPiece[], filter: PortfolioFilter): PortfolioPiece[] {
-  if (filter === "Featured") return pieces.filter((piece) => !piece.hideFromFeatured);
+  if (filter === "Featured") {
+    return pieces
+      .filter((piece) => !piece.hideFromFeatured)
+      .sort(
+        (a, b) =>
+          (a.tabOrder?.Featured ?? Number.MAX_SAFE_INTEGER) -
+          (b.tabOrder?.Featured ?? Number.MAX_SAFE_INTEGER),
+      );
+  }
   return pieces
     .filter((piece) => piece.tags?.includes(filter))
     .sort(
