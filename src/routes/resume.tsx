@@ -7,6 +7,7 @@ import { site } from "@/data/site";
 const TITLE = "Resume | Melissa Marcus — Senior Video Editor";
 const DESCRIPTION =
   "Work experience, education, skills, and awards for Melissa Marcus, a senior video editor in the New York City metropolitan area.";
+const OG_IMAGE_ALT = "Melissa Marcus Video — Video Editor, New York City";
 
 export const Route = createFileRoute("/resume")({
   head: () => ({
@@ -16,9 +17,17 @@ export const Route = createFileRoute("/resume")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "profile" },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:url", content: `${site.url}/resume` },
+      { property: "og:image", content: site.ogImage },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:type", content: "image/png" },
+      { property: "og:image:alt", content: OG_IMAGE_ALT },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESCRIPTION },
+      { name: "twitter:image", content: site.ogImage },
+      { name: "twitter:image:alt", content: OG_IMAGE_ALT },
     ],
   }),
   component: Resume,

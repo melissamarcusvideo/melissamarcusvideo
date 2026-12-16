@@ -15,7 +15,7 @@ export const resume = {
       company: "Sotheby's",
       roles: [
         {
-          title: "Video Editor",
+          title: "Freelance Video Editor",
           dates: "December 2021 - Present (5 years)",
           location: "New York, New York, United States",
         },
@@ -25,7 +25,7 @@ export const resume = {
       company: "Truform Media Group, LLC",
       roles: [
         {
-          title: "Video Editor / Animator",
+          title: "Freelance Video Editor / Animator",
           dates: "December 2024 - February 2026 (1 year 3 months)",
           location: "New York, New York, United States",
           description:
@@ -55,7 +55,7 @@ export const resume = {
       company: "Socialfly",
       roles: [
         {
-          title: "Video Editor / Animator",
+          title: "Freelance Video Editor / Animator",
           dates: "January 2022 - December 2024 (3 years)",
         },
       ],

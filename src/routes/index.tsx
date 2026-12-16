@@ -19,6 +19,7 @@ const pieces = buildPortfolio(videos);
 const TITLE = "Melissa Marcus | Video Editor — New York";
 const DESCRIPTION =
   "Digital marketing cuts for art auctions, Broadway, brands, and mission-driven work — selected video editing portfolio by Melissa Marcus in New York.";
+const OG_IMAGE_ALT = "Melissa Marcus Video — Video Editor, New York City";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -28,9 +29,17 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: `${site.url}/` },
+      { property: "og:image", content: site.ogImage },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:type", content: "image/png" },
+      { property: "og:image:alt", content: OG_IMAGE_ALT },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESCRIPTION },
+      { name: "twitter:image", content: site.ogImage },
+      { name: "twitter:image:alt", content: OG_IMAGE_ALT },
     ],
   }),
   component: Index,
