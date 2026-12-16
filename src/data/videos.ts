@@ -240,6 +240,7 @@ export const videos: PortfolioEntry[] = [
     hideFromFeatured: true,
     subtitle: "Amazon Product Video",
     url: "https://vimeo.com/740472077/7b3d332eb0",
+    additionalUrls: ["https://vimeo.com/1255707653"],
     cover: "/images/nocow.jpg",
   },
   {

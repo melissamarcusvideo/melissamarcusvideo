@@ -225,7 +225,10 @@ describe("portfolio", () => {
       "NoCow",
       "Rubbermaid",
     ]);
-    expect(brands[2]?.video).toEqual({ provider: "vimeo", id: "740472077", hash: "7b3d332eb0" });
+    expect(brands[2]?.videos).toEqual([
+      { provider: "vimeo", id: "740472077", hash: "7b3d332eb0" },
+      { provider: "vimeo", id: "1255707653" },
+    ]);
     expect(brands[2] && pieceSubtitle(brands[2])).toBe("Amazon Product Video");
     expect(brands[3]?.video).toEqual({ provider: "vimeo", id: "640387478" });
     expect(brands[3] && pieceSubtitle(brands[3])).toBe("Amazon Product Video");
