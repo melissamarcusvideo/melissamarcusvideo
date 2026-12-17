@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 
 import { resume } from "@/data/resume";
 import { site } from "@/data/site";
@@ -72,15 +72,25 @@ function Resume() {
                 {resume.location}
               </p>
             </div>
-            <a
-              href={site.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex w-fit items-center gap-3 rounded-full border border-border px-6 py-3 text-sm font-medium transition-colors hover:border-champagne hover:bg-secondary hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
-            >
-              View LinkedIn
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 ease-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </a>
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href="/Melissa-Marcus-Resume.pdf"
+                download="Melissa-Marcus-Resume.pdf"
+                className="group inline-flex w-fit items-center gap-2.5 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-transform duration-300 ease-soft hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+              >
+                <Download className="h-4 w-4 transition-transform duration-300 ease-soft group-hover:translate-y-0.5" />
+                Download PDF
+              </a>
+              <a
+                href={site.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex w-fit items-center gap-3 rounded-full border border-border px-6 py-3 text-sm font-medium transition-colors hover:border-champagne hover:bg-secondary hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+              >
+                View LinkedIn
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 ease-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
+            </div>
           </div>
           <a
             href={`mailto:${site.email}`}
@@ -97,19 +107,46 @@ function Resume() {
           </p>
         </section>
 
-        <section className="mx-auto grid max-w-7xl gap-8 px-6 pb-20 sm:px-10 sm:pb-28 md:grid-cols-[180px_minmax(0,1fr)] md:gap-12">
-          <h2 className="eyebrow">Experience</h2>
+        <section className="mx-auto grid max-w-7xl gap-8 px-6 pb-20 sm:px-10 sm:pb-24 md:grid-cols-[180px_minmax(0,1fr)] md:gap-12">
+          <h2 className="eyebrow">Freelance Experience</h2>
           <div>
-            {resume.experience.map((experience) => (
+            {resume.freelanceExperience.map((experience) => (
               <article
-                key={experience.company}
+                key={`freelance-${experience.company}`}
                 className="grid gap-6 border-t border-border py-8 first:pt-0 sm:py-10 sm:first:pt-0 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-10"
               >
                 <div>
                   <h3 className="font-display text-3xl leading-tight tracking-tight">{experience.company}</h3>
-                  {"duration" in experience ? (
-                    <p className="mt-2 text-sm text-muted-foreground">{experience.duration}</p>
-                  ) : null}
+                </div>
+                <div className="space-y-8">
+                  {experience.roles.map((role) => (
+                    <div key={role.title}>
+                      <h4 className="text-base font-medium">{role.title}</h4>
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{role.dates}</p>
+                      {"location" in role ? (
+                        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{role.location}</p>
+                      ) : null}
+                      {"description" in role ? (
+                        <p className="mt-4 max-w-2xl text-sm leading-7">{role.description}</p>
+                      ) : null}
+                    </div>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="mx-auto grid max-w-7xl gap-8 border-t border-border px-6 py-14 sm:px-10 sm:py-20 md:grid-cols-[180px_minmax(0,1fr)] md:gap-12">
+          <h2 className="eyebrow">Staff Experience</h2>
+          <div>
+            {resume.staffExperience.map((experience) => (
+              <article
+                key={`staff-${experience.company}`}
+                className="grid gap-6 border-t border-border py-8 first:border-t-0 first:pt-0 sm:py-10 sm:first:pt-0 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-10"
+              >
+                <div>
+                  <h3 className="font-display text-3xl leading-tight tracking-tight">{experience.company}</h3>
                 </div>
                 <div className="space-y-8">
                   {experience.roles.map((role) => (
@@ -159,11 +196,31 @@ function Resume() {
           <div className="grid gap-8 md:grid-cols-[140px_minmax(0,1fr)] md:gap-8">
             <h2 className="eyebrow">Honors-Awards</h2>
             <ul className="space-y-5">
-              {resume.honors.map((honor) => (
-                <li key={honor} className="border-b border-border pb-5 text-sm leading-7 last:border-b-0">
-                  {honor}
-                </li>
-              ))}
+              {resume.honors.map((honor) => {
+                const hasLink = "url" in honor && "linkText" in honor;
+                const parts = hasLink ? honor.text.split(honor.linkText) : null;
+                return (
+                  <li key={honor.text} className="border-b border-border pb-5 text-sm leading-7 last:border-b-0">
+                    {hasLink && parts && parts.length === 2 ? (
+                      <>
+                        {parts[0]}
+                        <a
+                          href={honor.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-baseline gap-0.5 text-champagne underline decoration-champagne/50 underline-offset-4 transition-colors hover:decoration-champagne"
+                        >
+                          {honor.linkText}
+                          <ArrowUpRight className="inline h-3.5 w-3.5 shrink-0 translate-y-0.5" />
+                        </a>
+                        {parts[1]}
+                      </>
+                    ) : (
+                      honor.text
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </section>
