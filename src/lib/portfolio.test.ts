@@ -62,13 +62,13 @@ describe("portfolio", () => {
       "MSC Cruises X Drew Barrymore & Orlando Bloom",
       "Empire State Building",
       "Rare Books",
+      "Jackson Pollock #7A",
       "Giacometti",
       "Ford Philanthropy",
       "Mean Girls Musical",
       "Empire State Building Holiday",
       "Summit One Vanderbilt",
       "MJ the Musical",
-      "Jackson Pollock #7A",
     ]);
     expect(social[0]?.video?.id).toBe("1253942056");
     expect(social[1]?.videos.map((v) => v.id)).toEqual([
@@ -89,23 +89,23 @@ describe("portfolio", () => {
     expect(social[3] && pieceSubtitle(social[3])).toBe("Paid Social | Sotheby's");
     expect(social[3]?.coverSrc).toBe("/images/social-rare-books.jpg");
     expect(social[3]?.vertical).toBe(true);
-    expect(social[4]?.video?.id).toBe("1255628683");
-    expect(social[4] && pieceSubtitle(social[4])).toBe("Explainer Video | Sotheby's");
-    expect(social[4]?.coverSrc).toBe("/images/giacometti.jpg");
+    expect(social[4]?.video?.id).toBe("1256529768");
+    expect(social[4] && pieceSubtitle(social[4])).toBe("Christie's Art Auctions");
+    expect(social[4]?.coverSrc).toBe("/images/social-pollock.jpg");
     expect(social[4]?.vertical).toBe(true);
-    expect(social[5]?.videos.map((v) => v.id)).toEqual(["1249553680", "1253953242"]);
-    expect(social[5]?.coverSrc).toBe("/images/social-ford.jpg");
-    expect(social.slice(6, 9).map((piece) => piece.video?.id)).toEqual([
+    expect(social[5]?.video?.id).toBe("1255628683");
+    expect(social[5] && pieceSubtitle(social[5])).toBe("Explainer Video | Sotheby's");
+    expect(social[5]?.coverSrc).toBe("/images/giacometti.jpg");
+    expect(social[5]?.vertical).toBe(true);
+    expect(social[6]?.videos.map((v) => v.id)).toEqual(["1249553680", "1253953242"]);
+    expect(social[6]?.coverSrc).toBe("/images/social-ford.jpg");
+    expect(social.slice(7, 10).map((piece) => piece.video?.id)).toEqual([
       "1252586400",
       "1254094904",
       "1254038300",
     ]);
-    expect(social[9]?.videos.map((v) => v.id)).toEqual(["1249555125", "1252750221"]);
-    expect(social[9]?.coverSrc).toBe("/images/social-mj-keyart.jpg");
-    expect(social[10]?.video?.id).toBe("1256529768");
-    expect(social[10] && pieceSubtitle(social[10])).toBe("Christie's Art Auctions");
-    expect(social[10]?.coverSrc).toBe("/images/social-pollock.jpg");
-    expect(social[10]?.vertical).toBe(true);
+    expect(social[10]?.videos.map((v) => v.id)).toEqual(["1249555125", "1252750221"]);
+    expect(social[10]?.coverSrc).toBe("/images/social-mj-keyart.jpg");
   });
 
   it("falls back to Edit N labels when a multi-video piece has no custom labels", () => {
@@ -305,13 +305,13 @@ describe("portfolio", () => {
       "MSC Cruises X Drew Barrymore & Orlando Bloom",
       "Empire State Building",
       "Rare Books",
+      "Jackson Pollock #7A",
       "Giacometti",
       "Ford Philanthropy",
       "Mean Girls Musical",
       "Empire State Building Holiday",
       "Summit One Vanderbilt",
       "MJ the Musical",
-      "Jackson Pollock #7A",
     ]);
   });
 });
