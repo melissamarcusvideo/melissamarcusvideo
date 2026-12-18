@@ -182,10 +182,10 @@ describe("portfolio", () => {
     const featured = filterPortfolio(pieces, "Featured");
     const featuredTitles = featured.map((piece) => piece.title);
     expect(featuredTitles).toEqual([
+      "Tag Heuer x Steve McQueen",
       "Suffs the Musical",
       "Ford Building Together x Feeding America",
       "Jackson Pollock #7A",
-      "Tag Heuer x Steve McQueen",
       "MSC Cruises",
       "Death Becomes Her Musical",
       "MJ the Musical",
