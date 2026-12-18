@@ -14,6 +14,8 @@ export interface PortfolioEntry {
   tabOrder?: Partial<Record<PortfolioFilter, number>>;
   /** Optional per-tab subset of video indices (0-based) to play when opened from that tab */
   tabVideoIndices?: Partial<Record<PortfolioTag, number[]>>;
+  /** Optional per-tab custom title override */
+  tabTitle?: Partial<Record<PortfolioTag, string>>;
   /** Optional per-tab custom subtitle override */
   tabSubtitle?: Partial<Record<PortfolioTag, string>>;
   /** Optional per-tab cover image override */
@@ -109,9 +111,10 @@ export function filterPortfolio(pieces: PortfolioPiece[], filter: PortfolioFilte
     )
     .map((piece) => {
       const indices = piece.tabVideoIndices?.[filter];
+      const titleOverride = piece.tabTitle?.[filter];
       const subtitleOverride = piece.tabSubtitle?.[filter];
       const coverOverride = piece.tabCover?.[filter];
-      if (!indices && !subtitleOverride && !coverOverride) return piece;
+      if (!indices && !titleOverride && !subtitleOverride && !coverOverride) return piece;
       const filteredVideos = indices
         ? indices.map((i) => piece.videos[i]).filter((v): v is ParsedVideo => Boolean(v))
         : piece.videos;
@@ -121,6 +124,7 @@ export function filterPortfolio(pieces: PortfolioPiece[], filter: PortfolioFilte
         indices && piece.videoRatios ? indices.map((i) => piece.videoRatios![i]).filter((r): r is string => Boolean(r)) : piece.videoRatios;
       return {
         ...piece,
+        ...(titleOverride !== undefined ? { title: titleOverride } : {}),
         ...(subtitleOverride !== undefined ? { subtitle: subtitleOverride } : {}),
         ...(coverOverride !== undefined ? { coverSrc: coverOverride } : {}),
         videos: filteredVideos,

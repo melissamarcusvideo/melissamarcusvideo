@@ -55,31 +55,41 @@ describe("portfolio", () => {
     expect(pieces[0] && pieceSubtitle(pieces[0])).toBe("Coming soon");
   });
 
-  it("shows all seven vertical reels in the Social gallery", () => {
+  it("shows all nine vertical reels in the Social gallery", () => {
     const social = filterPortfolio(buildPortfolio(videos), "Social");
     expect(social.map((piece) => piece.title)).toEqual([
       "Vintage Watch Explainer",
       "Rare Books",
+      "Giacometti",
       "Ford Philanthropy",
       "Mean Girls Musical",
       "Empire State Building Holiday",
       "Summit One Vanderbilt",
       "MJ the Musical",
+      "Jackson Pollock #7A",
     ]);
     expect(social[0]?.video?.id).toBe("1253942056");
     expect(social[1]?.video?.id).toBe("1256523312");
     expect(social[1] && pieceSubtitle(social[1])).toBe("Paid Social | Sotheby's");
     expect(social[1]?.coverSrc).toBe("/images/social-rare-books.jpg");
     expect(social[1]?.vertical).toBe(true);
-    expect(social[2]?.videos.map((v) => v.id)).toEqual(["1249553680", "1253953242"]);
-    expect(social[2]?.coverSrc).toBe("/images/social-ford.jpg");
-    expect(social.slice(3, 6).map((piece) => piece.video?.id)).toEqual([
+    expect(social[2]?.video?.id).toBe("1255628683");
+    expect(social[2] && pieceSubtitle(social[2])).toBe("Explainer Video | Sotheby's");
+    expect(social[2]?.coverSrc).toBe("/images/giacometti.jpg");
+    expect(social[2]?.vertical).toBe(true);
+    expect(social[3]?.videos.map((v) => v.id)).toEqual(["1249553680", "1253953242"]);
+    expect(social[3]?.coverSrc).toBe("/images/social-ford.jpg");
+    expect(social.slice(4, 7).map((piece) => piece.video?.id)).toEqual([
       "1252586400",
       "1254094904",
       "1254038300",
     ]);
-    expect(social[6]?.videos.map((v) => v.id)).toEqual(["1249555125", "1252750221"]);
-    expect(social[6]?.coverSrc).toBe("/images/social-mj-keyart.jpg");
+    expect(social[7]?.videos.map((v) => v.id)).toEqual(["1249555125", "1252750221"]);
+    expect(social[7]?.coverSrc).toBe("/images/social-mj-keyart.jpg");
+    expect(social[8]?.video?.id).toBe("1256529768");
+    expect(social[8] && pieceSubtitle(social[8])).toBe("Christie's Art Auctions");
+    expect(social[8]?.coverSrc).toBe("/images/social-pollock.jpg");
+    expect(social[8]?.vertical).toBe(true);
   });
 
   it("falls back to Edit N labels when a multi-video piece has no custom labels", () => {
@@ -282,11 +292,13 @@ describe("portfolio", () => {
     expect(filterPortfolio(pieces, "Social").map((piece) => piece.title)).toEqual([
       "Vintage Watch Explainer",
       "Rare Books",
+      "Giacometti",
       "Ford Philanthropy",
       "Mean Girls Musical",
       "Empire State Building Holiday",
       "Summit One Vanderbilt",
       "MJ the Musical",
+      "Jackson Pollock #7A",
     ]);
   });
 });
