@@ -58,7 +58,7 @@ export const videos: PortfolioEntry[] = [
     tabOrder: { Featured: 4, Art: 2 },
     subtitle: "Short Film | Sotheby's",
     url: "https://vimeo.com/1249556206",
-    cover: "/images/tagheuer.jpg",
+    cover: "/images/tagheuer-hd.jpg",
   },
   {
     title: "MJ the Musical",
