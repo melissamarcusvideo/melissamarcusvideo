@@ -55,26 +55,31 @@ describe("portfolio", () => {
     expect(pieces[0] && pieceSubtitle(pieces[0])).toBe("Coming soon");
   });
 
-  it("shows all six vertical reels in the Social gallery", () => {
+  it("shows all seven vertical reels in the Social gallery", () => {
     const social = filterPortfolio(buildPortfolio(videos), "Social");
     expect(social.map((piece) => piece.title)).toEqual([
       "Vintage Watch Explainer",
+      "Rare Books",
+      "Ford Philanthropy",
       "Mean Girls Musical",
       "Empire State Building Holiday",
       "Summit One Vanderbilt",
       "MJ the Musical",
-      "Ford Philanthropy",
     ]);
-    expect(social.slice(0, 4).map((piece) => piece.video?.id)).toEqual([
-      "1253942056",
+    expect(social[0]?.video?.id).toBe("1253942056");
+    expect(social[1]?.video?.id).toBe("1256523312");
+    expect(social[1] && pieceSubtitle(social[1])).toBe("Paid Social | Sotheby's");
+    expect(social[1]?.coverSrc).toBe("/images/social-rare-books.jpg");
+    expect(social[1]?.vertical).toBe(true);
+    expect(social[2]?.videos.map((v) => v.id)).toEqual(["1249553680", "1253953242"]);
+    expect(social[2]?.coverSrc).toBe("/images/social-ford.jpg");
+    expect(social.slice(3, 6).map((piece) => piece.video?.id)).toEqual([
       "1252586400",
       "1254094904",
       "1254038300",
     ]);
-    expect(social[4]?.videos.map((v) => v.id)).toEqual(["1249555125", "1252750221"]);
-    expect(social[5]?.videos.map((v) => v.id)).toEqual(["1249553680", "1253953242"]);
-    expect(social[4]?.coverSrc).toBe("/images/social-mj-keyart.jpg");
-    expect(social[5]?.coverSrc).toBe("/images/social-ford.jpg");
+    expect(social[6]?.videos.map((v) => v.id)).toEqual(["1249555125", "1252750221"]);
+    expect(social[6]?.coverSrc).toBe("/images/social-mj-keyart.jpg");
   });
 
   it("falls back to Edit N labels when a multi-video piece has no custom labels", () => {
@@ -170,13 +175,13 @@ describe("portfolio", () => {
       "The Shuk Music Group",
     ]);
     expect(filterPortfolio(pieces, "Theater").map((piece) => piece.title)).toEqual([
-      "Death Becomes Her Musical",
       "Mean Girls the Musical",
       "MJ the Musical",
-      "Suffs the Musical",
       "Redwood Musical",
       "Dear Evan Hansen",
+      "Death Becomes Her Musical",
       "A Soldier's Play",
+      "Suffs the Musical",
     ]);
     const soldiersPlay = pieces.find((piece) => piece.title === "A Soldier's Play");
     expect(soldiersPlay?.video).toEqual({ provider: "vimeo", id: "1255846553" });
@@ -276,11 +281,12 @@ describe("portfolio", () => {
     ]);
     expect(filterPortfolio(pieces, "Social").map((piece) => piece.title)).toEqual([
       "Vintage Watch Explainer",
+      "Rare Books",
+      "Ford Philanthropy",
       "Mean Girls Musical",
       "Empire State Building Holiday",
       "Summit One Vanderbilt",
       "MJ the Musical",
-      "Ford Philanthropy",
     ]);
   });
 });
