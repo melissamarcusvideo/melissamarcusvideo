@@ -108,11 +108,11 @@ function Resume() {
         </section>
 
         <section className="mx-auto grid max-w-7xl gap-8 px-6 pb-20 sm:px-10 sm:pb-24 md:grid-cols-[180px_minmax(0,1fr)] md:gap-12">
-          <h2 className="eyebrow">Freelance Experience</h2>
+          <h2 className="eyebrow">Staff Experience</h2>
           <div>
-            {resume.freelanceExperience.map((experience) => (
+            {resume.staffExperience.map((experience) => (
               <article
-                key={`freelance-${experience.company}`}
+                key={`staff-${experience.company}`}
                 className="grid gap-6 border-t border-border py-8 first:pt-0 sm:py-10 sm:first:pt-0 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-10"
               >
                 <div>
@@ -138,11 +138,11 @@ function Resume() {
         </section>
 
         <section className="mx-auto grid max-w-7xl gap-8 border-t border-border px-6 py-14 sm:px-10 sm:py-20 md:grid-cols-[180px_minmax(0,1fr)] md:gap-12">
-          <h2 className="eyebrow">Staff Experience</h2>
+          <h2 className="eyebrow">Freelance Experience</h2>
           <div>
-            {resume.staffExperience.map((experience) => (
+            {resume.freelanceExperience.map((experience) => (
               <article
-                key={`staff-${experience.company}`}
+                key={`freelance-${experience.company}`}
                 className="grid gap-6 border-t border-border py-8 first:border-t-0 first:pt-0 sm:py-10 sm:first:pt-0 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-10"
               >
                 <div>

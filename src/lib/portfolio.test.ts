@@ -233,10 +233,9 @@ describe("portfolio", () => {
     ]);
     expect(meanGirls && pieceSubtitle(meanGirls)).toBe("Social Promotional Content");
     expect(filterPortfolio(pieces, "Art").map((piece) => piece.title)).toEqual([
+      "M aka Michael Chow",
       "Tag Heuer x Steve McQueen",
       "Jean-Michel Basquiat's Crowns (Peso Neto)",
-      "M aka Michael Chow",
-      "Alberto + Diego Giacometti",
       "Jackson Pollock #7A",
     ]);
     const brands = filterPortfolio(pieces, "Brands");
