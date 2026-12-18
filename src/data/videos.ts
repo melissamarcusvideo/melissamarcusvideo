@@ -218,7 +218,7 @@ export const videos: PortfolioEntry[] = [
     tabOrder: { Featured: 2, Commercials: 1 },
     subtitle: "Thanksgiving Day CTA Commercial",
     url: "https://vimeo.com/1255604449",
-    cover: "/images/ford-feeding-america.jpg",
+    cover: "/images/ford-feeding-america-hd.jpg",
   },
   {
     title: "Empire State Building",
