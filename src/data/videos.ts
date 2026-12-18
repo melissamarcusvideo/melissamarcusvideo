@@ -363,4 +363,17 @@ export const videos: PortfolioEntry[] = [
     cover: "/images/social-pollock.jpg",
     vertical: true,
   },
+  {
+    title: "Empire State Building",
+    client: "Empire State Building",
+    category: "Social",
+    tags: ["Social"],
+    tabOrder: { Social: 10 },
+    hideFromFeatured: true,
+    subtitle: "Paid Social",
+    url: "https://vimeo.com/1256550192",
+    cover: "/images/social-empire-state-paid.jpg",
+    vertical: true,
+    ratio: "4/5",
+  },
 ];

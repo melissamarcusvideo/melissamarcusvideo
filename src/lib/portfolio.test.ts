@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildPortfolio, filterPortfolio, pieceSubtitle, videoLabel, type PortfolioEntry } from "./portfolio";
+import { buildPortfolio, filterPortfolio, pieceSubtitle, PORTFOLIO_FILTERS, videoLabel, type PortfolioEntry } from "./portfolio";
 import { embedUrl, isVerticalVideo, parseVideoUrl } from "./video";
 import { videos } from "@/data/videos";
 
@@ -55,7 +55,7 @@ describe("portfolio", () => {
     expect(pieces[0] && pieceSubtitle(pieces[0])).toBe("Coming soon");
   });
 
-  it("shows all nine vertical reels in the Social gallery", () => {
+  it("shows all ten vertical reels in the Social gallery", () => {
     const social = filterPortfolio(buildPortfolio(videos), "Social");
     expect(social.map((piece) => piece.title)).toEqual([
       "Vintage Watch Explainer",
@@ -67,6 +67,7 @@ describe("portfolio", () => {
       "Summit One Vanderbilt",
       "MJ the Musical",
       "Jackson Pollock #7A",
+      "Empire State Building",
     ]);
     expect(social[0]?.video?.id).toBe("1253942056");
     expect(social[1]?.video?.id).toBe("1256523312");
@@ -90,6 +91,11 @@ describe("portfolio", () => {
     expect(social[8] && pieceSubtitle(social[8])).toBe("Christie's Art Auctions");
     expect(social[8]?.coverSrc).toBe("/images/social-pollock.jpg");
     expect(social[8]?.vertical).toBe(true);
+    expect(social[9]?.video?.id).toBe("1256550192");
+    expect(social[9] && pieceSubtitle(social[9])).toBe("Paid Social");
+    expect(social[9]?.coverSrc).toBe("/images/social-empire-state-paid.jpg");
+    expect(social[9]?.vertical).toBe(true);
+    expect(social[9]?.ratio).toBe("4/5");
   });
 
   it("falls back to Edit N labels when a multi-video piece has no custom labels", () => {
@@ -170,7 +176,8 @@ describe("portfolio", () => {
     expect(reels.map(isVerticalVideo)).toEqual([true, true, true]);
   });
 
-  it("filters portfolio pieces cleanly for Featured, Theater, Art, Brands, Commercials, and Social", () => {
+  it("filters portfolio pieces cleanly for Featured, Social, Theater, Art, Brands, and Commercials", () => {
+    expect(PORTFOLIO_FILTERS).toEqual(["Featured", "Social", "Theater", "Art", "Brands", "Commercials"]);
     const pieces = buildPortfolio(videos);
     const featured = filterPortfolio(pieces, "Featured");
     const featuredTitles = featured.map((piece) => piece.title);
@@ -298,6 +305,7 @@ describe("portfolio", () => {
       "Summit One Vanderbilt",
       "MJ the Musical",
       "Jackson Pollock #7A",
+      "Empire State Building",
     ]);
   });
 });

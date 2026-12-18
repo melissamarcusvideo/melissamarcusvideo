@@ -1,6 +1,6 @@
 import { parseVideoUrl, thumbnailUrl, type ParsedVideo } from "./video";
 
-export const PORTFOLIO_FILTERS = ["Featured", "Theater", "Art", "Brands", "Commercials", "Social"] as const;
+export const PORTFOLIO_FILTERS = ["Featured", "Social", "Theater", "Art", "Brands", "Commercials"] as const;
 export type PortfolioFilter = (typeof PORTFOLIO_FILTERS)[number];
 export type PortfolioTag = Exclude<PortfolioFilter, "Featured">;
 
