@@ -55,10 +55,12 @@ describe("portfolio", () => {
     expect(pieces[0] && pieceSubtitle(pieces[0])).toBe("Coming soon");
   });
 
-  it("shows all ten vertical reels in the Social gallery", () => {
+  it("shows all eleven vertical reels in the Social gallery", () => {
     const social = filterPortfolio(buildPortfolio(videos), "Social");
     expect(social.map((piece) => piece.title)).toEqual([
       "Vintage Watch Explainer",
+      "MSC Cruises X Drew Barrymore & Orlando Bloom",
+      "Empire State Building",
       "Rare Books",
       "Giacometti",
       "Ford Philanthropy",
@@ -67,35 +69,43 @@ describe("portfolio", () => {
       "Summit One Vanderbilt",
       "MJ the Musical",
       "Jackson Pollock #7A",
-      "Empire State Building",
     ]);
     expect(social[0]?.video?.id).toBe("1253942056");
-    expect(social[1]?.video?.id).toBe("1256523312");
-    expect(social[1] && pieceSubtitle(social[1])).toBe("Paid Social | Sotheby's");
-    expect(social[1]?.coverSrc).toBe("/images/social-rare-books.jpg");
+    expect(social[1]?.videos.map((v) => v.id)).toEqual([
+      "1256571086",
+      "1256571087",
+      "1256571088",
+      "1256571085",
+    ]);
+    expect(social[1] && pieceSubtitle(social[1])).toBe("Let's Holiday Superbowl LIX Game Day Content");
+    expect(social[1]?.coverSrc).toBe("/images/social-msc-drew-orlando.jpg");
     expect(social[1]?.vertical).toBe(true);
-    expect(social[2]?.video?.id).toBe("1255628683");
-    expect(social[2] && pieceSubtitle(social[2])).toBe("Explainer Video | Sotheby's");
-    expect(social[2]?.coverSrc).toBe("/images/giacometti.jpg");
+    expect(social[2]?.video?.id).toBe("1256550192");
+    expect(social[2] && pieceSubtitle(social[2])).toBe("Paid Social");
+    expect(social[2]?.coverSrc).toBe("/images/social-empire-state-paid.jpg");
     expect(social[2]?.vertical).toBe(true);
-    expect(social[3]?.videos.map((v) => v.id)).toEqual(["1249553680", "1253953242"]);
-    expect(social[3]?.coverSrc).toBe("/images/social-ford.jpg");
-    expect(social.slice(4, 7).map((piece) => piece.video?.id)).toEqual([
+    expect(social[2]?.ratio).toBe("4/5");
+    expect(social[3]?.video?.id).toBe("1256523312");
+    expect(social[3] && pieceSubtitle(social[3])).toBe("Paid Social | Sotheby's");
+    expect(social[3]?.coverSrc).toBe("/images/social-rare-books.jpg");
+    expect(social[3]?.vertical).toBe(true);
+    expect(social[4]?.video?.id).toBe("1255628683");
+    expect(social[4] && pieceSubtitle(social[4])).toBe("Explainer Video | Sotheby's");
+    expect(social[4]?.coverSrc).toBe("/images/giacometti.jpg");
+    expect(social[4]?.vertical).toBe(true);
+    expect(social[5]?.videos.map((v) => v.id)).toEqual(["1249553680", "1253953242"]);
+    expect(social[5]?.coverSrc).toBe("/images/social-ford.jpg");
+    expect(social.slice(6, 9).map((piece) => piece.video?.id)).toEqual([
       "1252586400",
       "1254094904",
       "1254038300",
     ]);
-    expect(social[7]?.videos.map((v) => v.id)).toEqual(["1249555125", "1252750221"]);
-    expect(social[7]?.coverSrc).toBe("/images/social-mj-keyart.jpg");
-    expect(social[8]?.video?.id).toBe("1256529768");
-    expect(social[8] && pieceSubtitle(social[8])).toBe("Christie's Art Auctions");
-    expect(social[8]?.coverSrc).toBe("/images/social-pollock.jpg");
-    expect(social[8]?.vertical).toBe(true);
-    expect(social[9]?.video?.id).toBe("1256550192");
-    expect(social[9] && pieceSubtitle(social[9])).toBe("Paid Social");
-    expect(social[9]?.coverSrc).toBe("/images/social-empire-state-paid.jpg");
-    expect(social[9]?.vertical).toBe(true);
-    expect(social[9]?.ratio).toBe("4/5");
+    expect(social[9]?.videos.map((v) => v.id)).toEqual(["1249555125", "1252750221"]);
+    expect(social[9]?.coverSrc).toBe("/images/social-mj-keyart.jpg");
+    expect(social[10]?.video?.id).toBe("1256529768");
+    expect(social[10] && pieceSubtitle(social[10])).toBe("Christie's Art Auctions");
+    expect(social[10]?.coverSrc).toBe("/images/social-pollock.jpg");
+    expect(social[10]?.vertical).toBe(true);
   });
 
   it("falls back to Edit N labels when a multi-video piece has no custom labels", () => {
@@ -292,6 +302,8 @@ describe("portfolio", () => {
     ]);
     expect(filterPortfolio(pieces, "Social").map((piece) => piece.title)).toEqual([
       "Vintage Watch Explainer",
+      "MSC Cruises X Drew Barrymore & Orlando Bloom",
+      "Empire State Building",
       "Rare Books",
       "Giacometti",
       "Ford Philanthropy",
@@ -300,7 +312,6 @@ describe("portfolio", () => {
       "Summit One Vanderbilt",
       "MJ the Musical",
       "Jackson Pollock #7A",
-      "Empire State Building",
     ]);
   });
 });
