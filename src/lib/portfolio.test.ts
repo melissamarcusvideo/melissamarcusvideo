@@ -104,13 +104,12 @@ describe("portfolio", () => {
     expect(ford && videoLabel(ford, 1)).toBe("Edit 2");
   });
 
-  it("uses custom edit labels for MSC Cruises", () => {
-    const msc = buildPortfolio(videos).find((piece) => piece.title === "MSC Cruises");
-    expect(msc?.videos.map((_, i) => videoLabel(msc, i))).toEqual([
-      "Godmother Announcement",
-      "Let's Holiday 1",
-      "Let's Holiday 2",
-      "Let's Holiday 3",
+  it("uses custom edit labels when configured", () => {
+    const meanGirls = buildPortfolio(videos).find((piece) => piece.title === "Mean Girls the Musical");
+    expect(meanGirls?.videos.map((_, i) => videoLabel(meanGirls, i))).toEqual([
+      "West End Opening",
+      "Holiday CTV Ad",
+      "Tina Fey",
     ]);
   });
 
@@ -159,21 +158,17 @@ describe("portfolio", () => {
     ]);
   });
 
-  it("shows the Let's Holiday film with all three Superbowl social edits as one piece", () => {    const msc = buildPortfolio(videos).filter((piece) => piece.title === "MSC Cruises");
+  it("shows MSC Cruises as a single campaign film without the Facebook reels", () => {
+    const msc = buildPortfolio(videos).filter((piece) => piece.title === "MSC Cruises");
     expect(msc).toHaveLength(1);
     expect(msc[0]?.client).toBe("Let's Holiday Superbowl LIX Social Campaign");
-    expect(msc[0]?.videos.map((video) => video.id)).toEqual([
-      "1249550731",
-      expect.stringContaining("2376430729381927"),
-      expect.stringContaining("1133681988221595"),
-      expect.stringContaining("413008405187150"),
-    ]);
+    expect(msc[0]?.videos).toEqual([{ provider: "vimeo", id: "1249550731" }]);
   });
 
-  it("plays the campaign film wide and the social reels tall", () => {
-    const [film, ...reels] = buildPortfolio(videos).find((piece) => piece.title === "MSC Cruises")?.videos ?? [];
+  it("plays the MSC campaign film wide and Facebook reel embeds tall", () => {
+    const film = buildPortfolio(videos).find((piece) => piece.title === "MSC Cruises")?.video;
     expect(film ? isVerticalVideo(film) : null).toBe(false);
-    expect(reels.map(isVerticalVideo)).toEqual([true, true, true]);
+    expect(isVerticalVideo({ provider: "embed", id: "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F123" })).toBe(true);
   });
 
   it("filters portfolio pieces cleanly for Featured, Social, Theater, Art, Brands, and Commercials", () => {

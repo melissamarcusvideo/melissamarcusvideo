@@ -28,12 +28,6 @@ export const videos: PortfolioEntry[] = [
     tags: ["Brands"],
     tabOrder: { Featured: 5, Brands: 1 },
     url: "https://vimeo.com/1249550731",
-    additionalUrls: [
-      "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2376430729381927%2F&show_text=false&autoplay=true",
-      "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1133681988221595%2F&show_text=false&autoplay=true",
-      "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F413008405187150%2F&show_text=false&autoplay=true",
-    ],
-    videoLabels: ["Godmother Announcement", "Let's Holiday 1", "Let's Holiday 2", "Let's Holiday 3"],
     cover: "/images/msc-superbowl-hd.jpg",
   },
   {
