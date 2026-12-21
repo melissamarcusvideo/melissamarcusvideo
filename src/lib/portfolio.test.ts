@@ -58,6 +58,7 @@ describe("portfolio", () => {
   it("shows all eleven vertical reels in the Social gallery", () => {
     const social = filterPortfolio(buildPortfolio(videos), "Social");
     expect(social.map((piece) => piece.title)).toEqual([
+      "Mean Girls Musical",
       "Vintage Watch Explainer",
       "MSC Cruises X Drew Barrymore & Orlando Bloom",
       "Empire State Building",
@@ -65,42 +66,41 @@ describe("portfolio", () => {
       "Jackson Pollock #7A",
       "Giacometti",
       "Ford Philanthropy",
-      "Mean Girls Musical",
       "Empire State Building Holiday",
       "Summit One Vanderbilt",
       "MJ the Musical",
     ]);
-    expect(social[0]?.video?.id).toBe("1253942056");
-    expect(social[1]?.videos.map((v) => v.id)).toEqual([
+    expect(social[0]?.video?.id).toBe("1252586400");
+    expect(social[1]?.video?.id).toBe("1253942056");
+    expect(social[2]?.videos.map((v) => v.id)).toEqual([
       "1256571086",
       "1256571087",
       "1256571088",
       "1256571085",
     ]);
-    expect(social[1] && pieceSubtitle(social[1])).toBe("Let's Holiday Superbowl LIX Game Day Content");
-    expect(social[1]?.coverSrc).toBe("/images/social-msc-drew-orlando.jpg");
-    expect(social[1]?.vertical).toBe(true);
-    expect(social[2]?.video?.id).toBe("1256550192");
-    expect(social[2] && pieceSubtitle(social[2])).toBe("Paid Social");
-    expect(social[2]?.coverSrc).toBe("/images/social-empire-state-paid.jpg");
+    expect(social[2] && pieceSubtitle(social[2])).toBe("Let's Holiday Superbowl LIX Game Day Content");
+    expect(social[2]?.coverSrc).toBe("/images/social-msc-drew-orlando.jpg");
     expect(social[2]?.vertical).toBe(true);
-    expect(social[2]?.ratio).toBe("4/5");
-    expect(social[3]?.video?.id).toBe("1256523312");
-    expect(social[3] && pieceSubtitle(social[3])).toBe("Paid Social | Sotheby's");
-    expect(social[3]?.coverSrc).toBe("/images/social-rare-books.jpg");
+    expect(social[3]?.video?.id).toBe("1256550192");
+    expect(social[3] && pieceSubtitle(social[3])).toBe("Paid Social");
+    expect(social[3]?.coverSrc).toBe("/images/social-empire-state-paid.jpg");
     expect(social[3]?.vertical).toBe(true);
-    expect(social[4]?.video?.id).toBe("1256529768");
-    expect(social[4] && pieceSubtitle(social[4])).toBe("Christie's Art Auctions");
-    expect(social[4]?.coverSrc).toBe("/images/social-pollock.jpg");
+    expect(social[3]?.ratio).toBe("4/5");
+    expect(social[4]?.video?.id).toBe("1256523312");
+    expect(social[4] && pieceSubtitle(social[4])).toBe("Paid Social | Sotheby's");
+    expect(social[4]?.coverSrc).toBe("/images/social-rare-books.jpg");
     expect(social[4]?.vertical).toBe(true);
-    expect(social[5]?.video?.id).toBe("1255628683");
-    expect(social[5] && pieceSubtitle(social[5])).toBe("Explainer Video | Sotheby's");
-    expect(social[5]?.coverSrc).toBe("/images/giacometti.jpg");
+    expect(social[5]?.video?.id).toBe("1256529768");
+    expect(social[5] && pieceSubtitle(social[5])).toBe("Christie's Art Auctions");
+    expect(social[5]?.coverSrc).toBe("/images/social-pollock.jpg");
     expect(social[5]?.vertical).toBe(true);
-    expect(social[6]?.videos.map((v) => v.id)).toEqual(["1249553680", "1253953242"]);
-    expect(social[6]?.coverSrc).toBe("/images/social-ford.jpg");
-    expect(social.slice(7, 10).map((piece) => piece.video?.id)).toEqual([
-      "1252586400",
+    expect(social[6]?.video?.id).toBe("1255628683");
+    expect(social[6] && pieceSubtitle(social[6])).toBe("Explainer Video | Sotheby's");
+    expect(social[6]?.coverSrc).toBe("/images/giacometti.jpg");
+    expect(social[6]?.vertical).toBe(true);
+    expect(social[7]?.videos.map((v) => v.id)).toEqual(["1249553680", "1253953242"]);
+    expect(social[7]?.coverSrc).toBe("/images/social-ford.jpg");
+    expect(social.slice(8, 10).map((piece) => piece.video?.id)).toEqual([
       "1254094904",
       "1254038300",
     ]);
@@ -301,6 +301,7 @@ describe("portfolio", () => {
       "395541269",
     ]);
     expect(filterPortfolio(pieces, "Social").map((piece) => piece.title)).toEqual([
+      "Mean Girls Musical",
       "Vintage Watch Explainer",
       "MSC Cruises X Drew Barrymore & Orlando Bloom",
       "Empire State Building",
@@ -308,7 +309,6 @@ describe("portfolio", () => {
       "Jackson Pollock #7A",
       "Giacometti",
       "Ford Philanthropy",
-      "Mean Girls Musical",
       "Empire State Building Holiday",
       "Summit One Vanderbilt",
       "MJ the Musical",
