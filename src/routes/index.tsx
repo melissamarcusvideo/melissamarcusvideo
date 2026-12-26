@@ -127,14 +127,11 @@ function Index() {
           </nav>
         </header>
 
-        <section className="relative z-10 mx-auto max-w-7xl px-6 pb-16 pt-14 sm:px-10 sm:pb-24 sm:pt-24 lg:pb-28 lg:pt-28">
-          <h1 className="max-w-4xl font-display text-5xl leading-[1.04] tracking-tight text-balance animate-rise sm:text-7xl lg:text-8xl">
-            Digital marketing cuts that <em className="text-champagne">move culture.</em>
+        <section className="relative z-10 mx-auto max-w-7xl px-6 pb-16 pt-12 sm:px-10 sm:pb-20 sm:pt-20 lg:pb-24 lg:pt-24">
+          <h1 className="max-w-3xl text-balance font-sans text-lg font-normal leading-relaxed text-foreground/95 animate-rise sm:text-xl">
+            Senior Video Editor in NYC • Digital cuts for Broadway, Luxury, Arts &amp; Culture, and Mission-Driven work.
           </h1>
-          <p className="mt-6 max-w-2xl text-balance text-base leading-relaxed text-foreground/90 animate-rise [animation-delay:80ms]">
-            Senior Video Editor in New York · Art auctions, Broadway, brands, and mission-driven work.
-          </p>
-          <div className="mt-9 animate-rise [animation-delay:150ms]">
+          <div className="mt-7 animate-rise [animation-delay:80ms]">
             <button
               type="button"
               onClick={scrollToWork}
