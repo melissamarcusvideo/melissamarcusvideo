@@ -1,15 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0B0B0D" />
-  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#2A2A2E" stroke-width="1.25" />
-  <g transform="translate(8.5, 8.5) scale(0.047)" fill="#C5A059">
-    <polygon points="160,855 160,145 500,430 840,145 840,855 778,855 778,275 500,508 222,275 222,855"/>
-    <polygon points="270,855 270,368 430,502 430,580 332,498 332,855"/>
-    <polygon points="730,855 730,368 570,502 570,580 668,498 668,855"/>
-    <polygon points="500,526 536,566 518,600 482,600 464,566"/>
-    <polygon points="458,616 348,586 388,644 442,658"/>
-    <polygon points="542,616 652,586 612,644 558,658"/>
-    <polygon points="452,636 548,636 560,692 440,692"/>
-    <polygon points="448,718 552,718 534,772 466,772"/>
-    <polygon points="474,798 526,798 500,856"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <rect width="1000" height="1000" rx="160" fill="#0E0E0E"/>
+  <defs>
+    <clipPath id="abdomenClip">
+      <polygon points="476,696 524,696 570,750 500,862 430,750"/>
+    </clipPath>
+  </defs>
+  <g fill="#C8A45C">
+    <polygon points="140,865 140,138 500,434 860,138 860,865 812,865 812,240 500,496 188,240 188,865"/>
+    <polygon points="236,865 236,356 418,505 418,567 284,457 284,865"/>
+    <polygon points="764,865 764,356 582,505 582,567 716,457 716,865"/>
+  </g>
+  <g fill="none" stroke="#C8A45C" stroke-width="21" stroke-linejoin="miter" stroke-miterlimit="8" stroke-linecap="butt">
+    <polyline points="482,566 468,536 442,518"/>
+    <polyline points="518,566 532,536 558,518"/>
+    <polygon points="500,554 532,578 522,620 478,620 468,578"/>
+    <polyline points="478,620 452,658 476,696 524,696 548,658 522,620"/>
+    <polygon points="468,686 338,652 404,720 476,696"/>
+    <polygon points="532,686 662,652 596,720 524,696"/>
+    <polyline points="476,696 430,750 500,862 570,750 524,696"/>
+    <g clip-path="url(#abdomenClip)">
+      <line x1="418" y1="756" x2="582" y2="756"/>
+      <line x1="434" y1="800" x2="566" y2="800"/>
+    </g>
   </g>
 </svg>

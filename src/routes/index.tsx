@@ -109,9 +109,9 @@ function Index() {
             <img
               src="/images/logo-navbar.png"
               alt="Melissa Marcus Video"
-              width={746}
-              height={94}
-              className="h-7 w-auto max-w-full select-none sm:h-9"
+              width={699}
+              height={112}
+              className="h-8 w-auto max-w-full select-none sm:h-10"
             />
           </a>
           <nav className="flex items-center gap-6 text-sm" aria-label="Main navigation">
@@ -271,7 +271,7 @@ function Index() {
             alt=""
             aria-hidden="true"
             width={568}
-            height={589}
+            height={580}
             className="h-6 w-auto select-none opacity-85"
           />
           <span>© {site.name} 2027</span>
