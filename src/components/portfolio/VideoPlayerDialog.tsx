@@ -2,7 +2,7 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { embedUrl, isVerticalVideo, parseVideoUrl, type ParsedVideo } from "@/lib/video";
-import { pieceSubtitle, videoLabel, type PortfolioPiece } from "@/lib/portfolio";
+import { pieceMeta, pieceSubtitle, videoLabel, type PortfolioPiece } from "@/lib/portfolio";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -10,15 +10,24 @@ interface Props {
   onClose: () => void;
 }
 
-/** Player frame sized to the video's own shape: landscape by default, tall when told or a reel. */
+/** Player frame sized to the video's own shape: landscape 16:9 by default, centered dark-framed tall when vertical. */
 function playerFrame(piece: PortfolioPiece, video: ParsedVideo, index: number) {
   const ratio =
     piece.videoRatios?.[index] ?? piece.ratio ?? (piece.vertical || isVerticalVideo(video) ? "9/16" : undefined);
   const [w, h] = (ratio ?? "").split("/").map(Number);
-  if (!w || !h) return { className: "aspect-video max-w-6xl", style: undefined };
+  if (!w || !h) {
+    return {
+      isVertical: false,
+      ratioLabel: "16:9",
+      className: "aspect-video max-w-6xl",
+      style: undefined,
+    };
+  }
   return {
-    className: "max-h-[62vh]",
-    style: { aspectRatio: `${w} / ${h}`, maxWidth: `min(100%, ${((62 * w) / h).toFixed(3)}vh)` },
+    isVertical: true,
+    ratioLabel: `${w}:${h}`,
+    className: "max-h-[68vh]",
+    style: { aspectRatio: `${w} / ${h}`, width: `min(100%, ${((68 * w) / h).toFixed(3)}vh)` },
   };
 }
 
@@ -60,8 +69,9 @@ function PlayerContent({ piece }: { piece: PortfolioPiece }) {
   };
   const activeLabel = videoLabel(piece, activeIndex);
   const hasCustomLabel = Boolean(piece.videoLabels?.[activeIndex]);
+  const meta = pieceMeta(piece);
   const frame = showingFullVideo
-    ? { className: "aspect-video max-w-6xl", style: undefined }
+    ? { isVertical: false, ratioLabel: "16:9", className: "aspect-video max-w-6xl", style: undefined }
     : playerFrame(piece, activeVideo, activeIndex);
   const iconButtonClass =
     "flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-foreground/25 bg-card/85 text-foreground transition-colors hover:border-champagne hover:bg-card hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
@@ -70,19 +80,26 @@ function PlayerContent({ piece }: { piece: PortfolioPiece }) {
     <>
       <div
         className={cn(
-          "w-full shrink-0 overflow-hidden rounded-sm border border-border/70 bg-background",
-          frame.className,
+          "flex w-full max-w-6xl shrink-0 items-center justify-center rounded-sm transition-all duration-300 ease-soft",
+          frame.isVertical && "border border-border/50 bg-[#0b0b0e]/90 px-4 py-3 sm:py-4",
         )}
-        style={frame.style}
       >
-        <iframe
-          key={showingFullVideo ? `${piece.key}-full` : `${piece.key}-${activeIndex}`}
-          src={embedUrl(activeVideo, { autoplay })}
-          title={`${piece.title}${showingFullVideo ? " — Full video" : hasMultipleEdits ? ` — ${activeLabel}` : ""}${piece.subtitle ? "" : ` — ${piece.client}`}`}
-          className="h-full w-full"
-          allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
-          allowFullScreen
-        />
+        <div
+          className={cn(
+            "w-full shrink-0 overflow-hidden rounded-sm border border-border/70 bg-background shadow-2xl transition-all duration-300 ease-soft",
+            frame.className,
+          )}
+          style={frame.style}
+        >
+          <iframe
+            key={showingFullVideo ? `${piece.key}-full` : `${piece.key}-${activeIndex}`}
+            src={embedUrl(activeVideo, { autoplay })}
+            title={`${piece.title}${showingFullVideo ? " — Full video" : hasMultipleEdits ? ` — ${activeLabel}` : ""}${piece.subtitle ? "" : ` — ${piece.client}`}`}
+            className="h-full w-full"
+            allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+            allowFullScreen
+          />
+        </div>
       </div>
 
       {hasMultipleEdits && (
@@ -126,9 +143,16 @@ function PlayerContent({ piece }: { piece: PortfolioPiece }) {
 
       <div className="mt-5 flex w-full max-w-6xl shrink-0 items-start justify-between gap-6 text-foreground">
         <div>
-          <DialogPrimitive.Title className="font-display text-2xl leading-tight tracking-tight text-foreground sm:text-3xl">
-            {piece.title}
-          </DialogPrimitive.Title>
+          <div className="flex flex-wrap items-center gap-3">
+            <DialogPrimitive.Title className="font-display text-2xl leading-tight tracking-tight text-foreground sm:text-3xl">
+              {piece.title}
+            </DialogPrimitive.Title>
+            {meta && (
+              <span className="inline-flex items-center rounded-full border border-border/80 bg-card/80 px-2.5 py-0.5 font-sans text-[11px] font-medium tracking-wide text-muted-foreground tabular-nums">
+                {meta}
+              </span>
+            )}
+          </div>
           <DialogPrimitive.Description className="mt-1 font-sans text-sm text-muted-foreground">
             {pieceSubtitle(piece)}
             {showingFullVideo ? (

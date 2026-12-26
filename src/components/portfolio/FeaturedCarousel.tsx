@@ -1,6 +1,7 @@
 import { ArrowUpRight, ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { useEffect, useRef, useState, type TouchEvent } from "react";
-import { pieceSubtitle, type PortfolioPiece } from "@/lib/portfolio";
+import { pieceMeta, pieceSubtitle, type PortfolioPiece } from "@/lib/portfolio";
+import { isVerticalVideo } from "@/lib/video";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -45,6 +46,13 @@ export function FeaturedCarousel({ pieces, onPlay, paused = false }: Props) {
   const playable = activePiece.videos.length > 0;
   const currentNum = String(safeIndex + 1).padStart(2, "0");
   const totalNum = String(count).padStart(2, "0");
+  const activeMeta = pieceMeta(activePiece);
+  const firstRatio =
+    activePiece.videoRatios?.[0] ??
+    activePiece.ratio ??
+    (activePiece.vertical || (activePiece.video ? isVerticalVideo(activePiece.video) : false) ? "9/16" : undefined);
+  const isVerticalStage = Boolean(firstRatio);
+  const stageAspectStyle = firstRatio ? { aspectRatio: firstRatio.replace("/", " / ") } : undefined;
 
   const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => {
     touchStartX.current = event.touches[0]?.clientX ?? null;
@@ -71,7 +79,7 @@ export function FeaturedCarousel({ pieces, onPlay, paused = false }: Props) {
       aria-label="Featured work showcase"
     >
       <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-        {/* Main cinematic 4:3 stage */}
+        {/* Main cinematic stage — smoothly adapts between 16:9 widescreen and centered vertical framing */}
         <div
           className="relative lg:col-span-8"
           onTouchStart={handleTouchStart}
@@ -82,17 +90,35 @@ export function FeaturedCarousel({ pieces, onPlay, paused = false }: Props) {
             disabled={!playable}
             onClick={() => playable && onPlay(activePiece)}
             aria-label={`Play ${activePiece.title}`}
-            className="group relative block aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-sm border border-border/70 bg-muted text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background disabled:cursor-default"
+            className={cn(
+              "group relative flex aspect-[16/10] w-full cursor-pointer items-center justify-center overflow-hidden rounded-sm border border-border/70 bg-[#0d0d10] text-left transition-all duration-500 ease-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background disabled:cursor-default",
+              isVerticalStage ? "p-3 sm:p-5" : "p-0",
+            )}
           >
-            <img
-              key={activePiece.key}
-              src={activePiece.coverSrc}
-              alt={activePiece.title}
-              className="h-full w-full object-cover transition-transform duration-700 ease-soft group-hover:scale-[1.02] animate-in fade-in duration-300"
-            />
+            <div
+              style={stageAspectStyle}
+              className={cn(
+                "relative overflow-hidden transition-all duration-500 ease-soft",
+                isVerticalStage
+                  ? "h-full w-auto max-w-full rounded-sm border border-border/70 bg-muted shadow-2xl"
+                  : "h-full w-full bg-muted",
+              )}
+            >
+              <img
+                key={activePiece.key}
+                src={activePiece.coverSrc}
+                alt={activePiece.title}
+                className="h-full w-full object-cover transition-transform duration-700 ease-soft group-hover:scale-[1.02] animate-in fade-in duration-300"
+              />
+            </div>
             {activePiece.videos.length > 1 && (
               <span className="absolute right-4 top-4 rounded-full border border-foreground/15 bg-background/80 px-3 py-1 font-sans text-xs font-medium tracking-wide text-foreground/90 backdrop-blur-sm tabular-nums">
                 {activePiece.videos.length} edits
+              </span>
+            )}
+            {isVerticalStage && (
+              <span className="absolute left-4 top-4 rounded-full border border-champagne/30 bg-background/80 px-2.5 py-1 font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-champagne backdrop-blur-sm">
+                {firstRatio === "4/5" ? "4:5 Social" : "9:16 Vertical"}
               </span>
             )}
             {playable && (
@@ -136,6 +162,14 @@ export function FeaturedCarousel({ pieces, onPlay, paused = false }: Props) {
               <span className="h-px w-6 bg-border" aria-hidden />
               <span className="eyebrow">{activePiece.category}</span>
             </div>
+
+            {activeMeta && (
+              <div className="mt-3">
+                <span className="inline-flex items-center rounded-full border border-border/80 bg-card/70 px-3 py-1 font-sans text-[11px] font-medium tracking-wide text-muted-foreground tabular-nums">
+                  {activeMeta}
+                </span>
+              </div>
+            )}
 
             <h3 className="mt-4 font-display text-4xl leading-[1.06] tracking-tight text-foreground sm:text-5xl">
               {activePiece.title}
@@ -224,13 +258,14 @@ export function FeaturedCarousel({ pieces, onPlay, paused = false }: Props) {
           {pieces.map((piece, i) => {
             const isActive = i === safeIndex;
             const thumbNum = String(i + 1).padStart(2, "0");
+            const thumbMeta = pieceMeta(piece);
             return (
               <button
                 key={piece.key}
                 type="button"
                 role="tab"
                 aria-selected={isActive}
-                aria-label={`${thumbNum} ${piece.title}`}
+                aria-label={`${thumbNum} ${piece.title}${thumbMeta ? ` (${thumbMeta})` : ""}`}
                 onClick={() => setActiveIndex(i)}
                 className="group cursor-pointer text-left focus-visible:outline-none"
               >
@@ -249,6 +284,11 @@ export function FeaturedCarousel({ pieces, onPlay, paused = false }: Props) {
                     decoding="async"
                     className="h-full w-full object-cover"
                   />
+                  {piece.duration && (
+                    <span className="absolute bottom-1.5 right-1.5 rounded bg-background/85 px-1.5 py-0.5 font-sans text-[9px] font-medium leading-none tracking-wide text-foreground/90 backdrop-blur-sm tabular-nums">
+                      {piece.duration}
+                    </span>
+                  )}
                 </div>
                 <div className="mt-1.5 flex items-baseline gap-1.5">
                   <span
@@ -268,6 +308,16 @@ export function FeaturedCarousel({ pieces, onPlay, paused = false }: Props) {
                     {piece.title}
                   </span>
                 </div>
+                {thumbMeta && (
+                  <p
+                    className={cn(
+                      "mt-0.5 hidden truncate font-sans text-[10px] tracking-wide tabular-nums transition-colors lg:block",
+                      isActive ? "text-foreground/70" : "text-muted-foreground/70 group-hover:text-muted-foreground",
+                    )}
+                  >
+                    {thumbMeta}
+                  </p>
+                )}
               </button>
             );
           })}

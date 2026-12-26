@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowDown, ArrowUpRight, Check, Copy } from "lucide-react";
 import { FeaturedCarousel } from "@/components/portfolio/FeaturedCarousel";
 import { VideoCard } from "@/components/portfolio/VideoCard";
 import { VideoPlayerDialog } from "@/components/portfolio/VideoPlayerDialog";
@@ -49,8 +49,35 @@ export const Route = createFileRoute("/")({
 function Index() {
   const [playing, setPlaying] = useState<PortfolioPiece | null>(null);
   const [activeFilter, setActiveFilter] = useState<PortfolioFilter>("Featured");
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
   const visiblePieces = filterPortfolio(pieces, activeFilter);
   const isSocialGallery = activeFilter === "Social";
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleCopyEmail = () => {
+    if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+      void navigator.clipboard.writeText(site.email).catch(() => {});
+    }
+    setCopiedEmail(true);
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopiedEmail(false);
+    }, 2200);
+  };
+
+  const scrollToWork = () => {
+    document.getElementById("work")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   return (
     <div id="top" className="min-h-screen bg-background text-foreground">
@@ -107,6 +134,16 @@ function Index() {
           <p className="mt-6 max-w-2xl text-balance text-base leading-relaxed text-foreground/90 animate-rise [animation-delay:80ms]">
             Senior Video Editor in New York · Art auctions, Broadway, brands, and mission-driven work.
           </p>
+          <div className="mt-9 animate-rise [animation-delay:150ms]">
+            <button
+              type="button"
+              onClick={scrollToWork}
+              className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-all duration-300 ease-soft hover:-translate-y-0.5 hover:bg-champagne hover:text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+            >
+              Watch Selected Work
+              <ArrowDown className="h-4 w-4 transition-transform duration-300 ease-soft group-hover:translate-y-0.5" />
+            </button>
+          </div>
         </section>
       </div>
 
@@ -189,7 +226,36 @@ function Index() {
             Get in touch
             <ArrowUpRight className="h-4 w-4 transition-transform duration-300 ease-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
-          <p className="mt-5 text-sm text-muted-foreground">{site.email}</p>
+          <div className="mt-5 flex flex-wrap items-center gap-2.5">
+            <a
+              href={`mailto:${site.email}`}
+              className="text-sm text-muted-foreground transition-colors hover:text-champagne"
+            >
+              {site.email}
+            </a>
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              aria-label="Copy email address"
+              title="Copy email address"
+              className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-border/80 bg-card/70 text-muted-foreground transition-colors hover:border-champagne hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              {copiedEmail ? (
+                <Check className="h-3.5 w-3.5 text-champagne" />
+              ) : (
+                <Copy className="h-3.5 w-3.5" />
+              )}
+            </button>
+            {copiedEmail && (
+              <span
+                role="status"
+                aria-live="polite"
+                className="inline-flex items-center gap-1 rounded-full border border-champagne/40 bg-champagne/10 px-2.5 py-0.5 font-sans text-[11px] font-medium tracking-wide text-champagne animate-in fade-in duration-200"
+              >
+                Copied!
+              </span>
+            )}
+          </div>
           <div className="mt-8 flex gap-6 text-sm">
             <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="text-muted-foreground underline-offset-4 transition-colors hover:text-champagne hover:underline">
               Instagram @mayarifilms
@@ -221,6 +287,18 @@ function Index() {
       </footer>
 
       <VideoPlayerDialog piece={playing} onClose={() => setPlaying(null)} />
+
+      {copiedEmail && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="pointer-events-none fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full border border-champagne/45 bg-card/95 px-4 py-2.5 text-xs font-medium text-foreground shadow-lg backdrop-blur-md animate-in fade-in slide-in-from-bottom-2 duration-200"
+        >
+          <Check className="h-3.5 w-3.5 text-champagne" />
+          <span>Copied</span>
+          <span className="text-champagne">{site.email}</span>
+        </div>
+      )}
     </div>
   );
 }

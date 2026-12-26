@@ -40,6 +40,10 @@ export interface PortfolioEntry {
   videoLabels?: string[];
   /** Line shown under the title instead of "client · category" */
   subtitle?: string;
+  /** Optional runtime label shown in showcase & thumbnail metadata (e.g. "0:45") */
+  duration?: string;
+  /** Optional role credit shown in showcase & thumbnail metadata (e.g. "Lead Editor") */
+  role?: string;
   /** Optional external link to the full-length video shown inside the player modal */
   fullVideoUrl?: string;
   /** Optional press feature badge/link shown under the subtitle and inside the player modal */
@@ -84,6 +88,12 @@ export function buildPortfolio(entries: PortfolioEntry[]): PortfolioPiece[] {
 /** The line shown under a piece's title: a custom subtitle, or "client · category". */
 export function pieceSubtitle(piece: PortfolioEntry): string {
   return piece.subtitle ?? `${piece.client} · ${piece.category}`;
+}
+
+/** Compact metadata line combining duration and role (e.g. "0:45 · Lead Editor"). */
+export function pieceMeta(piece: PortfolioEntry): string | null {
+  const parts = [piece.duration?.trim(), piece.role?.trim()].filter((v): v is string => Boolean(v));
+  return parts.length > 0 ? parts.join(" · ") : null;
 }
 
 /** Display label for a single edit inside a multi-video piece. */

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildPortfolio, filterPortfolio, pieceSubtitle, PORTFOLIO_FILTERS, videoLabel, type PortfolioEntry } from "./portfolio";
+import { buildPortfolio, filterPortfolio, pieceMeta, pieceSubtitle, PORTFOLIO_FILTERS, videoLabel, type PortfolioEntry } from "./portfolio";
 import { embedUrl, isVerticalVideo, parseVideoUrl } from "./video";
 import { videos } from "@/data/videos";
 
@@ -157,6 +157,17 @@ describe("portfolio", () => {
     expect(mj && pieceSubtitle(mj)).toBe("Selected Social Media Cuts");
     expect(ford && pieceSubtitle(ford)).toBe("Selected Social Cuts");
     expect(pollock && pieceSubtitle(pollock)).toBe("Christie's · Art Auctions");
+  });
+
+  it("formats editable duration and role metadata across all featured films", () => {
+    const featured = filterPortfolio(buildPortfolio(videos), "Featured");
+    expect(featured).toHaveLength(8);
+    for (const piece of featured) {
+      expect(piece.duration, piece.title).toBeTruthy();
+      expect(piece.role, piece.title).toBeTruthy();
+      expect(pieceMeta(piece)).toBe(`${piece.duration} · ${piece.role}`);
+    }
+    expect(pieceMeta({ title: "No meta", client: "A", category: "B" })).toBeNull();
   });
 
   it("keeps all three Ford videos in item 04, original first", () => {
