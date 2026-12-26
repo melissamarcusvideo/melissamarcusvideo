@@ -73,9 +73,19 @@ function Index() {
           <div className="absolute inset-0 bg-gradient-to-r from-background via-background/15 to-background" />
         </div>
 
-        <header className="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-6 py-6 sm:px-10 sm:py-8">
-          <a href="#top" className="text-sm font-medium tracking-tight transition-colors hover:text-champagne">
-            {site.name} <span className="text-muted-foreground">| {site.role}</span>
+        <header className="relative z-10 mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-6 sm:px-10 sm:py-8">
+          <a
+            href="#top"
+            aria-label={`${site.name} Video — Back to top`}
+            className="shrink-0 transition-opacity duration-200 hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+          >
+            <img
+              src="/images/logo-navbar.png"
+              alt="Melissa Marcus Video"
+              width={746}
+              height={94}
+              className="h-7 w-auto select-none sm:h-9"
+            />
           </a>
           <nav className="flex items-center gap-4 text-sm sm:gap-6" aria-label="Main navigation">
             <a href="#work" className="text-muted-foreground transition-colors hover:text-champagne">
@@ -91,15 +101,11 @@ function Index() {
         </header>
 
         <section className="relative z-10 mx-auto max-w-7xl px-6 pb-16 pt-14 sm:px-10 sm:pb-24 sm:pt-24 lg:pb-28 lg:pt-28">
-          <p className="eyebrow relative flex w-fit items-center gap-2 rounded-full animate-rise before:pointer-events-none before:absolute before:-inset-x-3 before:-inset-y-1.5 before:rounded-full before:border before:border-border before:content-['']">
-            <span className="h-1.5 w-1.5 rounded-full bg-rec animate-rec" aria-hidden />
-            Available for freelance
-          </p>
-          <h1 className="mt-6 max-w-4xl font-display text-5xl leading-[1.02] tracking-tight animate-rise sm:text-7xl lg:text-8xl [animation-delay:80ms]">
-            Melissa Marcus <em className="text-champagne">Video</em>
+          <h1 className="max-w-4xl font-display text-5xl leading-[1.04] tracking-tight text-balance animate-rise sm:text-7xl lg:text-8xl">
+            Digital marketing cuts that <em className="text-champagne">move culture.</em>
           </h1>
-          <p className="mt-6 max-w-2xl text-balance text-base leading-relaxed text-foreground animate-rise [animation-delay:160ms]">
-            Digital marketing cuts for art auctions, Broadway, brands, and mission-driven work.
+          <p className="mt-6 max-w-2xl text-balance text-base leading-relaxed text-foreground/90 animate-rise [animation-delay:80ms]">
+            Senior Video Editor in New York · Art auctions, Broadway, brands, and mission-driven work.
           </p>
         </section>
       </div>
@@ -129,10 +135,10 @@ function Index() {
                   aria-selected={isActive}
                   onClick={() => setActiveFilter(filter)}
                   className={cn(
-                    "-mb-px cursor-pointer border-b pb-3 text-sm font-medium tracking-tight transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background",
+                    "-mb-px cursor-pointer border-b-2 pb-3 text-sm font-medium tracking-tight transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background",
                     isActive
-                      ? "border-foreground text-foreground"
-                      : "border-transparent text-muted-foreground hover:text-foreground",
+                      ? "border-champagne text-champagne"
+                      : "border-transparent text-muted-foreground hover:text-champagne",
                   )}
                 >
                   {filter}
@@ -178,7 +184,7 @@ function Index() {
           </p>
           <a
             href={`mailto:${site.email}`}
-            className="group mt-10 inline-flex items-center gap-3 rounded-full bg-primary px-7 py-4 text-sm font-medium text-primary-foreground transition-transform duration-300 ease-soft hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+            className="group mt-10 inline-flex items-center gap-3 rounded-full bg-primary px-7 py-4 text-sm font-medium text-primary-foreground transition-all duration-300 ease-soft hover:-translate-y-0.5 hover:bg-champagne hover:text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
           >
             Get in touch
             <ArrowUpRight className="h-4 w-4 transition-transform duration-300 ease-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -196,7 +202,15 @@ function Index() {
       </main>
 
       <footer className="mx-auto flex max-w-7xl items-center justify-between border-t border-border px-6 py-8 text-xs text-muted-foreground sm:px-10">
-        <span className="flex gap-4">
+        <span className="flex items-center gap-4">
+          <img
+            src="/images/logo-crest.png"
+            alt=""
+            aria-hidden="true"
+            width={568}
+            height={589}
+            className="h-6 w-auto select-none opacity-85"
+          />
           <span>© {site.name} 2027</span>
           <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-champagne">Instagram</a>
           <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-champagne">LinkedIn</a>

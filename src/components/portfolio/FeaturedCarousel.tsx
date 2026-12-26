@@ -165,7 +165,7 @@ export function FeaturedCarousel({ pieces, onPlay, paused = false }: Props) {
               <button
                 type="button"
                 onClick={() => onPlay(activePiece)}
-                className="inline-flex h-11 cursor-pointer items-center gap-2.5 rounded-full bg-primary px-6 font-sans text-sm font-medium text-primary-foreground transition-transform duration-300 ease-soft hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+                className="inline-flex h-11 cursor-pointer items-center gap-2.5 rounded-full bg-primary px-6 font-sans text-sm font-medium text-primary-foreground transition-all duration-300 ease-soft hover:-translate-y-0.5 hover:bg-champagne hover:text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
               >
                 <Play className="h-3.5 w-3.5 fill-current" strokeWidth={0} />
                 Play film
@@ -239,7 +239,7 @@ export function FeaturedCarousel({ pieces, onPlay, paused = false }: Props) {
                     "relative aspect-[4/3] overflow-hidden rounded-sm border transition-all duration-300",
                     isActive
                       ? "border-champagne ring-1 ring-champagne/60 opacity-100"
-                      : "border-border/60 opacity-45 hover:border-foreground/40 hover:opacity-85",
+                      : "border-border/60 opacity-45 hover:border-champagne/60 hover:opacity-85",
                   )}
                 >
                   <img
@@ -254,7 +254,7 @@ export function FeaturedCarousel({ pieces, onPlay, paused = false }: Props) {
                   <span
                     className={cn(
                       "font-sans text-[10px] tracking-[0.14em] tabular-nums transition-colors",
-                      isActive ? "text-champagne" : "text-muted-foreground group-hover:text-foreground/80",
+                      isActive ? "text-champagne" : "text-muted-foreground group-hover:text-champagne",
                     )}
                   >
                     {thumbNum}
@@ -262,7 +262,7 @@ export function FeaturedCarousel({ pieces, onPlay, paused = false }: Props) {
                   <span
                     className={cn(
                       "hidden truncate font-sans text-[11px] transition-colors lg:inline",
-                      isActive ? "text-foreground" : "text-muted-foreground group-hover:text-foreground/80",
+                      isActive ? "text-champagne" : "text-muted-foreground group-hover:text-champagne",
                     )}
                   >
                     {piece.title}

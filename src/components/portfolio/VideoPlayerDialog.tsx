@@ -105,7 +105,7 @@ function PlayerContent({ piece }: { piece: PortfolioPiece }) {
                 className={cn(
                   "cursor-pointer rounded-full border px-4 py-2 font-sans text-xs font-medium tracking-wide tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                   activeIndex === index
-                    ? "border-primary bg-primary text-primary-foreground"
+                    ? "border-champagne bg-champagne text-background"
                     : "border-foreground/25 bg-card/70 text-foreground/90 hover:border-champagne hover:text-champagne",
                 )}
               >
@@ -169,7 +169,7 @@ function PlayerContent({ piece }: { piece: PortfolioPiece }) {
               className={cn(
                 "inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border px-4 font-sans text-xs font-medium tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                 showingFullVideo
-                  ? "border-primary bg-primary text-primary-foreground hover:bg-primary/90"
+                  ? "border-champagne bg-champagne text-background hover:bg-champagne/90"
                   : "border-foreground/25 bg-card/85 text-foreground hover:border-champagne hover:bg-card hover:text-champagne",
               )}
             >

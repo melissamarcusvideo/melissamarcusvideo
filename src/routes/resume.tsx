@@ -36,9 +36,19 @@ export const Route = createFileRoute("/resume")({
 function Resume() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 sm:px-10 sm:py-8">
-        <Link to="/" className="text-sm font-medium tracking-tight transition-colors hover:text-champagne">
-          {site.name} <span className="text-muted-foreground">| {site.role}</span>
+      <header className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-6 sm:px-10 sm:py-8">
+        <Link
+          to="/"
+          aria-label={`${site.name} Video — Home`}
+          className="shrink-0 transition-opacity duration-200 hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+        >
+          <img
+            src="/images/logo-navbar.png"
+            alt="Melissa Marcus Video"
+            width={746}
+            height={94}
+            className="h-7 w-auto select-none sm:h-9"
+          />
         </Link>
         <nav className="flex items-center gap-4 text-sm sm:gap-6" aria-label="Main navigation">
           <Link
@@ -51,7 +61,7 @@ function Resume() {
           <Link to="/" hash="contact" className="text-muted-foreground transition-colors hover:text-champagne">
             Contact
           </Link>
-          <Link to="/resume" aria-current="page" className="text-foreground underline underline-offset-4">
+          <Link to="/resume" aria-current="page" className="text-champagne underline decoration-champagne underline-offset-4">
             Resume
           </Link>
         </nav>
@@ -59,7 +69,7 @@ function Resume() {
 
       <main>
         <section className="mx-auto max-w-7xl px-6 pb-16 pt-14 sm:px-10 sm:pb-24 sm:pt-24">
-          <p className="eyebrow animate-rise">Resume</p>
+          <p className="eyebrow text-champagne animate-rise">Resume</p>
           <div className="mt-6 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
             <div>
               <h1 className="max-w-4xl font-display text-5xl leading-[1.02] tracking-tight animate-rise [animation-delay:80ms] sm:text-7xl lg:text-8xl">
@@ -76,7 +86,7 @@ function Resume() {
               <a
                 href="/Melissa-Marcus-Resume.pdf"
                 download="Melissa-Marcus-Resume.pdf"
-                className="group inline-flex w-fit items-center gap-2.5 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-transform duration-300 ease-soft hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+                className="group inline-flex w-fit items-center gap-2.5 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-all duration-300 ease-soft hover:-translate-y-0.5 hover:bg-champagne hover:text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
               >
                 <Download className="h-4 w-4 transition-transform duration-300 ease-soft group-hover:translate-y-0.5" />
                 Download PDF
@@ -227,7 +237,17 @@ function Resume() {
       </main>
 
       <footer className="mx-auto flex max-w-7xl items-center justify-between border-t border-border px-6 py-8 text-xs text-muted-foreground sm:px-10">
-        <span>© {site.name} 2027</span>
+        <span className="flex items-center gap-3">
+          <img
+            src="/images/logo-crest.png"
+            alt=""
+            aria-hidden="true"
+            width={568}
+            height={589}
+            className="h-6 w-auto select-none opacity-85"
+          />
+          <span>© {site.name} 2027</span>
+        </span>
         <Link to="/" className="transition-colors hover:text-champagne">
           Back to portfolio ↑
         </Link>
