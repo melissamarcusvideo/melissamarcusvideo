@@ -36,7 +36,7 @@ export const Route = createFileRoute("/resume")({
 function Resume() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-6 sm:px-10 sm:py-8">
+      <header className="mx-auto flex max-w-7xl flex-col items-start gap-4 px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-10 sm:py-8">
         <Link
           to="/"
           aria-label={`${site.name} Video — Home`}
@@ -47,14 +47,14 @@ function Resume() {
             alt="Melissa Marcus Video"
             width={746}
             height={94}
-            className="h-7 w-auto select-none sm:h-9"
+            className="h-7 w-auto max-w-full select-none sm:h-9"
           />
         </Link>
-        <nav className="flex items-center gap-4 text-sm sm:gap-6" aria-label="Main navigation">
+        <nav className="flex items-center gap-6 text-sm" aria-label="Main navigation">
           <Link
             to="/"
             hash="work"
-            className="hidden text-muted-foreground transition-colors hover:text-champagne sm:inline"
+            className="text-muted-foreground transition-colors hover:text-champagne"
           >
             Work
           </Link>

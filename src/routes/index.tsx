@@ -100,7 +100,7 @@ function Index() {
           <div className="absolute inset-0 bg-gradient-to-r from-background via-background/15 to-background" />
         </div>
 
-        <header className="relative z-10 mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-6 sm:px-10 sm:py-8">
+        <header className="relative z-10 mx-auto flex max-w-7xl flex-col items-start gap-4 px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-10 sm:py-8">
           <a
             href="#top"
             aria-label={`${site.name} Video — Back to top`}
@@ -111,10 +111,10 @@ function Index() {
               alt="Melissa Marcus Video"
               width={746}
               height={94}
-              className="h-7 w-auto select-none sm:h-9"
+              className="h-7 w-auto max-w-full select-none sm:h-9"
             />
           </a>
-          <nav className="flex items-center gap-4 text-sm sm:gap-6" aria-label="Main navigation">
+          <nav className="flex items-center gap-6 text-sm" aria-label="Main navigation">
             <a href="#work" className="text-muted-foreground transition-colors hover:text-champagne">
               Work
             </a>
