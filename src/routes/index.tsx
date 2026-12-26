@@ -255,7 +255,7 @@ function Index() {
           </div>
           <div className="mt-8 flex gap-6 text-sm">
             <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="text-muted-foreground underline-offset-4 transition-colors hover:text-champagne hover:underline">
-              Instagram @mayarifilms
+              Instagram @melissamarcusvideo
             </a>
             <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="text-muted-foreground underline-offset-4 transition-colors hover:text-champagne hover:underline">
               LinkedIn
